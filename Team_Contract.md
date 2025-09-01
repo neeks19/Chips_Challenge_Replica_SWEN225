@@ -1,8 +1,8 @@
-##Team 1 Contract
+# Team 1 Contract
 
-###Conditions
--Goals
--Norms
--Rewards
--How you work
--Meeting times
+### Conditions
+- ## Goals
+- ## Norms
+- ## Rewards
+- ## How you work
+- ## Meeting times
