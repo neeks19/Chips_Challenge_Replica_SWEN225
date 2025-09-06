@@ -1,10 +1,10 @@
-package nz.ac.wgtn.swen225.lc.domain;
+package nz.ac.wgtn.swen225.lc.fuzz;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class ExampleTest {
+public class FuzzTest {
 
 	@Test
 	void exampleTest() {
