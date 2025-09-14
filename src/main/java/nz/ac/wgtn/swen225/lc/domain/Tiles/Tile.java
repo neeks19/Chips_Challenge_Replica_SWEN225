@@ -1,17 +1,22 @@
 package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
-import java.awt.Point;
 import nz.ac.wgtn.swen225.lc.domain.Chap;
-import nz.ac.wgtn.swen225.lc.domain.Game;
 
 public abstract class Tile {
-	private final Point position;
+	private final int x;
+	private final int y;
+	private boolean walkable;
 	
-	public Tile(Point pos) {
-		this.position = pos;
+	public Tile(int x, int y, boolean walkable) {
+		this.x = x;
+		this.y = y;
+		this.walkable = walkable;
 	}
 	
-	public Point getPosition() {return position;}
+	public int getX() {return x;}
+	public int getY() {return y;}
+	public boolean isWalkable(Chap chap) {return walkable;}
 	
-	public abstract void interact(Chap chap, Game game);
+	public abstract void interact(Chap chap);
+	
 }
