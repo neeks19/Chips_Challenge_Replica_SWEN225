@@ -1,17 +1,18 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
-import java.awt.Point;
-
 public abstract class Actor {
-    protected Point position;
+    private int x;
+    private int y;
 
-    public Actor(Point start) {
-        this.position = start;
+    public Actor(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 
-    public Point getPosition() { return position; }
+    public int getX() { return x; }
+    public int getY() { return y; }
 
-    public void setPosition(Point pos) { this.position = pos; }
+    public void setPos(int x, int y) { this.x = x; this.y =y; }
 
-    public abstract Point nextPosition(Direction dir);
+    public abstract void move(Direction dir);
 }

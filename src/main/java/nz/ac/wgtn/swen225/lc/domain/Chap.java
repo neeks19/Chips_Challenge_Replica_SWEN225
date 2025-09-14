@@ -1,25 +1,30 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
-import java.awt.Point;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class Chap extends Actor {
     private final Inventory inventory = new Inventory();
+    private final Game game;
 
-    public Chap(Point start) {
-        super(start);
+    public Chap(int x, int y, Game g) {
+		super(x, y);
+		this.game = g;
     }
 
     @Override
-    public Point nextPosition(Direction dir) {
-        return switch (dir) {
-            case UP -> new Point(position.x, position.y - 1);
-            case DOWN -> new Point(position.x, position.y + 1);
-            case LEFT -> new Point(position.x - 1, position.y);
-            case RIGHT -> new Point(position.x + 1, position.y);
-        };
+    public void move(Direction dir) {
+    	int newX = getX() + dir.dx();
+    	int newY = getY() + dir.dy();
+        setPos(newX,newY);
+
+        Tile tile = game.getGameMaze().getTile(newX,newY);
+
+        if (tile.isWalkable(this)) {
+            tile.interact(this);
+        }
     }
 
-    public Inventory getInventory() {
-        return inventory;
-    }
+    public Inventory getInventory() {return inventory;}
+    
+    public Game getGame() {return game;}
 }
