@@ -15,9 +15,9 @@ public class Inventory {
         return keys.getOrDefault(colour, 0) > 0;
     }
     
-    public void addChips() {chipCount++;}
+    public void addChip() {chipCount++;}
     
-    public int chipCount() {return chipCount;}
+    public int collectedChipCount() {return chipCount;}
     
     public String toString() {return "Inventory[keys="+keys+", chips="+chipCount+"]";}
     
