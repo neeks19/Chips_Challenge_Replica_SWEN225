@@ -1,0 +1,27 @@
+A hub connects everything
+A switch relies on something (mac address) on where to send it to
+a switch and hub operate at link layer
+
+how do we deal with scale
+subnetting
+frames
+
+
+network
+
+name for packet at application layer: message
+name for packet at link layer: frame
+name for packet at network layer: datagram
+transport layer: segment
+physical layer: bits/signals
+
+
+two key network layer functions
+forwarding: move packets from routers input to appropriate router input
+routing: determine route taken by packs from source destination
+
+internet is a packet-switched datagram network
+theres no state of end to end connections
+packets are forwarded using destination host address
+every packet has a destination address thats made of network and host
+

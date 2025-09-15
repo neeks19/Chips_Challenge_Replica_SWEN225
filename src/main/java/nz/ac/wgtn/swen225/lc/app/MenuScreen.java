@@ -1,12 +1,19 @@
 package nz.ac.wgtn.swen225.lc.app;
 
 import java.awt.*;
+import java.io.*;
 import javax.swing.*;
 
 public class MenuScreen extends JFrame {
     Dimension buttonSize = new Dimension(200, 50);
 
     public MenuScreen() {
+    	setFocusable(true);
+    	requestFocusInWindow();
+    	Controller c = new Controller();
+    	addKeyListener(c);
+    	
+    	
     	//Generate application window
         setTitle("Chip's Challenge");
         setSize(800, 600);
@@ -22,21 +29,34 @@ public class MenuScreen extends JFrame {
         
         //Add start button to panel
         JButton startBtn = new JButton("Start");
-        setPreferredSize(buttonSize);
+        startBtn.setPreferredSize(buttonSize);
         panel.add(startBtn);
 
         //Add load game button to panel
         JButton loadBtn = new JButton("Load Game");
-        setPreferredSize(buttonSize);
+        loadBtn.setPreferredSize(buttonSize);
         panel.add(loadBtn);
         
         //Add quit button
-        JButton quit = new JButton("Quit");
-        setPreferredSize(buttonSize);
-        panel.add(quit);
+        JButton quitBtn = new JButton("Quit");
+        quitBtn.setPreferredSize(buttonSize);
+        panel.add(quitBtn);
+        
+        startBtn.addActionListener(e -> startLevel() );
+        loadBtn.addActionListener(e -> loadGame());
+        quitBtn.addActionListener(e -> exit());
         
         //Add panel to window
         add(panel, BorderLayout.CENTER);
         setVisible(true);
     }
+    
+    public void startLevel() {
+    	LevelHandler.startLevel();
+    	this.dispose();
+    }
+    public void loadGame() {
+    	LevelHandler.loadGame();
+    }
+    public void exit() {LevelHandler.exit();}
 }
