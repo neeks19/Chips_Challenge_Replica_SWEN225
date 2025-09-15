@@ -1,9 +1,0 @@
-A creates IP daragram with source A, Destination B and A sends IP datagram to next hop (router) -> R
-A uses ARP to get R's MAC address -> 111.111.111.110
-A creates alink-layer frame with R's MAC address as destination, frame contains A-to-B IP datagram
-A's NIC sends frame
-R's NIC receives frams
-R removes IP datagram from Ethernet frame, and sees that it is destined to B(in the same local subnet of its other NIC)
-R uses ARP to get B's MAC address -> 222.222.222.222
-R creates frame containing A-to-B IP datagram sends to B
-
