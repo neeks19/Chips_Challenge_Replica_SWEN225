@@ -4,7 +4,12 @@ import java.awt.*;
 import java.io.*;
 import javax.swing.*;
 
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+
 public class MenuScreen extends JFrame {
+	Game g = new Game();
+	Chap c = new Chap(0,0,g);
     Dimension buttonSize = new Dimension(200, 50);
 
     public MenuScreen() {

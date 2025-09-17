@@ -1,6 +1,8 @@
 package nz.ac.wgtn.swen225.lc.app;
+
 import java.awt.event.*;
 import javax.swing.*;
+import nz.ac.wgtn.swen225.lc.domain.*;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
@@ -10,10 +12,15 @@ public class GameScreen extends JFrame implements ActionListener {
 	JMenuItem loadGame;
 	JMenuItem saveGame;
 	JMenuItem exitGame;
+	private static Timer gametime;
+	
+	public static void pause() {}
 	public GameScreen() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(1200,800);
 		setLayout(new FlowLayout());
+		Controller c = new Controller();
+		addKeyListener(c);
 		
 		menuBar = new JMenuBar();
 		settings = new JMenu("Settings");
@@ -44,5 +51,14 @@ public class GameScreen extends JFrame implements ActionListener {
 		if (e.getSource()==loadGame) {LevelHandler.loadGame();}
 		if (e.getSource()==saveGame) {LevelHandler.save();}
 		if (e.getSource()==exitGame) {LevelHandler.exit();}
+	}
+	
+	private static void time() {
+		gametime = new Timer(1000, new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+			}});
 	}
 }

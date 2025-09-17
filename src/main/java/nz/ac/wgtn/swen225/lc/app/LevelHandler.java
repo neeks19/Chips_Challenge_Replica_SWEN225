@@ -13,12 +13,14 @@ public class LevelHandler {
 	
 	public static void loadGame() {
     	JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setCurrentDirectory(new File("src/nz/ac/wgtn/swen225/lc/Persistency/levels"));
+        fileChooser.setCurrentDirectory(new File("src/nz/ac/wgtn/swen225/lc"));
         int result = fileChooser.showOpenDialog(null);
     	System.out.println("Choose level to load");
 	}
 	
 	public static void save() {}
+	public static void level1() {}
+	public static void level2() {}
 	
 	public static void exit() {System.exit(0);}
 }
