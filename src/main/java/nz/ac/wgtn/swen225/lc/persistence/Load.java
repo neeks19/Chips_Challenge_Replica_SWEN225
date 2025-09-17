@@ -1,9 +1,8 @@
 package nz.ac.wgtn.swen225.lc.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
+import java.io.*;
+import com.google.gson.Gson;
+
 import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Game;
 import nz.ac.wgtn.swen225.lc.domain.Inventory;
@@ -16,24 +15,35 @@ public class Load {
 	private Maze maze;
 	private Inventory inventory;
 	
-	public void load() {
+	public DataStorage load(String file) {
 		try {
-			ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("save.json")));
+			Gson gson = new Gson();
+			FileReader reader = new FileReader(file);
 			
-			DataStorage ds = (DataStorage) ois.readObject();
+			DataStorage ds = gson.fromJson(reader, DataStorage.class);
+			reader.close();
 			
 			this.game = ds.getGame();
 			this.chap = ds.getChap();
 			this.maze = ds.getMaze();
 			this.inventory = ds.getInventory();
 			
+			return ds;
+			
 		} catch (IOException e) {
 			System.out.println("Load Exception: " + e);
 			
-		} catch (ClassNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		}
+		return null;
 	}
 	
+	// temporary testing while fields arent fixed
+	public static void main(String[] args) {
+		Load load = new Load();
+		DataStorage ds = load.load("levels\\save.json");
+		System.out.println(ds.getGame());
+		System.out.println(ds.getChap());
+		System.out.println(ds.getMaze());
+		System.out.println(ds.getInventory());
+	}
 }
