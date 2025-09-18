@@ -1,10 +1,10 @@
 package nz.ac.wgtn.swen225.lc.recorder;
-import org.json.JSONObject;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.json.JSONArray;
 
 public class Recorder {
 	private Recording current;
@@ -18,38 +18,38 @@ public class Recorder {
 		current.addAction(action);
 	}
 	
-	private JSONObject recordingToJson(Recording record) {
-		JSONObject json = new JSONObject();
+	private JsonObject recordingToJson(Recording record) {
+		JsonObject json = new JsonObject();
 		
-		json.put("gameId", record.getGameId());
-		json.put("levelNumber",record.getLevel());
+		json.addProperty("gameId", record.getGameId());
+		json.addProperty("levelNumber",record.getLevel());
 		
-		JSONArray actions = new JSONArray();
+		JsonArray actions = new JsonArray();
 		for(Action action : record.getActions()) {
-			JSONObject jsonAction = new JSONObject();
-			jsonAction.put("type", action.getType());
-			jsonAction.put("tick", action.getTick());
-			jsonAction.put("direction", action.getDirection());
-			actions.put(jsonAction);
+			JsonObject jsonAction = new JsonObject();
+			jsonAction.addProperty("type", action.getType());
+			jsonAction.addProperty("tick", action.getTick());
+			jsonAction.addProperty("direction", action.getDirection());
+			actions.add(jsonAction);
 		}
-		json.put("Actions", actions);
+		json.add("Actions", actions);
 		return json;
 	}
 	
-	private Recording jsonToRecording(JSONObject json) {
+	private Recording jsonToRecording(JsonObject json) {
 		Recording record = new Recording();
 		
-		record.setGameId(json.getString("gameId"));
-		record.setLevel(json.getInt("levelNumber"));
+		record.setGameId(json.get("gameId").getAsString());
+		record.setLevel(json.get("levelNumber").getAsInt());
 		
 		List<Action> actions = new ArrayList<>();
-		JSONArray jsonActions = new JSONArray();
-		for(int i = 0; i < jsonActions.length(); i++) {
-			JSONObject jsonAction = jsonActions.getJSONObject(i);
+		JsonArray jsonActions = new JsonArray();
+		for(int i = 0; i < jsonActions.size(); i++) {
+			JsonObject jsonAction = jsonActions.get(i).getAsJsonObject();
 			
-			String type = jsonAction.getString("type");
-			int tick = jsonAction.getInt("tick");
-			String direction = jsonAction.getString("direction");
+			String type = jsonAction.get("type").getAsString();
+			int tick = jsonAction.get("tick").getAsInt();;
+			String direction = jsonAction.get("direction").getAsString();
 			
 			actions.add(new Action(type, tick, direction));
 		}
