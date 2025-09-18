@@ -10,7 +10,10 @@ public class ExitLockTile extends Tile{
 
 	@Override
 	public void interact(Chap chap) {
-		
+		if(chap.getInventory().hasAllChips(chap.getGame().getGameMaze().countChips())) {
+			System.out.println("Level Complete!");
+		}
+		System.out.println("You need more chips!");
 	}
 
 }

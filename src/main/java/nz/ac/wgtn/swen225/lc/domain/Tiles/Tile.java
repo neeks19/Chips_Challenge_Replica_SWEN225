@@ -19,4 +19,6 @@ public abstract class Tile {
 	
 	public abstract void interact(Chap chap);
 	
+	public boolean isExit() {return false;}
+	
 }

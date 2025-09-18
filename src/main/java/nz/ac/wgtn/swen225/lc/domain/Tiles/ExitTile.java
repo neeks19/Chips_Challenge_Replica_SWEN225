@@ -10,10 +10,10 @@ public class ExitTile extends Tile{
 
 	@Override
 	public void interact(Chap chap) {
-		if(chap.getInventory().collectedChipCount() == chap.getGame().totalTreasuresCount()) {
-			System.out.println("Level Complete!");
-		}
-		System.out.println("You need more chips!");
+		chap.getGame().completeLevel();;
 	}
+	
+	@Override
+	public boolean isExit() {return true;}
 
 }
