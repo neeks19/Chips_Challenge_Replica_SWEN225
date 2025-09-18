@@ -6,9 +6,11 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 
 public class Maze {
     private final Tile[][] grid;
+    private final int numberOfChips;
 
-    public Maze(int rows, int cols) {
+    public Maze(int rows, int cols, int numberOfChips) {
         this.grid = new Tile[rows][cols];
+        this.numberOfChips = numberOfChips;
     }
 
     public Tile getTile(int row, int col) {
@@ -23,6 +25,7 @@ public class Maze {
     
     public int getRows() {return grid.length;}
     public int getCols() {return grid[0].length;}
+    public int initialNumberOfChips() {return numberOfChips;}
     /**
      * Counts chips on board
      * @return number of chips on board

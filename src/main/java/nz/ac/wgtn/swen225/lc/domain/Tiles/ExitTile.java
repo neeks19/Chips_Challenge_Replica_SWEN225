@@ -10,7 +10,7 @@ public class ExitTile extends Tile{
 
 	@Override
 	public void interact(Chap chap) {
-		chap.getGame().completeLevel();;
+		chap.getGame().completeLevel();
 	}
 	
 	@Override
