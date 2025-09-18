@@ -19,6 +19,10 @@ public class Inventory {
     
     public int collectedChipCount() {return chipCount;}
     
+    public boolean hasAllChips(int required) {
+    	return chipCount == required;
+    }
+    
     public String toString() {return "Inventory[keys="+keys+", chips="+chipCount+"]";}
     
 }
