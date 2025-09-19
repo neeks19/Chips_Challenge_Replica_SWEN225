@@ -6,22 +6,68 @@ import nz.ac.wgtn.swen225.lc.domain.*;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
-	JMenuBar menuBar;
-	JMenu settings;
-	JMenuItem home;
-	JMenuItem loadGame;
-	JMenuItem saveGame;
-	JMenuItem exitGame;
+	private JMenuBar menuBar;
+	
+	private JMenu settings;
+	
+	private JMenuItem home;
+	private JMenuItem loadGame;
+	private JMenuItem saveGame;
+	private JMenuItem exitGame;
+	
 	private static Timer gametime;
+	
+	static int second = 0;
+	static int currentTime = 0;
+	
+	private JLabel timerLabel;
+	
+	private Timer time;
+	
+	private Controller c = new Controller();
+	
+	private int update = 0;
 	
 	public void pause() {}
 	public GameScreen() {
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setSize(1200,800);
-		setLayout(new FlowLayout());
-		Controller c = new Controller();
-		addKeyListener(c);
-		
+		startTimer();
+
+	    addKeyListener(c);
+	    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	    setSize(1200,800);
+	    setLayout(new BorderLayout());
+
+	    setupMenu();
+	    JPanel gamePanel = new JPanel();
+	    gamePanel.setBackground(Color.BLACK);
+	    add(gamePanel, BorderLayout.CENTER);
+
+	    JPanel rightPanel = new JPanel(new FlowLayout());
+	    rightPanel.setPreferredSize(new Dimension(200, 0));
+	    timerLabel = new JLabel("Time: " + currentTime + "s");
+	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
+	    rightPanel.add(timerLabel);
+	    add(rightPanel, BorderLayout.EAST);
+
+	    this.setJMenuBar(menuBar);
+	    setVisible(true);
+	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource()==home) {new MenuScreen(); this.dispose();}
+		if (e.getSource()==loadGame) {
+		    LevelHandler levelHandler = new LevelHandler();
+		    levelHandler.loadGame();
+		    }
+		if (e.getSource()==saveGame) {
+			LevelHandler levelHandler = new LevelHandler();
+			levelHandler.save();
+			}
+		if (e.getSource()==exitGame) {LevelHandler.exit();}
+	}
+	
+	public void setupMenu() {
 		menuBar = new JMenuBar();
 		settings = new JMenu("Settings");
 		home = new JMenuItem("Home");
@@ -39,33 +85,25 @@ public class GameScreen extends JFrame implements ActionListener {
 		settings.add(saveGame);
 		settings.add(exitGame);
 		
-		menuBar.add(settings);
-		
-		this.setJMenuBar(menuBar);
-		setVisible(true);
+		menuBar.add(settings);	
+    }
+	
+	private void startTimer() {
+	    new Timer(100, e -> {
+	    	if (c.getTime()) {
+	    		update++;
+	    		if (update >= 10) { updateTime(); }
+	    	}
+	    }).start();
 	}
 	
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		if (e.getSource()==home) {new MenuScreen(); this.dispose();}
-		if (e.getSource()==loadGame) {
-		    LevelHandler levelHandler = new LevelHandler();
-		    levelHandler.loadGame();
-		    }
-		if (e.getSource()==saveGame) {
-			LevelHandler levelHandler = new LevelHandler();
-			levelHandler.save();
-			}
-		if (e.getSource()==exitGame) {LevelHandler.exit();}
+	public void updateTime() {
+		update = 0;
+		currentTime++;
+        timerLabel.setText("Time: " + currentTime + "s");
 	}
-	
-	private static void time() {
-		gametime = new Timer(1000, new ActionListener() {
 
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				
-			}});
-		gametime.start();
-	}
+	
 }
+
+
