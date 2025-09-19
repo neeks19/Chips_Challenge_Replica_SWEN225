@@ -6,7 +6,6 @@ import java.util.*;
 import java.awt.event.*;
 
 public class Controller implements KeyListener {
-<<<<<<< HEAD
 	private GameScreen screen;
 	private Recorder r = new Recorder();
 	
@@ -14,8 +13,6 @@ public class Controller implements KeyListener {
 		this.screen = screen;
 	}
 	public Controller() {}
-=======
->>>>>>> origin/appbranch
 	private boolean isGamePaused = false;
 	private LevelHandler l = new LevelHandler();
 	private Chap c = l.getC();
@@ -30,10 +27,7 @@ public class Controller implements KeyListener {
 		
 		int keyCode = e.getKeyCode();
 		if (!isGamePaused) {
-<<<<<<< HEAD
 			r.recordAction(keyCode, screen.getUpdate());
-=======
->>>>>>> origin/appbranch
 		
 		    if (keyCode == KeyEvent.VK_W) { c.move(Direction.UP,m);   }
 		    if (keyCode == KeyEvent.VK_A) { c.move(Direction.LEFT,m); }
@@ -62,20 +56,14 @@ public class Controller implements KeyListener {
 			if (!isGamePaused) {
 	    		isGamePaused = true;
 	    		time = false;
-<<<<<<< HEAD
 	    		r.stopRecording();
-=======
->>>>>>> origin/appbranch
 			}
 		}
 		if (keyCode == KeyEvent.VK_ESCAPE) {
 			if (isGamePaused) {
 		    	isGamePaused = false;
 		    	time = true;
-<<<<<<< HEAD
 		    	r.startRecording();
-=======
->>>>>>> origin/appbranch
 			}
 		}
 		
