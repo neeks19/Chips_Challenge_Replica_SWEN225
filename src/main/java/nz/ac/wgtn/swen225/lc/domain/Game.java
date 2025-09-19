@@ -3,11 +3,15 @@ package nz.ac.wgtn.swen225.lc.domain;
 public class Game {
     private Maze maze;
     private Chap chap;
-
+    //Temporary Constructor
+    public Game() {
+    	this.maze = new Maze(5,5,10);
+    	this.chap = new Chap(2,3);
+    }
+    //Use this constructor
     public Game(Maze maze, Chap chap) {
     	this.maze = maze;
     	this.chap = chap;
-    	chap.setGame(this);
     }
     
     public void completeLevel() {

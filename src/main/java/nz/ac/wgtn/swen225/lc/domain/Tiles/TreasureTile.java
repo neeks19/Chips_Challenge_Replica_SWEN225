@@ -6,14 +6,13 @@ import nz.ac.wgtn.swen225.lc.domain.Maze;
 public class TreasureTile extends Tile{
 	private boolean collected = false;
 	
-	public TreasureTile(int x, int y) {super(x, y, true);}
+	public TreasureTile() {super(true);}
 	
 	@Override
-	public void interact(Chap chap) {
+	public void interact(Chap chap, Maze maze, int x, int y) {
 		if(!collected) {
 			chap.getInventory().addChip();
-			Maze maze = chap.getGame().getGameMaze();
-			maze.setTile(getX(), getY(), new FreeTile(getX(), getY(), true));
+			maze.setTile(x, y, new FreeTile());
 			collected = true;
 		}
 	}
