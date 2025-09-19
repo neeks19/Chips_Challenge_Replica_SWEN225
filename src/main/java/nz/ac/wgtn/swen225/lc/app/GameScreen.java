@@ -6,7 +6,10 @@ import nz.ac.wgtn.swen225.lc.domain.*;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
+<<<<<<< HEAD
 	Controller c = new Controller(this);
+=======
+>>>>>>> origin/appbranch
 	private JMenuBar menuBar;
 	
 	private JMenu settings;
@@ -25,6 +28,11 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	private Timer time;
 	
+<<<<<<< HEAD
+=======
+	private Controller c = new Controller();
+	
+>>>>>>> origin/appbranch
 	private int update = 0;
 	
 	public void pause() {}
@@ -101,8 +109,11 @@ public class GameScreen extends JFrame implements ActionListener {
 		currentTime++;
         timerLabel.setText("Time: " + currentTime + "s");
 	}
+<<<<<<< HEAD
 	
 	public int getUpdate() { return update; }
+=======
+>>>>>>> origin/appbranch
 
 	
 }
