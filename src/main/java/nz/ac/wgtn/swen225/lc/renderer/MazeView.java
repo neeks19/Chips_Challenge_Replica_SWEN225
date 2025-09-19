@@ -1,14 +1,24 @@
 package nz.ac.wgtn.swen225.lc.renderer;
 
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class MazeView extends JPanel {
- private static final int FOCUS_SIZE = 9; // 9x9 focus region
- private static final int TILE_SIZE = 50; // pixels per tile
+ private static final int FOCUS_SIZE = 9;
+ private static final int TILE_SIZE = 50;
  private Maze maze;
+
 
  public MazeView(Maze maze) {
   this.maze = maze;
@@ -23,10 +33,10 @@ public class MazeView extends JPanel {
 
   if (maze == null) return;
 
-  Point playerPos = maze.getPlayerPosition();
+  Actor player = maze.getPlayer();
   Tile[][] tiles = maze.getTiles();
-  int startRow = playerPos.row() - FOCUS_SIZE / 2;
-  int startCol = playerPos.col() - FOCUS_SIZE / 2;
+  int startRow = player.getY() - FOCUS_SIZE / 2;
+  int startCol = player.getX() - FOCUS_SIZE / 2;
 
   for (int y = 0; y < FOCUS_SIZE; y++) {
    for (int x = 0; x < FOCUS_SIZE; x++) {
@@ -45,20 +55,25 @@ public class MazeView extends JPanel {
   if (row < 0 || col < 0 || row >= tiles.length || col >= tiles[0].length)
    return SpriteLoader.getSprite("floor");
   Tile t = tiles[row][col];
-  switch (t.name()) {
-   case "wall": return SpriteLoader.getSprite("wall");
-   case "treasure": return SpriteLoader.getSprite("treasure");
-   case "exitLock": return SpriteLoader.getSprite("exitLock");
-   case "exit": return SpriteLoader.getSprite("exit");
-   case "info": return SpriteLoader.getSprite("info");
-   case "key":
-    // Example: handle key color
-    return SpriteLoader.getSprite(t.colour().toLowerCase() + "_key");
-   case "door":
-    return SpriteLoader.getSprite(t.colour().toLowerCase() + "_door");
-   case "empty": return SpriteLoader.getSprite("floor");
-   default: return SpriteLoader.getSprite("floor");
-  }
+
+  if (t instanceof WallTile)
+   return SpriteLoader.getSprite("wall");
+  if (t instanceof TreasureTile)
+   return SpriteLoader.getSprite("treasure");
+  if (t instanceof ExitLockTile)
+   return SpriteLoader.getSprite("exitLock");
+  if (t instanceof ExitTile)
+   return SpriteLoader.getSprite("exit");
+  if (t instanceof InfoFieldTile)
+   return SpriteLoader.getSprite("info");
+  if (t instanceof KeyTile)
+   return SpriteLoader.getSprite("key"); // single key sprite
+  if (t instanceof LockedDoorTile)
+   return SpriteLoader.getSprite("door"); // single door sprite
+  if (t instanceof FreeTile)
+   return SpriteLoader.getSprite("floor");
+
+  return SpriteLoader.getSprite("floor");
  }
 
  public void updateMaze(Maze maze) {
