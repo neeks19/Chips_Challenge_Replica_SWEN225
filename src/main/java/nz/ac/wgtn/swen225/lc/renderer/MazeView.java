@@ -17,11 +17,10 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 public class MazeView extends JPanel {
  private static final int FOCUS_SIZE = 9;
  private static final int TILE_SIZE = 50;
- private Maze maze;
+ private Game game;
 
-
- public MazeView(Maze maze) {
-  this.maze = maze;
+ public MazeView(Game game) {
+  this.game = game;
   setPreferredSize(new Dimension(FOCUS_SIZE * TILE_SIZE, FOCUS_SIZE * TILE_SIZE));
  }
 
@@ -31,10 +30,10 @@ public class MazeView extends JPanel {
   g.setColor(new Color(46, 39, 82));
   g.fillRect(0, 0, getWidth(), getHeight());
 
-  if (maze == null) return;
+  if (game == null) return;
 
-  Actor player = maze.getPlayer();
-  Tile[][] tiles = maze.getTiles();
+  Actor player = game.getChap();
+  Tile[][] tiles = game.getGameMaze().getTiles();
   int startRow = player.getY() - FOCUS_SIZE / 2;
   int startCol = player.getX() - FOCUS_SIZE / 2;
 
@@ -67,17 +66,17 @@ public class MazeView extends JPanel {
   if (t instanceof InfoFieldTile)
    return SpriteLoader.getSprite("info");
   if (t instanceof KeyTile)
-   return SpriteLoader.getSprite("key"); // single key sprite
+   return SpriteLoader.getSprite("key");
   if (t instanceof LockedDoorTile)
-   return SpriteLoader.getSprite("door"); // single door sprite
+   return SpriteLoader.getSprite("door");
   if (t instanceof FreeTile)
    return SpriteLoader.getSprite("floor");
 
   return SpriteLoader.getSprite("floor");
  }
 
- public void updateMaze(Maze maze) {
-  this.maze = maze;
+ public void updateGame(Game game) {
+  this.game = game;
   repaint();
  }
 }
