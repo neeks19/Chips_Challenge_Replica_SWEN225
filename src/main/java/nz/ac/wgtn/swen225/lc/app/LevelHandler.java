@@ -11,9 +11,9 @@ import javax.swing.*;
 public class LevelHandler {
 	 private Load l = new Load();
 	 private Game g = new Game();
-	 private Save s = new Save(g);
 	 private Maze m = new Maze(10,10,10);
 	 private Chap c = new Chap(5,5);
+	 private Save s = new Save(g,c);
 	 public boolean time = true;
 	 
 	public Chap getC() {

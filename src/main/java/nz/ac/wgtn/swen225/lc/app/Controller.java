@@ -1,9 +1,18 @@
 package nz.ac.wgtn.swen225.lc.app;
 import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.renderer.*;
+import nz.ac.wgtn.swen225.lc.recorder.*;
 import java.util.*;
 import java.awt.event.*;
 
 public class Controller implements KeyListener {
+	private GameScreen screen;
+	private Recorder r = new Recorder();
+	
+	public Controller(GameScreen screen) {
+		this.screen = screen;
+	}
+	public Controller() {}
 	private boolean isGamePaused = false;
 	private LevelHandler l = new LevelHandler();
 	private Chap c = l.getC();
@@ -18,6 +27,7 @@ public class Controller implements KeyListener {
 		
 		int keyCode = e.getKeyCode();
 		if (!isGamePaused) {
+			r.recordAction(keyCode, screen.getUpdate());
 		
 		    if (keyCode == KeyEvent.VK_W) { c.move(Direction.UP,m);   }
 		    if (keyCode == KeyEvent.VK_A) { c.move(Direction.LEFT,m); }
@@ -25,6 +35,7 @@ public class Controller implements KeyListener {
 	    	if (keyCode == KeyEvent.VK_S) { c.move(Direction.DOWN,m); }
 		
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
+		    	r.stopRecording();
 		    	exit();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_S) {
@@ -45,12 +56,14 @@ public class Controller implements KeyListener {
 			if (!isGamePaused) {
 	    		isGamePaused = true;
 	    		time = false;
+	    		r.stopRecording();
 			}
 		}
 		if (keyCode == KeyEvent.VK_ESCAPE) {
 			if (isGamePaused) {
 		    	isGamePaused = false;
 		    	time = true;
+		    	r.startRecording();
 			}
 		}
 		
