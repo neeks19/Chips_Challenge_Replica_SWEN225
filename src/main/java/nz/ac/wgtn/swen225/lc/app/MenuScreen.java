@@ -61,7 +61,8 @@ public class MenuScreen extends JFrame {
     	this.dispose();
     }
     public void loadGame() {
-    	LevelHandler.loadGame();
+    	LevelHandler levelHandler = new LevelHandler();
+    	levelHandler.loadGame();
     }
     public void exit() {LevelHandler.exit();}
 }

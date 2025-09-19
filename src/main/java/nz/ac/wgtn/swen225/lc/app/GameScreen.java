@@ -14,7 +14,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	JMenuItem exitGame;
 	private static Timer gametime;
 	
-	public static void pause() {}
+	public void pause() {}
 	public GameScreen() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(1200,800);
@@ -48,8 +48,14 @@ public class GameScreen extends JFrame implements ActionListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource()==home) {new MenuScreen(); this.dispose();}
-		if (e.getSource()==loadGame) {LevelHandler.loadGame();}
-		if (e.getSource()==saveGame) {LevelHandler.save();}
+		if (e.getSource()==loadGame) {
+		    LevelHandler levelHandler = new LevelHandler();
+		    levelHandler.loadGame();
+		    }
+		if (e.getSource()==saveGame) {
+			LevelHandler levelHandler = new LevelHandler();
+			levelHandler.save();
+			}
 		if (e.getSource()==exitGame) {LevelHandler.exit();}
 	}
 	
@@ -60,5 +66,6 @@ public class GameScreen extends JFrame implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				
 			}});
+		gametime.start();
 	}
 }

@@ -1,26 +1,25 @@
 package nz.ac.wgtn.swen225.lc.app;
 
 import java.io.File;
+import nz.ac.wgtn.swen225.lc.persistence.*;
+import nz.ac.wgtn.swen225.lc.domain.*;
 
 import javax.swing.*;
 
 public class LevelHandler {
+	 Load l = new Load();
+	 Game g = new Game();
+	 Save s = new Save(g);
 	
 	public static void startLevel() {     	
 	    new GameScreen();
 	    System.out.println("Level started");
 	}
 	
-	public static void loadGame() {
-    	JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setCurrentDirectory(new File("src/nz/ac/wgtn/swen225/lc"));
-        int result = fileChooser.showOpenDialog(null);
-    	System.out.println("Choose level to load");
-	}
-	
-	public static void save() {}
-	public static void level1() {}
-	public static void level2() {}
+	public void loadGame() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
+	public void level1() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
+	public void level2() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
+	public void save() {s.save();}
 	
 	public static void exit() {System.exit(0);}
 }
