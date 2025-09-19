@@ -14,5 +14,5 @@ public abstract class Actor {
 
     public void setPos(int x, int y) { this.x = x; this.y =y; }
 
-    public abstract void move(Direction dir);
+    public abstract boolean move(Direction dir, Maze m);
 }

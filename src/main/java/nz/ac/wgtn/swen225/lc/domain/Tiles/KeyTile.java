@@ -2,17 +2,18 @@ package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
 import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Key;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
 
 public class KeyTile extends Tile{
 	private final Key key;
 	
-	public KeyTile(int x, int y, Key key) {
-		super(x, y, true);
+	public KeyTile(Key key) {
+		super(true);
 		this.key = key;
 	}
 
 	@Override
-	public void interact(Chap chap) {
+	public void interact(Chap chap, Maze maze, int x, int y) {
 		chap.getInventory().addKey(key);
 	}
 	

@@ -4,27 +4,29 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class Chap extends Actor {
     private final Inventory inventory = new Inventory();
-    private final Game game;
 
-    public Chap(int x, int y, Game g) {
+    public Chap(int x, int y) {
 		super(x, y);
-		this.game = g;
     }
 
     @Override
-    public void move(Direction dir) {
+    public boolean move(Direction dir, Maze m) {
+    	if (dir == null) {
+            throw new IllegalArgumentException("Direction cannot be null");
+        }
     	int newX = getX() + dir.dx();
     	int newY = getY() + dir.dy();
+    	
+    	m.checkBounds(newX, newY);
+
+        Tile tile = m.getTile(newX,newY);
+
+        if (tile.isWalkable(this)) return false;
+        
+        tile.interact(this, m, newX, newY);
         setPos(newX,newY);
-
-        Tile tile = game.getGameMaze().getTile(newX,newY);
-
-        if (tile.isWalkable(this)) {
-            tile.interact(this);
-        }
+        return true;
     }
 
     public Inventory getInventory() {return inventory;}
-    
-    public Game getGame() {return game;}
 }

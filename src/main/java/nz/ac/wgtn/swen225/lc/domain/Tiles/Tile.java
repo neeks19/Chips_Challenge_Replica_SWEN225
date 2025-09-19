@@ -1,22 +1,19 @@
-package nz.ac.wgtn.swen225.lc.domain.Tiles;
-
-import nz.ac.wgtn.swen225.lc.domain.Chap;
-
-public abstract class Tile {
-	private final int x;
-	private final int y;
-	private boolean walkable;
+	package nz.ac.wgtn.swen225.lc.domain.Tiles;
 	
-	public Tile(int x, int y, boolean walkable) {
-		this.x = x;
-		this.y = y;
-		this.walkable = walkable;
+	import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+	
+	public abstract class Tile {
+		private boolean walkable;
+		
+		public Tile(boolean walkable) {
+			this.walkable = walkable;
+		}
+		
+		public boolean isWalkable(Chap chap) {return walkable;}
+		
+		public abstract void interact(Chap chap, Maze maze, int x, int y);
+		
+		public boolean isExit() {return false;}
+		
 	}
-	
-	public int getX() {return x;}
-	public int getY() {return y;}
-	public boolean isWalkable(Chap chap) {return walkable;}
-	
-	public abstract void interact(Chap chap);
-	
-}

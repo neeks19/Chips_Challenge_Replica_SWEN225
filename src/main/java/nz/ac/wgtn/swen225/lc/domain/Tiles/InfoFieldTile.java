@@ -1,17 +1,18 @@
 package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
 import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
 
 public class InfoFieldTile extends Tile{
 
 	private final String info;
-	public InfoFieldTile(int x, int y, boolean walkable, String info) {
-		super(x, y, walkable);
+	public InfoFieldTile(String info) {
+		super(true);
 		this.info = info;
 	}
 
 	@Override
-	public void interact(Chap chap) {
+	public void interact(Chap chap, Maze maze, int x, int y) {
 		//Print info using Java Swing
 		System.out.println(info);
 	}
