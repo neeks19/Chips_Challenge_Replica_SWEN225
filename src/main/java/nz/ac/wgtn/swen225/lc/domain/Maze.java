@@ -11,9 +11,9 @@ public class Maze {
     private final int numberOfChips;
     /*TODO Fix constructor to either generate a maze
      * or remove it entirely*/ 
-    public Maze(int rows, int cols, int numberOfChips) {
-    	checkMazeBounds(rows, cols, numberOfChips);
-        this.grid = new Tile[rows][cols];
+    public Maze(int cols, int rows, int numberOfChips) {
+    	checkMazeBounds(cols, rows, numberOfChips);
+        this.grid = new Tile[cols][rows];
         this.numberOfChips = numberOfChips;
     }
     /**
@@ -35,18 +35,18 @@ public class Maze {
     	return Arrays.stream(grid).map(Tile[]::clone).toArray(Tile[][]::new);
     }
 
-    public Tile getTile(int row, int col) {
-    	checkBounds(row, col);
-        return grid[row][col];
+    public Tile getTile(int col, int row) {
+    	checkBounds(col, row);
+        return grid[col][row];
     }
     
-    public void setTile(int row, int col, Tile tile) {
-    	checkBounds(row, col);
-    	grid[row][col] = tile; 
+    public void setTile(int col, int row, Tile tile) {
+    	checkBounds(col, row);
+    	grid[col][row] = tile; 
     }
     
-    public int getRows() {return grid.length;}
-    public int getCols() {return grid[0].length;}
+    public int getCols() {return grid.length;}
+    public int getRows() {return grid[0].length;}
     public int initialNumberOfChips() {return numberOfChips;}
     /**
      * Counts chips on board
@@ -59,12 +59,30 @@ public class Maze {
                 .count();
     }
     
+    public String toString() {
+    	StringBuilder sb = new StringBuilder();
+        for (Tile[] row : grid) {
+            for (Tile t : row) {
+                sb.append(t == null ? ' ' : t.symbol());
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+    
     public int getCollectedChips() {
         return numberOfChips - countChips();
     }
     
-    private void checkMazeBounds(int rows, int cols, int numberOfChips) {
-    	if(rows <= 0 || cols <= 0 || numberOfChips < 0) {
+    
+    public void checkBounds(int col, int row) {
+        if (col < 0 || col >= getCols() || row < 0 || row >= getRows()) {
+            throw new IllegalArgumentException("Invalid position: (" + col + "," + row + ")");
+        }
+    }
+    
+    private void checkMazeBounds(int cols, int rows, int numberOfChips) {
+    	if(cols <= 0 || rows <= 0 || numberOfChips < 0) {
     		throw new IllegalArgumentException("Invalid parameters!");
     	}
     }
@@ -75,12 +93,4 @@ public class Maze {
             throw new IllegalArgumentException("Invalid grid dimensions!");
         }
     }
-    
-    
-    public void checkBounds(int row, int col) {
-        if (row < 0 || row >= getRows() || col < 0 || col >= getCols()) {
-            throw new IllegalArgumentException("Invalid position: (" + row + "," + col + ")");
-        }
-    }
-
 }

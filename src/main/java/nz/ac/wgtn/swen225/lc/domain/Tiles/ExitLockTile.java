@@ -15,4 +15,7 @@ public class ExitLockTile extends Tile{
 		System.out.println("You need more chips!");
 	}
 
+	@Override
+	public char symbol() {return 'L';}
+
 }

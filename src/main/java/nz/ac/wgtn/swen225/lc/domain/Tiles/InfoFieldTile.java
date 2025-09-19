@@ -17,4 +17,7 @@ public class InfoFieldTile extends Tile{
 		System.out.println(info);
 	}
 
+	@Override
+	public char symbol() {return '?';}
+
 }

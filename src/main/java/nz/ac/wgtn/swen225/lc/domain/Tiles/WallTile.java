@@ -10,4 +10,7 @@ public class WallTile extends Tile{
     public void interact(Chap chap, Maze maze, int x, int y) {
         throw new IllegalArgumentException("Chap cannot stand on wall");
     }
+
+	@Override
+	public char symbol() {return 'W';}
 }

@@ -12,10 +12,13 @@ public class TreasureTile extends Tile{
 	public void interact(Chap chap, Maze maze, int x, int y) {
 		if(!collected) {
 			chap.getInventory().addChip();
-			maze.setTile(x, y, new FreeTile());
 			collected = true;
+			maze.setTile(x, y, new FreeTile());
 		}
 	}
 	
 	public boolean isCollected() {return collected;}
+
+	@Override
+	public char symbol() {return '*';}
 }

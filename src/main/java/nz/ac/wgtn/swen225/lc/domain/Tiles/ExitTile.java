@@ -15,4 +15,7 @@ public class ExitTile extends Tile{
 	@Override
 	public boolean isExit() {return true;}
 
+	@Override
+	public char symbol() {return 'X';}
+
 }
