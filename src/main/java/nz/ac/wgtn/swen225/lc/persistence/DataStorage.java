@@ -2,10 +2,7 @@ package nz.ac.wgtn.swen225.lc.persistence;
 
 import java.io.Serializable;
 
-import nz.ac.wgtn.swen225.lc.domain.Chap;
-import nz.ac.wgtn.swen225.lc.domain.Game;
-import nz.ac.wgtn.swen225.lc.domain.Inventory;
-import nz.ac.wgtn.swen225.lc.domain.Maze;
+import nz.ac.wgtn.swen225.lc.domain.*;
 
 // Stores the data to be written into a json file
 public class DataStorage implements Serializable {
@@ -16,13 +13,16 @@ public class DataStorage implements Serializable {
 	
 	// Game state
 	private Game game;
-	private Chap chap;
-	private Maze maze;
-	private Inventory inventory;
+	private transient Chap chap;
+	private transient Maze maze;
+	private transient Inventory inventory;
 	
 	// Setter methods to update the data currently stored 
 	public void setGame(Game game) {
 		this.game = game;
+		this.chap = game.getChap();
+		this.maze = game.getGameMaze();
+		this.inventory = chap.getInventory();
 	}
 	
 	public void setChap(Chap chap) {

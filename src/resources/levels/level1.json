@@ -1,0 +1,22 @@
+{
+  "game": {
+    "maze": {
+      "grid": [
+        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+      ],
+      "numberOfChips": 10
+    },
+    "chap": {
+      "inventory": {
+        "keys": {},
+        "chipCount": 0
+      },
+      "x": 2,
+      "y": 3
+    }
+  }
+}

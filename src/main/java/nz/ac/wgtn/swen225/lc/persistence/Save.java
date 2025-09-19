@@ -4,10 +4,8 @@ import java.io.*;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import nz.ac.wgtn.swen225.lc.domain.Chap;
-import nz.ac.wgtn.swen225.lc.domain.Game;
-import nz.ac.wgtn.swen225.lc.domain.Inventory;
-import nz.ac.wgtn.swen225.lc.domain.Maze;
+import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 // Saves the current game state into a .json file
 public class Save {
@@ -16,22 +14,20 @@ public class Save {
 	private Maze maze;
 	private Inventory inventory;
 	
-	public Save(Game game) {
+	public Save(Game game, Chap chap) {
 		this.game = game;
-		
-		// thinking about getting other stuff through game
-		//this.chap = game.getChap() 
-		
-		this.chap = new Chap(5, 5, this.game);
-		this.maze = new Maze(10, 10, 5);
-		this.inventory = new Inventory();
+		this.chap = chap;
+		this.maze = game.getGameMaze();
+		this.inventory = chap.getInventory();
 	}
 	
-	// Saves the current game state
+	/*
+	 * Saves the current game state
+	 */
 	public void save() {
 		try {
 			Gson gson = new GsonBuilder().setPrettyPrinting().create();
-			FileWriter writer = new FileWriter("levels\\save.json");
+			FileWriter writer = new FileWriter("src/resources/levels/save.json");
 	
 			DataStorage ds = new DataStorage();
 			
@@ -52,9 +48,18 @@ public class Save {
 	//testing 
 	public static void main(String[] args) {
 		Game game = new Game();
-		Save save = new Save(game);
-		save.save();
+		Chap chap = game.getChap();
+		Maze maze = game.getGameMaze();
+		Tile[][] grid = maze.getTiles();
+		for (int i = 0; i < grid.length; i++) {
+			for (int j = 0; j < grid[0].length; j++) {
+				maze.setTile(i, j, new FreeTile());
+			}
+		}
+		maze.setTile(1, 1, new TreasureTile());
 		
+		Save save = new Save(game, chap);
+		save.save();
 	}
 	
 }

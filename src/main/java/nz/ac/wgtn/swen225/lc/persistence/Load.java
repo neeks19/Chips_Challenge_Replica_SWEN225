@@ -1,33 +1,36 @@
 package nz.ac.wgtn.swen225.lc.persistence;
 
-import java.io.*;
-import com.google.gson.Gson;
+import java.io.FileReader;
+import java.io.IOException;
+import java.lang.reflect.Type;
 
-import nz.ac.wgtn.swen225.lc.domain.Chap;
-import nz.ac.wgtn.swen225.lc.domain.Game;
-import nz.ac.wgtn.swen225.lc.domain.Inventory;
-import nz.ac.wgtn.swen225.lc.domain.Maze;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.InstanceCreator;
+
+import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 // Allows the user to load game given a .json file
 public class Load {
-	private Game game;
-	private Chap chap;
-	private Maze maze;
-	private Inventory inventory;
-	
+	/*
+	 * Returns a DataStorage class containing all relevant game information
+	 */
 	public DataStorage load(String file) {
 		try {
-			Gson gson = new Gson();
+			Gson gson = new GsonBuilder()
+				    .registerTypeAdapter(Tile.class, new InstanceCreator<Tile>() {
+						@Override
+						public Tile createInstance(Type type) {
+							return new FreeTile();
+						}
+				    })
+				    .create();
 			FileReader reader = new FileReader(file);
 			
 			DataStorage ds = gson.fromJson(reader, DataStorage.class);
 			reader.close();
-			
-			this.game = ds.getGame();
-			this.chap = ds.getChap();
-			this.maze = ds.getMaze();
-			this.inventory = ds.getInventory();
-			
+
 			return ds;
 			
 		} catch (IOException e) {
@@ -40,10 +43,11 @@ public class Load {
 	// temporary testing while fields arent fixed
 	public static void main(String[] args) {
 		Load load = new Load();
-		DataStorage ds = load.load("levels\\save.json");
+		DataStorage ds = load.load("src/resources/levels/save.json");
 		System.out.println(ds.getGame());
-		System.out.println(ds.getChap());
-		System.out.println(ds.getMaze());
-		System.out.println(ds.getInventory());
+		Game game = ds.getGame();
+		System.out.println(game.getChap());
+		System.out.println(game.getGameMaze());
+		System.out.println(game.getChap().getInventory());
 	}
 }
