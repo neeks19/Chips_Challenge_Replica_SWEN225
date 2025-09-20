@@ -3,6 +3,8 @@ package nz.ac.wgtn.swen225.lc.app;
 import java.awt.event.*;
 import javax.swing.*;
 import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.renderer.MazeView;
+
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
@@ -37,6 +39,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	    setLayout(new BorderLayout());
 
 	    setupMenu();
+	    
 	    JPanel gamePanel = new JPanel();
 	    gamePanel.setBackground(Color.BLACK);
 	    add(gamePanel, BorderLayout.CENTER);

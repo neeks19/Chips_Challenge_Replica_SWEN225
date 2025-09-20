@@ -10,7 +10,7 @@ public class Controller implements KeyListener {
 	private Recorder r = new Recorder();
 	
 	public Controller(GameScreen screen) {
-		this.screen = screen;
+			this.screen = screen;
 	}
 	public Controller() {}
 	private boolean isGamePaused = false;
@@ -27,13 +27,13 @@ public class Controller implements KeyListener {
 		
 		int keyCode = e.getKeyCode();
 		if (!isGamePaused) {
-			r.recordAction(keyCode, screen.getUpdate());
-		
+				r.recordAction(keyCode, screen.getUpdate());
+
 		    if (keyCode == KeyEvent.VK_W) { c.move(Direction.UP,m);   }
 		    if (keyCode == KeyEvent.VK_A) { c.move(Direction.LEFT,m); }
 		    if (keyCode == KeyEvent.VK_D) { c.move(Direction.RIGHT,m);}
-	    	if (keyCode == KeyEvent.VK_S) { c.move(Direction.DOWN,m); }
-		
+	    if (keyCode == KeyEvent.VK_S) { c.move(Direction.DOWN,m); }
+	    	
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
 		    	r.stopRecording();
 		    	exit();
