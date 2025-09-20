@@ -38,4 +38,6 @@ public class Game {
     public Maze getGameMaze() {return maze;}
     
     public void setGameMaze(Maze maze) {this.maze = maze;}
+    
+    public String toString() {return "Game[\n"+maze+","+chap+"]";}
 }
