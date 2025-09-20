@@ -1,17 +1,30 @@
 package nz.ac.wgtn.swen225.lc.app;
 
-import java.io.File;
 import nz.ac.wgtn.swen225.lc.persistence.*;
 import nz.ac.wgtn.swen225.lc.domain.*;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
 public class LevelHandler {
-	 Load l = new Load();
-	 Game g = new Game();
-	 Save s = new Save(g);
+	 private Load l = new Load();
+	 private Game g = new Game();
+	 private Maze m = new Maze(10,10,10);
+	 private Chap c = new Chap(5,5);
+	 private Save s = new Save(g,c);
+	 public boolean time = true;
+	 
+	public Chap getC() {
+		return c;
+	}
+	public Maze getM() {
+		return m;
+	}
 	
-	public static void startLevel() {     	
+	
+	public void startLevel() {     	
 	    new GameScreen();
 	    System.out.println("Level started");
 	}
@@ -22,4 +35,7 @@ public class LevelHandler {
 	public void save() {s.save();}
 	
 	public static void exit() {System.exit(0);}
+	
+
+
 }
