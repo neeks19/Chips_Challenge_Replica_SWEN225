@@ -11,5 +11,7 @@ public class FreeTile extends Tile{
 
 	@Override
 	public char symbol() {return '-';}
+	
+	public String toString() {return "FreeTile";}
 
 }

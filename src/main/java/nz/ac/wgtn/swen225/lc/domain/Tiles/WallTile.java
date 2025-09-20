@@ -13,4 +13,6 @@ public class WallTile extends Tile{
 
 	@Override
 	public char symbol() {return 'W';}
+	
+	public String toString() {return "WallTile";}
 }

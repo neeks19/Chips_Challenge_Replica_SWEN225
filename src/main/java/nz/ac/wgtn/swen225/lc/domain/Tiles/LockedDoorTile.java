@@ -22,4 +22,7 @@ public class LockedDoorTile extends Tile{
 	@Override
 	public char symbol() {return 'D';}
 	
+	public Colour getDoorColour() {return colour;}
+	
+	public String toString() {return "LockedDoorTile["+colour+"]";}
 }

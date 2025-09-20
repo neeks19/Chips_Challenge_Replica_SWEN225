@@ -12,7 +12,7 @@ public class Chap extends Actor {
     @Override
     public boolean move(Direction dir, Maze m) {
     	if (dir == null) {
-            throw new IllegalArgumentException("Direction cannot be null");
+            throw new IllegalStateException("Direction cannot be null");
         }
     	int newX = getX() + dir.dx();
     	int newY = getY() + dir.dy();

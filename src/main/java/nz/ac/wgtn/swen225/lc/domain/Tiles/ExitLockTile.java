@@ -17,5 +17,7 @@ public class ExitLockTile extends Tile{
 
 	@Override
 	public char symbol() {return 'L';}
+	
+	public String toString() {return "ExitLockTile";}
 
 }

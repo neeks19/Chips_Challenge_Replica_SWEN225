@@ -21,4 +21,8 @@ public class KeyTile extends Tile{
 	@Override
 	public char symbol() {return 'K';}
 	
+	public Key getKey() {return key;}
+	
+	public String toString() {return "KeyTile["+key+"]";}
+	
 }

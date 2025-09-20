@@ -17,5 +17,7 @@ public class ExitTile extends Tile{
 
 	@Override
 	public char symbol() {return 'X';}
+	
+	public String toString() {return "ExitTile";}
 
 }

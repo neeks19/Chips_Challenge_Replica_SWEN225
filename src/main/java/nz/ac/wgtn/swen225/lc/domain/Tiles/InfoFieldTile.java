@@ -19,5 +19,9 @@ public class InfoFieldTile extends Tile{
 
 	@Override
 	public char symbol() {return '?';}
+	
+	public String getInfo() {return info;}
+	
+	public String toString() {return "InfoTile["+info+"]";}
 
 }

@@ -1,6 +1,7 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
@@ -10,10 +11,10 @@ public class Maze {
     private final Tile[][] grid;
     private final int numberOfChips;
     /*TODO Fix constructor to either generate a maze
-     * or remove it entirely*/ 
+     * with tiles, or remove it entirely*/ 
     public Maze(int cols, int rows, int numberOfChips) {
     	checkMazeBounds(cols, rows, numberOfChips);
-        this.grid = new Tile[cols][rows];
+        this.grid = new Tile[rows][cols];
         this.numberOfChips = numberOfChips;
     }
     /**
@@ -37,16 +38,16 @@ public class Maze {
 
     public Tile getTile(int col, int row) {
     	checkBounds(col, row);
-        return grid[col][row];
+        return grid[row][col];
     }
     
     public void setTile(int col, int row, Tile tile) {
     	checkBounds(col, row);
-    	grid[col][row] = tile; 
+    	grid[row][col] = tile; 
     }
     
-    public int getCols() {return grid.length;}
-    public int getRows() {return grid[0].length;}
+    public int getCols() {return grid[0].length;}
+    public int getRows() {return grid.length;}
     public int initialNumberOfChips() {return numberOfChips;}
     /**
      * Counts chips on board
@@ -55,7 +56,7 @@ public class Maze {
     public int countChips() {
     	return (int) Arrays.stream(grid)
                 .flatMap(Arrays::stream)
-                .filter(t -> t instanceof TreasureTile chip && !chip.isCollected())
+                .filter(t -> t instanceof TreasureTile)
                 .count();
     }
     
@@ -63,7 +64,7 @@ public class Maze {
     	StringBuilder sb = new StringBuilder();
         for (Tile[] row : grid) {
             for (Tile t : row) {
-                sb.append(t == null ? ' ' : t.symbol());
+                sb.append(t == null ? '.' : t.symbol());
             }
             sb.append("\n");
         }
@@ -92,5 +93,13 @@ public class Maze {
     		|| !Arrays.stream(grid).allMatch(r -> r.length == grid[0].length)) {
             throw new IllegalArgumentException("Invalid grid dimensions!");
         }
+    	
+    	boolean hasNull = Arrays.stream(grid)
+                .flatMap(Arrays::stream)
+                .anyMatch(Objects::isNull);
+
+    	if (hasNull) {
+    		throw new IllegalArgumentException("Grid contains uninitialised (null) tiles!");
+    	}
     }
 }
