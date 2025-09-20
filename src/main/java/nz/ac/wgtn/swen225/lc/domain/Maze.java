@@ -3,6 +3,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 import java.util.Arrays;
 import java.util.Objects;
 
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 
@@ -15,6 +16,11 @@ public class Maze {
     public Maze(int cols, int rows, int numberOfChips) {
     	checkMazeBounds(cols, rows, numberOfChips);
         this.grid = new Tile[rows][cols];
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                grid[r][c] = new FreeTile();
+            }
+        }
         this.numberOfChips = numberOfChips;
     }
     /**
