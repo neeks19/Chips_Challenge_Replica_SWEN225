@@ -47,8 +47,8 @@ public class MazeView extends JPanel {
   }
   // Draw player at center
   BufferedImage playerImg = SpriteLoader.getSprite("player");
-  
-  g.drawImage(playerImg, player.getX() * TILE_SIZE, player.getY() * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
+
+  g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
  }
 
  private BufferedImage getTileImage(Tile[][] tiles, int row, int col) {
