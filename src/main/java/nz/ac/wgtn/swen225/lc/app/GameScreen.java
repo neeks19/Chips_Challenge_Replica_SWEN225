@@ -9,7 +9,7 @@ import nz.ac.wgtn.swen225.lc.recorder.*;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
-	Game g = new Game();
+	Game g;
 	Recorder r = new Recorder();
 	Controller c;
 	MazeView mazeView;
@@ -30,7 +30,10 @@ public class GameScreen extends JFrame implements ActionListener {
 	private int update = 0;
 	
 	public void pause() {}
-	public GameScreen() {
+	public GameScreen(Game g) { create(); }
+	public GameScreen() { g = new Game(); create();}
+	
+	public void create() {
 		r.startRecording();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	    setSize(1200,800);

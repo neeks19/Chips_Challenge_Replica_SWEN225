@@ -62,7 +62,6 @@ public class Controller implements KeyListener {
 	    		isGamePaused = true;
 	    		time = false;
 	    		r.stopRecording();
-	    		System.out.println(r.getC().getA());
 			}
 		}
 		if (keyCode == KeyEvent.VK_ESCAPE) {

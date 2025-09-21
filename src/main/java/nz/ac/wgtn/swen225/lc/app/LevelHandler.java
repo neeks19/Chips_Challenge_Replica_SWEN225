@@ -21,15 +21,19 @@ public class LevelHandler {
 		return m;
 	}
 	
+	public void startLevel(Game game) {
+		new GameScreen(game);
+	}
+	
 	
 	public void startLevel() {     	
 	    new GameScreen();
 	    System.out.println("Level started");
 	}
 	
-	public void loadGame() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
-	public void level1() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
-	public void level2() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
+	public void loadGame() {l.load("src/resources/levels/level1.json");}
+	public void level1() {l.load("src/resources/levels/level1.json");}
+	public void level2() {l.load("src/resources/levels/level1.json");}
 	public void save() {s.save(g);}
 	
 	public static void exit() {System.exit(0);}
