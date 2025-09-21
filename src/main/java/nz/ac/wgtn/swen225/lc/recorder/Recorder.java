@@ -31,6 +31,7 @@ public class Recorder {
 		if(isRecording) {
 			Action action = new Action(act, tick);
 			current.addAction(action);
+			System.out.println(action.toString());
 		}
 	}
 	
