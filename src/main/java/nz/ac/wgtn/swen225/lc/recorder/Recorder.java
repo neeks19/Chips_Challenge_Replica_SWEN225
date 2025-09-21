@@ -10,7 +10,7 @@ public class Recorder {
 	private Recording current;
 	private boolean isRecording;
 	
-	Recorder(){
+	public Recorder(){
 		isRecording = false;
 	}
 	
