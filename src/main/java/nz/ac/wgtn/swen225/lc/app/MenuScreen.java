@@ -13,8 +13,7 @@ public class MenuScreen extends JFrame {
     public MenuScreen() {
     	setFocusable(true);
     	requestFocusInWindow();
-    	Controller c = new Controller();
-    	addKeyListener(c);
+
     	
     	
     	//Generate application window

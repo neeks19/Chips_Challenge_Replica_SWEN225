@@ -5,7 +5,7 @@ public class Game {
     private Chap chap;
     //Temporary Constructor
     public Game() {
-    	this.maze = new Maze(5,5,10);
+    	this.maze = new Maze(9,9,10);
     	this.chap = new Chap(2,3);
     }
     //Use this constructor
