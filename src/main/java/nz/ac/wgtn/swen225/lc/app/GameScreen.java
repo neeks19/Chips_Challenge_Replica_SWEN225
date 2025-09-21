@@ -61,7 +61,7 @@ public class GameScreen extends JFrame implements ActionListener {
 		    }
 		if (e.getSource()==saveGame) {
 			LevelHandler levelHandler = new LevelHandler();
-			levelHandler.save();
+			//levelHandler.save();
 			}
 		if (e.getSource()==exitGame) {LevelHandler.exit();}
 	}
