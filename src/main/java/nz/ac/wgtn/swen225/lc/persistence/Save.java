@@ -9,6 +9,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 // Saves the current game state into a .json file
 public class Save {
+	/*
 	private Game game;
 	private Chap chap;
 	private Maze maze;
@@ -19,12 +20,12 @@ public class Save {
 		this.chap = chap;
 		this.maze = game.getGameMaze();
 		this.inventory = chap.getInventory();
-	}
+	}*/
 	
 	/*
 	 * Saves the current game state
 	 */
-	public void save() {
+	public static void save(Game game) {
 		try {
 			Gson gson = new GsonBuilder().setPrettyPrinting().create();
 			FileWriter writer = new FileWriter("src/resources/levels/save.json");
@@ -32,9 +33,9 @@ public class Save {
 			DataStorage ds = new DataStorage();
 			
 			ds.setGame(game);
-			ds.setChap(chap);
-			ds.setMaze(maze);
-			ds.setInventory(inventory);
+			ds.setChap(game.getChap());
+			ds.setMaze(game.getGameMaze());
+			ds.setInventory(game.getChap().getInventory());
 			
 			gson.toJson(ds, writer);
 			writer.close();
@@ -48,7 +49,6 @@ public class Save {
 	//testing 
 	public static void main(String[] args) {
 		Game game = new Game();
-		Chap chap = game.getChap();
 		Maze maze = game.getGameMaze();
 		Tile[][] grid = maze.getTiles();
 		for (int i = 0; i < grid.length; i++) {
@@ -58,8 +58,7 @@ public class Save {
 		}
 		maze.setTile(1, 1, new TreasureTile());
 		
-		Save save = new Save(game, chap);
-		save.save();
+		Save.save(game);
 	}
 	
 }
