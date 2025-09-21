@@ -3,6 +3,7 @@ package nz.ac.wgtn.swen225.lc.persistence;
 import java.io.*;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.stream.JsonWriter;
 
 import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
@@ -10,32 +11,22 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 // Saves the current game state into a .json file
 public class Save {
 	/*
-	private Game game;
-	private Chap chap;
-	private Maze maze;
-	private Inventory inventory;
-	
-	public Save(Game game, Chap chap) {
-		this.game = game;
-		this.chap = chap;
-		this.maze = game.getGameMaze();
-		this.inventory = chap.getInventory();
-	}*/
-	
-	/*
 	 * Saves the current game state
 	 */
 	public static void save(Game game) {
 		try {
-			Gson gson = new GsonBuilder().setPrettyPrinting().create();
+			
+			Gson gson = new GsonBuilder()
+					.setPrettyPrinting()
+					.registerTypeAdapter(Tile.class, new TileTypeAdapter())
+					.create();
+			
 			FileWriter writer = new FileWriter("src/resources/levels/save.json");
-	
+			
 			DataStorage ds = new DataStorage();
 			
 			ds.setGame(game);
-			ds.setChap(game.getChap());
-			ds.setMaze(game.getGameMaze());
-			ds.setInventory(game.getChap().getInventory());
+			
 			
 			gson.toJson(ds, writer);
 			writer.close();
@@ -48,15 +39,25 @@ public class Save {
 	
 	//testing 
 	public static void main(String[] args) {
-		Game game = new Game();
-		Maze maze = game.getGameMaze();
-		Tile[][] grid = maze.getTiles();
+		
+		Tile[][] grid = new Tile[7][7];
+		
 		for (int i = 0; i < grid.length; i++) {
 			for (int j = 0; j < grid[0].length; j++) {
-				maze.setTile(i, j, new FreeTile());
+				grid[i][j] = new FreeTile();
 			}
 		}
-		maze.setTile(1, 1, new TreasureTile());
+		grid[0][0] = new TreasureTile();
+		grid[1][0] = new ExitLockTile();
+		grid[2][0] = new ExitTile();
+		grid[3][0] = new InfoFieldTile("test");
+		grid[4][0] = new KeyTile(new Key(Colour.RED));
+		grid[5][0] = new LockedDoorTile(Colour.RED);
+		grid[6][0] = new WallTile();
+		
+		Maze maze = new Maze(grid);
+		Chap chap = new Chap(5,5,maze);
+		Game game = new Game(maze, chap);
 		
 		Save.save(game);
 	}

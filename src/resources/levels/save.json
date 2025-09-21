@@ -3,100 +3,78 @@
     "maze": {
       "grid": [
         [
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          }
+          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
         ],
         [
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          }
+          "ExitLockTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
         ],
         [
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          }
+          "ExitTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
         ],
         [
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          }
+          "InfoTile[test]",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
         ],
         [
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          },
-          {
-            "walkable": true
-          }
+          "KeyTile[Key[RED]]",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
+        ],
+        [
+          "LockedDoorTile[RED]",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile"
         ]
       ],
-      "numberOfChips": 10
+      "numberOfChips": 1
     },
     "chap": {
       "inventory": {
         "keys": {},
         "chipCount": 0
       },
-      "x": 2,
-      "y": 3
+      "x": 5,
+      "y": 5
     }
   }
 }
