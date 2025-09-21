@@ -4,11 +4,13 @@ import java.awt.event.*;
 import javax.swing.*;
 import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.renderer.MazeView;
+import nz.ac.wgtn.swen225.lc.recorder.*;
 
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
 	Game g = new Game();
+	Recorder r = new Recorder();
 	Controller c;
 	MazeView mazeView;
 	private JMenuBar menuBar;
@@ -29,6 +31,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	public void pause() {}
 	public GameScreen() {
+		r.startRecording();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	    setSize(1200,800);
 	    setLayout(new BorderLayout());
@@ -110,13 +113,17 @@ public class GameScreen extends JFrame implements ActionListener {
 	}
 	
 	public Game getGame() {
-		return g;
+		return this.g;
 	}
 	public MazeView getMazeView() {
 		return this.mazeView;
 	}
 	
-	public int getUpdate() { return update; }
+	public Recorder getRecorder() {
+		return this.r;	}
+	
+	public int getUpdate() { return (currentTime * 10) +update; }
+	public int getCurrent() { return currentTime; }
 
 	
 }

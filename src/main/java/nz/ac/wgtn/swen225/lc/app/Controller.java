@@ -7,7 +7,7 @@ import java.awt.event.*;
 
 public class Controller implements KeyListener {
 	private GameScreen screen;
-	private Recorder r = new Recorder();
+	private Recorder r;
 	private Game g;
 	private MazeView w;
 	
@@ -15,6 +15,7 @@ public class Controller implements KeyListener {
 			this.screen = screen;
 			this.g = screen.getGame();
 			this.w = w;
+			this.r = screen.getRecorder();
 			
 	}
 	public Controller() {}
@@ -30,7 +31,7 @@ public class Controller implements KeyListener {
 		
 		int keyCode = e.getKeyCode();
 		if (!isGamePaused) {
-				r.recordAction(keyCode, screen.getUpdate());
+				r.recordAction(keyCode, (screen.getUpdate()));
 
 		    if (keyCode == KeyEvent.VK_W) { screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   }
 		    if (keyCode == KeyEvent.VK_A) { screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); }
@@ -61,13 +62,14 @@ public class Controller implements KeyListener {
 	    		isGamePaused = true;
 	    		time = false;
 	    		r.stopRecording();
+	    		System.out.println(r.getC().getA());
 			}
 		}
 		if (keyCode == KeyEvent.VK_ESCAPE) {
 			if (isGamePaused) {
 		    	isGamePaused = false;
 		    	time = true;
-		    	r.startRecording();
+		    	r.continueRecording();
 			}
 		}
 		
