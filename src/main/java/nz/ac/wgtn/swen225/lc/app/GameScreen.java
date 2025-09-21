@@ -8,7 +8,9 @@ import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
-	Controller c = new Controller(this);
+	Game g = new Game();
+	Controller c;
+	MazeView mazeView;
 	private JMenuBar menuBar;
 	
 	private JMenu settings;
@@ -18,31 +20,25 @@ public class GameScreen extends JFrame implements ActionListener {
 	private JMenuItem saveGame;
 	private JMenuItem exitGame;
 	
-	private static Timer gametime;
-	
 	static int second = 0;
 	static int currentTime = 0;
 	
 	private JLabel timerLabel;
 	
-	private Timer time;
-	
 	private int update = 0;
 	
 	public void pause() {}
 	public GameScreen() {
-		startTimer();
-
-	    addKeyListener(c);
-	    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	    setSize(1200,800);
 	    setLayout(new BorderLayout());
-
 	    setupMenu();
-	    
-	    JPanel gamePanel = new JPanel();
-	    gamePanel.setBackground(Color.BLACK);
-	    add(gamePanel, BorderLayout.CENTER);
+	    mazeView = new MazeView(g);
+	    c  = new Controller(this, mazeView);
+	    add(mazeView, BorderLayout.CENTER);
+
+	    addKeyListener(c);
+
 
 	    JPanel rightPanel = new JPanel(new FlowLayout());
 	    rightPanel.setPreferredSize(new Dimension(200, 0));
@@ -53,6 +49,7 @@ public class GameScreen extends JFrame implements ActionListener {
 
 	    this.setJMenuBar(menuBar);
 	    setVisible(true);
+	    startTimer();
 	}
 	
 	@Override
@@ -93,8 +90,15 @@ public class GameScreen extends JFrame implements ActionListener {
 	private void startTimer() {
 	    new Timer(100, e -> {
 	    	if (c.getTime()) {
+	    		
 	    		update++;
-	    		if (update >= 10) { updateTime(); }
+	    		mazeView.updateGame(g);
+	    		mazeView.repaint();
+	    		if (update >= 10) { 
+	    			updateTime();
+	    			
+	    			System.out.println("Chap =" + g.getChap().getX());
+	    			}
 	    	}
 	    }).start();
 	}
@@ -103,6 +107,13 @@ public class GameScreen extends JFrame implements ActionListener {
 		update = 0;
 		currentTime++;
         timerLabel.setText("Time: " + currentTime + "s");
+	}
+	
+	public Game getGame() {
+		return g;
+	}
+	public MazeView getMazeView() {
+		return this.mazeView;
 	}
 	
 	public int getUpdate() { return update; }

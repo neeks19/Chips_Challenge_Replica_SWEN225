@@ -18,7 +18,7 @@ public class SpriteLoader {
             BufferedImage img = ImageIO.read(SpriteLoader.class.getResourceAsStream(SPRITE_PATH + name + ".png"));
             cache.put(name, img);
             return img;
-        } catch (IOException | NullPointerException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Sprite not found: " + name, e);
         }
     }
