@@ -1,19 +1,17 @@
 package nz.ac.wgtn.swen225.lc.app;
 
-import nz.ac.wgtn.swen225.lc.persistence.*;
-import nz.ac.wgtn.swen225.lc.domain.*;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.*;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+import nz.ac.wgtn.swen225.lc.persistence.Load;
+import nz.ac.wgtn.swen225.lc.persistence.Save;
 
 public class LevelHandler {
 	 private Load l = new Load();
 	 private Game g = new Game();
 	 private Maze m = new Maze(10,10,10);
-	 private Chap c = new Chap(5,5);
-	 private Save s = new Save(g,c);
+	 private Chap c = new Chap(5,5, m);
+	 private Save s = new Save();
 	 public boolean time = true;
 	 
 	public Chap getC() {
@@ -23,6 +21,7 @@ public class LevelHandler {
 		return m;
 	}
 	
+	
 	public void startLevel() {     	
 	    new GameScreen();
 	    System.out.println("Level started");
@@ -31,7 +30,7 @@ public class LevelHandler {
 	public void loadGame() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
 	public void level1() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
 	public void level2() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
-	public void save() {s.save();}
+	public void save() {s.save(g);}
 	
 	public static void exit() {System.exit(0);}
 	

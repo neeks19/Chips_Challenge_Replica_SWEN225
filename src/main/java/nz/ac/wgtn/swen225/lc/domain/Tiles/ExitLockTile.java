@@ -6,11 +6,18 @@ import nz.ac.wgtn.swen225.lc.domain.Maze;
 public class ExitLockTile extends Tile{
 
 	public ExitLockTile() {super(false);}
-
+	
+	@Override
+	public boolean isWalkable(Chap chap) {
+		return chap.getInventory().hasAllChips(chap.getMaze().initialNumberOfChips());
+	}
+	
 	@Override
 	public void interact(Chap chap, Maze maze, int x, int y) {
-		if(chap.getInventory().hasAllChips(maze.countChips())) {
-			System.out.println("Level Complete!");
+		if(chap.getInventory().hasAllChips(chap.getMaze().initialNumberOfChips())) {
+			chap.getMaze().setTile(x, y, new FreeTile());
+			System.out.println("Opened exit lock!");
+			
 		}
 		System.out.println("You need more chips!");
 	}

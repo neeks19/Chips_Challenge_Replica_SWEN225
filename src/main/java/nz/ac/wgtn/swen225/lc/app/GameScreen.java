@@ -97,7 +97,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	    		if (update >= 10) { 
 	    			updateTime();
 	    			
-	    			System.out.println("Chap =" + g.getChap().getX());
+	    			//System.out.println("Chap =" + g.getChap().getX());
 	    			}
 	    	}
 	    }).start();
@@ -120,5 +120,3 @@ public class GameScreen extends JFrame implements ActionListener {
 
 	
 }
-
-

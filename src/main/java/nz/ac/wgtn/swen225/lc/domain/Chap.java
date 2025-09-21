@@ -4,10 +4,14 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class Chap extends Actor {
     private final Inventory inventory = new Inventory();
+    private Maze maze;
 
-    public Chap(int x, int y) {
+    public Chap(int x, int y, Maze maze) {
 		super(x, y);
+		this.maze = maze;
     }
+    
+    public Maze getMaze() {return maze;}
 
     @Override
     public boolean move(Direction dir, Maze m) {
@@ -17,18 +21,20 @@ public class Chap extends Actor {
     	int newX = getX() + dir.dx();
     	int newY = getY() + dir.dy();
     	
-    	if (newX < 0 || newX >= m.getCols() || newY < 0 || newY >= m.getRows())
+    	if (newX < 0 || newX >= m.getCols()|| newY < 0 || newY >= m.getRows())
             return false;
     	
+    
         Tile tile = m.getTile(newX,newY);
-
+        
+        tile.interact(this, m, newX, newY);
+        
         if (!tile.isWalkable(this)) {
         	System.out.printf("Move blocked: %s at (%d,%d)%n", tile.getClass().getSimpleName(), newX, newY);
         	return false;
         }
         setPos(newX,newY);
         System.out.printf("Chap moved to (%d,%d)%n", getX(), getY());
-        tile.interact(this, m, newX, newY);
         
         return true;
     }

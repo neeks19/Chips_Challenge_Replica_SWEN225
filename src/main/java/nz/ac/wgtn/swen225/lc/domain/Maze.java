@@ -2,10 +2,16 @@ package nz.ac.wgtn.swen225.lc.domain;
 
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.Random;
 
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
 
 public class Maze {
@@ -18,10 +24,36 @@ public class Maze {
         this.grid = new Tile[rows][cols];
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
-                grid[r][c] = new FreeTile();
+            	if (r == 0 || r == rows - 1 || c == 0 || c == cols - 1) {
+                    grid[r][c] = new WallTile();
+                } else {
+                    grid[r][c] = new FreeTile(); // inside tiles
+                }
             }
         }
+        
+        this.setTile(2, 2, new KeyTile(new Key(Colour.RED)));
+        this.setTile(3, 3, new LockedDoorTile(Colour.RED));
+        this.setTile(4,7, new LockedDoorTile(Colour.BLUE));
+        this.setTile(3, 5, new KeyTile(new Key(Colour.BLUE)));
+        this.setTile(7, 5, new WallTile());
+        this.setTile(7, 6, new ExitLockTile());
+        this.setTile(6, 7, new WallTile());
+        this.setTile(7, 7, new ExitTile());
         this.numberOfChips = numberOfChips;
+        
+        Random rand = new Random();
+        int placed = 0;
+        while (placed < numberOfChips) {
+            int r = rand.nextInt(rows - 2) + 1; 
+            int c = rand.nextInt(cols - 2) + 1; 
+
+            // Only place on FreeTile
+            if (grid[r][c] instanceof FreeTile && !(r == 2 && c == 3)) {
+                grid[r][c] = new TreasureTile();
+                placed++;
+            }
+        }
     }
     /**
      * Constructor for custom grid array
