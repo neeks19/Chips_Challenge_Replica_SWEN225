@@ -26,17 +26,17 @@ public class ChapTest {
 	
 	@Test 
 	void createIllegalChapPosition(){
-		Chap c = new Chap(5,5);
 		Maze m = new Maze(layout);
+		Chap c = new Chap(5,5, m);
 		Assertions.assertThrows(IllegalArgumentException.class, ()->new Game(m, c));
-		Chap c2 = new Chap(-1,-1);
+		Chap c2 = new Chap(-1,-1, m);
 		Assertions.assertThrows(IllegalArgumentException.class, ()->new Game(m, c2));
 	}
 	
 	@Test
 	void createLegalChapPosition() {
-		Chap c = new Chap(1,1);
 		Maze m = new Maze(layout);
+		Chap c = new Chap(1,1, m);
 		Game g = new Game(m,c);
 		Assertions.assertEquals(c.getX(), 1);
 		Assertions.assertEquals(c.getY(), 1);
@@ -44,15 +44,15 @@ public class ChapTest {
 	
 	@Test
 	void illegalMoveChap() {
-		Chap c = new Chap(0,2);
 		Maze m = new Maze(layout);
+		Chap c = new Chap(0,2, m);
 		Assertions.assertThrows(IllegalStateException.class, ()->c.move(null, m));
 	}
 	
 	@Test
 	void moveChap() {
-		Chap c = new Chap(0,2);
 		Maze m = new Maze(layout);
+		Chap c = new Chap(0,2, m);
 		System.out.println(m);
 		System.out.println(c);
 		//Attempt to move out of bounds check

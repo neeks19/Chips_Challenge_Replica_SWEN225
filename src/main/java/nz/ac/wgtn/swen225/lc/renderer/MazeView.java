@@ -47,8 +47,7 @@ public class MazeView extends JPanel {
   }
   // Draw player at center
   BufferedImage playerImg = SpriteLoader.getSprite("player");
-  
-  g.drawImage(playerImg, player.getX() * TILE_SIZE, player.getY() * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
+  g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
  }
 
  private BufferedImage getTileImage(Tile[][] tiles, int row, int col) {
@@ -66,10 +65,10 @@ public class MazeView extends JPanel {
    return SpriteLoader.getSprite("exit");
   if (t instanceof InfoFieldTile)
    return SpriteLoader.getSprite("info");
-  if (t instanceof KeyTile)
-   return SpriteLoader.getSprite("key");
-  if (t instanceof LockedDoorTile)
-   return SpriteLoader.getSprite("door");
+  if (t instanceof KeyTile keyTile)
+   return SpriteLoader.getSprite(keyTile.getKey().getColour()+"_key");
+  if (t instanceof LockedDoorTile doorTile)
+   return SpriteLoader.getSprite(doorTile.getDoorColour()+"_door");
   if (t instanceof FreeTile)
    return SpriteLoader.getSprite("floor");
 

@@ -1,18 +1,16 @@
 package nz.ac.wgtn.swen225.lc.app;
 
-import nz.ac.wgtn.swen225.lc.persistence.*;
-import nz.ac.wgtn.swen225.lc.domain.*;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.*;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+import nz.ac.wgtn.swen225.lc.persistence.Load;
+import nz.ac.wgtn.swen225.lc.persistence.Save;
 
 public class LevelHandler {
 	 private Load l = new Load();
 	 private Game g = new Game();
 	 private Maze m = new Maze(10,10,10);
-	 private Chap c = new Chap(5,5);
+	 private Chap c = new Chap(5,5, m);
 	 private Save s = new Save(g,c);
 	 public boolean time = true;
 	 
@@ -22,6 +20,7 @@ public class LevelHandler {
 	public Maze getM() {
 		return m;
 	}
+	
 	
 	public void startLevel() {     	
 	    new GameScreen();

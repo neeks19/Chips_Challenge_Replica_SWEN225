@@ -19,7 +19,7 @@ public class GameTest {
 			    { new FreeTile(), new KeyTile(new Key(Colour.RED)),   new FreeTile()  }
 			};
 		Maze m = new Maze(layout);
-		Chap c = new Chap(1,1);
+		Chap c = new Chap(1,1, m);
 		Game g = new Game(m, c);
 		System.out.println(g);
 	}

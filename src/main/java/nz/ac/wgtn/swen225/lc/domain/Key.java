@@ -3,7 +3,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 public class Key extends Entity{
 	private Colour colour;
 	
-	Key(Colour colour){
+	public Key(Colour colour){
 		super("Key");
 		this.colour = colour;
 	}

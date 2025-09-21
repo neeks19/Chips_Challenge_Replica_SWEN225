@@ -11,6 +11,11 @@ public class LockedDoorTile extends Tile{
 		super(false);
 		this.colour = colour;
 	}
+	
+	@Override
+	public boolean isWalkable(Chap chap) {
+		return chap.getInventory().hasKey(colour);
+	}
 
 	@Override
 	public void interact(Chap chap, Maze maze, int x, int y) {
