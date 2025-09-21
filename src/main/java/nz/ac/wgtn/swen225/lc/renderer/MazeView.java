@@ -1,70 +1,82 @@
 package nz.ac.wgtn.swen225.lc.renderer;
 
-import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
-import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class MazeView extends JPanel {
-    private static final int FOCUS_SIZE = 9; // number of tiles shown in view
-    private static final int TILE_SIZE = 50; // pixels per tile
-    private Game game;
+ private static final int FOCUS_SIZE = 9;
+ private static final int TILE_SIZE = 50;
+ private Game game;
 
-    public MazeView(Game game) {
-        this.game = game;
-        setPreferredSize(new Dimension(FOCUS_SIZE * TILE_SIZE, FOCUS_SIZE * TILE_SIZE));
-    }
+ public MazeView(Game game) {
+  this.game = game;
+  setPreferredSize(new Dimension(FOCUS_SIZE * TILE_SIZE, FOCUS_SIZE * TILE_SIZE));
+ }
 
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setColor(new Color(46, 39, 82));
-        g.fillRect(0, 0, getWidth(), getHeight());
+ @Override
+ protected void paintComponent(Graphics g) {
+  super.paintComponent(g);
+  g.setColor(new Color(46, 39, 82));
+  g.fillRect(0, 0, getWidth(), getHeight());
 
-        if (game == null) return;
+  if (game == null) return;
 
-        Chap player = game.getChap();
-        Tile[][] tiles = game.getGameMaze().getTiles();
+  Actor player = game.getChap();
+  Tile[][] tiles = game.getGameMaze().getTiles();
+  int startRow = player.getY() - FOCUS_SIZE / 2;
+  int startCol = player.getX() - FOCUS_SIZE / 2;
 
-        // Calculate top-left tile in view
-        int startRow = Math.max(0, player.getY() - FOCUS_SIZE / 2);
-        int startCol = Math.max(0, player.getX() - FOCUS_SIZE / 2);
+  for (int y = 0; y < FOCUS_SIZE; y++) {
+   for (int x = 0; x < FOCUS_SIZE; x++) {
+    int tileRow = startRow + y;
+    int tileCol = startCol + x;
+    BufferedImage img = getTileImage(tiles, tileRow, tileCol);
+    g.drawImage(img, x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
+   }
+  }
+  // Draw player at center
+  BufferedImage playerImg = SpriteLoader.getSprite("player");
+  g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
+ }
 
-        // Make sure we don't go past the maze bounds
-        int maxRow = Math.min(tiles.length, startRow + FOCUS_SIZE);
-        int maxCol = Math.min(tiles[0].length, startCol + FOCUS_SIZE);
+ private BufferedImage getTileImage(Tile[][] tiles, int row, int col) {
+  if (row < 0 || col < 0 || row >= tiles.length || col >= tiles[0].length)
+   return SpriteLoader.getSprite("floor");
+  Tile t = tiles[row][col];
 
-        for (int row = startRow; row < maxRow; row++) {
-            for (int col = startCol; col < maxCol; col++) {
-                BufferedImage img = getTileImage(tiles[row][col]);
-                int screenX = (col - startCol) * TILE_SIZE;
-                int screenY = (row - startRow) * TILE_SIZE;
-                g.drawImage(img, screenX, screenY, TILE_SIZE, TILE_SIZE, null);
-            }
-        }
+  if (t instanceof WallTile)
+   return SpriteLoader.getSprite("wall");
+  if (t instanceof TreasureTile)
+   return SpriteLoader.getSprite("treasure");
+  if (t instanceof ExitLockTile)
+   return SpriteLoader.getSprite("exitLock");
+  if (t instanceof ExitTile)
+   return SpriteLoader.getSprite("exit");
+  if (t instanceof InfoFieldTile)
+   return SpriteLoader.getSprite("info");
+  if (t instanceof KeyTile)
+   return SpriteLoader.getSprite("key");
+  if (t instanceof LockedDoorTile)
+   return SpriteLoader.getSprite("door");
+  if (t instanceof FreeTile)
+   return SpriteLoader.getSprite("floor");
 
-        // Draw player at his position relative to top-left tile
-        int playerScreenX = (player.getX() - startCol) * TILE_SIZE;
-        int playerScreenY = (player.getY() - startRow) * TILE_SIZE;
-        BufferedImage playerImg = SpriteLoader.getSprite("player");
-        g.drawImage(playerImg, playerScreenX, playerScreenY, TILE_SIZE, TILE_SIZE, null);
-    }
+  return SpriteLoader.getSprite("floor");
+ }
 
-    private BufferedImage getTileImage(Tile tile) {
-        if (tile instanceof WallTile) return SpriteLoader.getSprite("wall");
-        if (tile instanceof TreasureTile) return SpriteLoader.getSprite("treasure");
-        if (tile instanceof ExitLockTile) return SpriteLoader.getSprite("exitLock");
-        if (tile instanceof ExitTile) return SpriteLoader.getSprite("exit");
-        if (tile instanceof InfoFieldTile) return SpriteLoader.getSprite("info");
-        if (tile instanceof KeyTile) return SpriteLoader.getSprite("key");
-        if (tile instanceof LockedDoorTile) return SpriteLoader.getSprite("door");
-        if (tile instanceof FreeTile) return SpriteLoader.getSprite("floor");
-        return SpriteLoader.getSprite("floor");
-    }
-
-    public void updateGame(Game game) {
-        this.game = game;
-        repaint();
-    }
+ public void updateGame(Game game) {
+  this.game = game;
+  repaint();
+ }
 }
