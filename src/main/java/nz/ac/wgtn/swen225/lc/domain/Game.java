@@ -10,6 +10,7 @@ public class Game {
     }
     //Use this constructor
     public Game(Maze maze, Chap chap) {
+    	maze.checkBounds(chap.getX(), chap.getY());
     	this.maze = maze;
     	this.chap = chap;
     }
@@ -37,4 +38,6 @@ public class Game {
     public Maze getGameMaze() {return maze;}
     
     public void setGameMaze(Maze maze) {this.maze = maze;}
+    
+    public String toString() {return "Game[\n"+maze+","+chap+"]";}
 }

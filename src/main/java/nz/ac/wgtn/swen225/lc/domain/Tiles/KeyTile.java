@@ -15,6 +15,14 @@ public class KeyTile extends Tile{
 	@Override
 	public void interact(Chap chap, Maze maze, int x, int y) {
 		chap.getInventory().addKey(key);
+		maze.setTile(x, y, new FreeTile());
 	}
+
+	@Override
+	public char symbol() {return 'K';}
+	
+	public Key getKey() {return key;}
+	
+	public String toString() {return "KeyTile["+key+"]";}
 	
 }

@@ -23,7 +23,6 @@ public class LevelHandler {
 		return m;
 	}
 	
-	
 	public void startLevel() {     	
 	    new GameScreen();
 	    System.out.println("Level started");

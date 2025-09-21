@@ -1,12 +1,13 @@
 package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
 import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Colour;
 import nz.ac.wgtn.swen225.lc.domain.Maze;
 
 public class LockedDoorTile extends Tile{
 
-	private final String colour;
-	public LockedDoorTile(String colour) {
+	private final Colour colour;
+	public LockedDoorTile(Colour colour) {
 		super(false);
 		this.colour = colour;
 	}
@@ -17,5 +18,11 @@ public class LockedDoorTile extends Tile{
 			maze.setTile(x, y, new FreeTile());
 		}
 	}
+
+	@Override
+	public char symbol() {return 'D';}
 	
+	public Colour getDoorColour() {return colour;}
+	
+	public String toString() {return "LockedDoorTile["+colour+"]";}
 }

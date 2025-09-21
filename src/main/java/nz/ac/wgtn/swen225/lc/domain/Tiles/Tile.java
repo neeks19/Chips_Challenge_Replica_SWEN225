@@ -12,6 +12,8 @@ import nz.ac.wgtn.swen225.lc.domain.Maze;
 		
 		public boolean isWalkable(Chap chap) {return walkable;}
 		
+		public abstract char symbol();
+		
 		public abstract void interact(Chap chap, Maze maze, int x, int y);
 		
 		public boolean isExit() {return false;}
