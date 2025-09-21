@@ -5,8 +5,8 @@
         [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
         [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
         [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
-        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
-        [ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+		[ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ],
+		[ { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true }, { "walkable": true } ]
       ],
       "numberOfChips": 10
     },

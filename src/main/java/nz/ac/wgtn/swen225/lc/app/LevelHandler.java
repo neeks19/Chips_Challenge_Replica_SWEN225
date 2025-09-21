@@ -11,7 +11,7 @@ public class LevelHandler {
 	 private Game g = new Game();
 	 private Maze m = new Maze(10,10,10);
 	 private Chap c = new Chap(5,5, m);
-	 private Save s = new Save(g,c);
+	 private Save s = new Save();
 	 public boolean time = true;
 	 
 	public Chap getC() {
@@ -30,7 +30,7 @@ public class LevelHandler {
 	public void loadGame() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
 	public void level1() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
 	public void level2() {l.load("src/nz/ac/wgtn/swen225/lc/persistence");}
-	public void save() {s.save();}
+	public void save() {s.save(g);}
 	
 	public static void exit() {System.exit(0);}
 	
