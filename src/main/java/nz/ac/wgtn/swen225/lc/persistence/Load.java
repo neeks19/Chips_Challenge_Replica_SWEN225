@@ -16,7 +16,7 @@ public class Load {
 	/*
 	 * Returns a DataStorage class containing all relevant game information
 	 */
-	public DataStorage load(String file) {
+	public static DataStorage load(String file) {
 		try {
 			Gson gson = new GsonBuilder()
 				    .registerTypeAdapter(Tile.class, new InstanceCreator<Tile>() {
@@ -42,8 +42,7 @@ public class Load {
 	
 	// temporary testing while fields arent fixed
 	public static void main(String[] args) {
-		Load load = new Load();
-		DataStorage ds = load.load("src/resources/levels/save.json");
+		DataStorage ds = Load.load("src/resources/levels/save.json");
 		System.out.println(ds.getGame());
 		Game game = ds.getGame();
 		System.out.println(game.getChap());
