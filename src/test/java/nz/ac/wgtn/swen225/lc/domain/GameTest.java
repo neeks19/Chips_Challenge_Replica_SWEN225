@@ -16,7 +16,7 @@ public class GameTest {
 		Tile[][] layout = {
 			    { new WallTile(), new TreasureTile(), new FreeTile() },
 			    { new WallTile(),  new FreeTile(),   new ExitTile()  },
-			    { new FreeTile(), new KeyTile(new Key(Colour.RED)),   new FreeTile()  }
+			    { new FreeTile(), new KeyTile(new Key(Colour.red)),   new FreeTile()  }
 			};
 		Maze m = new Maze(layout);
 		Chap c = new Chap(1,1, m);

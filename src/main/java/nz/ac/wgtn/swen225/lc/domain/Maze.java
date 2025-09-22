@@ -32,10 +32,10 @@ public class Maze {
             }
         }
         
-        this.setTile(2, 2, new KeyTile(new Key(Colour.RED)));
-        this.setTile(3, 3, new LockedDoorTile(Colour.RED));
-        this.setTile(4,7, new LockedDoorTile(Colour.BLUE));
-        this.setTile(3, 5, new KeyTile(new Key(Colour.BLUE)));
+        this.setTile(2, 2, new KeyTile(new Key(Colour.red)));
+        this.setTile(3, 3, new LockedDoorTile(Colour.red));
+        this.setTile(4,7, new LockedDoorTile(Colour.blue));
+        this.setTile(3, 5, new KeyTile(new Key(Colour.blue)));
         this.setTile(7, 5, new WallTile());
         this.setTile(7, 6, new ExitLockTile());
         this.setTile(6, 7, new WallTile());
