@@ -5,10 +5,12 @@ import javax.swing.*;
 import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 import nz.ac.wgtn.swen225.lc.recorder.*;
+import nz.ac.wgtn.swen225.lc.persistence.*;
 
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
+	Save s = new Save();
 	Game g;
 	Recorder r = new Recorder();
 	Controller c;
@@ -30,7 +32,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	private int update = 0;
 	
 	public void pause() {}
-	public GameScreen(Game g) { this.g = g; create(); }
+	public GameScreen(Game g) {System.out.println(g.getGameMaze()); this.g = g; create(); }
 	public GameScreen() { g = new Game(); create();}
 	
 	public void create() {
@@ -66,7 +68,7 @@ public class GameScreen extends JFrame implements ActionListener {
 		    levelHandler.loadGame();
 		    }
 		if (e.getSource()==saveGame) {
-			LevelHandler levelHandler = new LevelHandler();
+			save();
 			//levelHandler.save();
 			}
 		if (e.getSource()==exitGame) {LevelHandler.exit();}
@@ -127,6 +129,8 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	public int getUpdate() { return (currentTime * 10) +update; }
 	public int getCurrent() { return currentTime; }
+	
+	public void save() {s.save(g);}
 
 	
 }
