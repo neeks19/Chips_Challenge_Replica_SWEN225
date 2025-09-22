@@ -44,7 +44,7 @@ public class Controller implements KeyListener {
 		    	exit();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_S) {
-		    	l.save();
+		    	screen.save();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_R) {
 		    	l.loadGame();
