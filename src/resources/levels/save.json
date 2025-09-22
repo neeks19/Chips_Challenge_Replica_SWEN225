@@ -3,58 +3,15 @@
     "maze": {
       "grid": [
         [
-          "TreasureTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile"
-        ],
-        [
-          "ExitLockTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile"
-        ],
-        [
-          "ExitTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile"
-        ],
-        [
-          "InfoTile[test]",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile"
-        ],
-        [
-          "KeyTile[Key[RED]]",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile"
-        ],
-        [
-          "LockedDoorTile[RED]",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile"
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile"
         ],
         [
           "WallTile",
@@ -63,18 +20,97 @@
           "FreeTile",
           "FreeTile",
           "FreeTile",
-          "FreeTile"
+          "FreeTile",
+          "FreeTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "TreasureTile",
+          "FreeTile",
+          "TreasureTile",
+          "FreeTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "TreasureTile",
+          "FreeTile",
+          "WallTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "TreasureTile",
+          "FreeTile",
+          "TreasureTile",
+          "ExitLockTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "WallTile",
+          "ExitTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile",
+          "WallTile"
         ]
       ],
-      "numberOfChips": 1
+      "numberOfChips": 9
     },
     "chap": {
       "inventory": {
         "keys": {},
-        "chipCount": 0
+        "chipCount": 2
       },
-      "x": 5,
-      "y": 5
+      "x": 6,
+      "y": 2
     }
   }
 }
