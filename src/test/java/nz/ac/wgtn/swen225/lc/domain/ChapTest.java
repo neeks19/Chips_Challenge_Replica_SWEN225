@@ -15,7 +15,7 @@ public class ChapTest {
 	Tile[][] layout = {
 		    { new WallTile(), new TreasureTile(), new TreasureTile() },
 		    { new WallTile(),  new FreeTile(),   new ExitTile()  },
-		    { new FreeTile(), new KeyTile(new Key(Colour.RED)),   new FreeTile()  }
+		    { new FreeTile(), new KeyTile(new Key(Colour.red)),   new FreeTile()  }
 	};
 	
 	String maze = """

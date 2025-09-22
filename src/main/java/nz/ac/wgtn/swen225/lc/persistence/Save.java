@@ -51,8 +51,8 @@ public class Save {
 		grid[1][0] = new ExitLockTile();
 		grid[2][0] = new ExitTile();
 		grid[3][0] = new InfoFieldTile("test");
-		grid[4][0] = new KeyTile(new Key(Colour.RED));
-		grid[5][0] = new LockedDoorTile(Colour.RED);
+		grid[4][0] = new KeyTile(new Key(Colour.red));
+		grid[5][0] = new LockedDoorTile(Colour.red);
 		grid[6][0] = new WallTile();
 		
 		Maze maze = new Maze(grid);

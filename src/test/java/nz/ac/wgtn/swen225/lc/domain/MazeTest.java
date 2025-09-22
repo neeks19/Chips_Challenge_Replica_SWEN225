@@ -47,7 +47,7 @@ public class MazeTest {
 		Tile[][] layout = {
 			    { new WallTile(), new TreasureTile(), new FreeTile() },
 			    { new WallTile(),  new FreeTile(),   new ExitTile()  },
-			    { new FreeTile(), new KeyTile(new Key(Colour.RED)),   new FreeTile()  }
+			    { new FreeTile(), new KeyTile(new Key(Colour.red)),   new FreeTile()  }
 			};
 		//Creates empty maze, with no tiles
 		Maze m = new Maze(20, 20 , 5);
@@ -63,7 +63,7 @@ public class MazeTest {
 		Tile[][] layout = {
 			    { new WallTile(), new TreasureTile(), new FreeTile() },
 			    { new WallTile(),  new FreeTile(),   new ExitTile()  },
-			    { new FreeTile(), new KeyTile(new Key(Colour.RED)),   new FreeTile()  }
+			    { new FreeTile(), new KeyTile(new Key(Colour.red)),   new FreeTile()  }
 			};
 		Maze m = new Maze(layout);
 		m.setTile(0, 0, new FreeTile());
