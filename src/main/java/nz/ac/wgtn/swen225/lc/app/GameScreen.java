@@ -30,7 +30,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	private int update = 0;
 	
 	public void pause() {}
-	public GameScreen(Game g) { create(); }
+	public GameScreen(Game g) { this.g = g; create(); }
 	public GameScreen() { g = new Game(); create();}
 	
 	public void create() {

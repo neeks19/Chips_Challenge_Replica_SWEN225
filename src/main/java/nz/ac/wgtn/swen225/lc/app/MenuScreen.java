@@ -11,6 +11,7 @@ public class MenuScreen extends JFrame {
     Dimension buttonSize = new Dimension(200, 50);
 
     public MenuScreen() {
+    	
     	setFocusable(true);
     	requestFocusInWindow();
 
