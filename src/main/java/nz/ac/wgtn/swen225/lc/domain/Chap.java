@@ -4,7 +4,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class Chap extends Actor {
     private final Inventory inventory = new Inventory();
-    private Maze maze;
+    private transient Maze maze;
 
     public Chap(int x, int y, Maze maze) {
 		super(x, y);
@@ -27,7 +27,7 @@ public class Chap extends Actor {
     
         Tile tile = m.getTile(newX,newY);
         
-        tile.interact(this, m, newX, newY);
+        
         
         if (!tile.isWalkable(this)) {
         	System.out.printf("Move blocked: %s at (%d,%d)%n", tile.getClass().getSimpleName(), newX, newY);
@@ -35,7 +35,7 @@ public class Chap extends Actor {
         }
         setPos(newX,newY);
         System.out.printf("Chap moved to (%d,%d)%n", getX(), getY());
-        
+        tile.interact(this, m, newX, newY);
         return true;
     }
     
