@@ -15,14 +15,14 @@ public class SoundManager {
     private Clip backgroundClip;
 
     // Sound file paths (all in resources/)
-    private static final String AMBIENT = "Resources/background3.wav";
-    private static final String MOVE = "Resources/soundMove2.wav";
-    private static final String LOCKED_DOOR = "Resources/soundLocked.wav";
-    private static final String OPEN_DOOR = "Resources/soundOpen.wav";
-    private static final String KEY_PICKUP = "Resources/soundKeyPickup.wav";
-    private static final String PICKUP = "Resources/soundPickup.wav";
-    private static final String CHAP_STUNG = "Resources/soundStung.wav";
-    private static final String WIN = "Resources/soundWin.wav";
+    private static final String AMBIENT = "Resources/audio/background3.wav";
+    private static final String MOVE = "Resources/audio/soundMove2.wav";
+    private static final String LOCKED_DOOR = "Resources/audio/soundLocked.wav";
+    private static final String OPEN_DOOR = "Resources/audio/soundOpen.wav";
+    private static final String KEY_PICKUP = "Resources/audio/soundKeyPickup.wav";
+    private static final String PICKUP = "Resources/audio/soundPickup.wav";
+    private static final String CHAP_STUNG = "Resources/audio/soundStung.wav";
+    private static final String WIN = "Resources/audio/soundWin.wav";
 
     private Clip loadClip(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         if (soundClips.containsKey(path)) {

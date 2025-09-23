@@ -6,6 +6,7 @@ import java.util.*;
 import java.awt.event.*;
 
 public class Controller implements KeyListener {
+	SoundManager s = new SoundManager();
 	private GameScreen screen;
 	private Recorder r;
 	private Game g;
@@ -33,10 +34,10 @@ public class Controller implements KeyListener {
 		if (!isGamePaused) {
 				r.recordAction(keyCode, (screen.getUpdate()));
 
-		    if (keyCode == KeyEvent.VK_W) { screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   }
-		    if (keyCode == KeyEvent.VK_A) { screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); }
-		    if (keyCode == KeyEvent.VK_D) { screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());}
-	    if (keyCode == KeyEvent.VK_S) { screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());}
+		    if (keyCode == KeyEvent.VK_W) {s.playPickup(); screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   }
+		    if (keyCode == KeyEvent.VK_A) {s.playMove(); screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); }
+		    if (keyCode == KeyEvent.VK_D) {s.playMove(); screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());}
+	    if (keyCode == KeyEvent.VK_S) {s.playMove(); screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());}
 	    w.repaint();
 	    	
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
