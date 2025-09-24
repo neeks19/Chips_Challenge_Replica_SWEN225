@@ -75,5 +75,36 @@ public class Recorder {
 		return record;
 	}
 	
+	public void saveRecordingToFile() {
+		if(current == null) {
+			System.out.print("No recording available");
+			return;
+		}
+		
+		JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setDialogTitle("Save recording");
+		
+		int userSelection = fileChooser.showSaveDialog(null);
+		if(userSelection == JFileChooser.APPROVE_OPTION) {
+			String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+			
+			if (!filePath.toLowerCase().endsWith(".json")) {
+	            filePath += ".json";
+	        }
+			
+			String jsonString = recordingToJson(current).toString();
+			
+			try(FileWriter writer = new FileWriter(filePath)){
+				writer.write(jsonString);
+				System.out.println("Recording saved to " + filePath);
+			}catch(IOException e) {
+				System.out.println("Error saving recording " + e.getMessage());
+			}
+			
+		}else {
+			System.out.println("Saving cancelled");
+		}
+		
+	}
 	
 }
