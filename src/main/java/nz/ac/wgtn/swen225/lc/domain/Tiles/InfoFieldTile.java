@@ -1,5 +1,6 @@
 package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
+import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Maze;
 
@@ -12,9 +13,10 @@ public class InfoFieldTile extends Tile{
 	}
 
 	@Override
-	public void interact(Chap chap, Maze maze, int x, int y) {
-		//Print info using Java Swing
-		System.out.println(info);
+	public void interact(Actor actor, Maze maze, int x, int y) {
+		if(actor instanceof Chap) {
+			System.out.println(info);
+		}
 	}
 
 	@Override

@@ -1,6 +1,6 @@
 	package nz.ac.wgtn.swen225.lc.domain.Tiles;
 	
-	import nz.ac.wgtn.swen225.lc.domain.Chap;
+	import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Maze;
 	
 	public abstract class Tile {
@@ -10,11 +10,11 @@ import nz.ac.wgtn.swen225.lc.domain.Maze;
 			this.walkable = walkable;
 		}
 		
-		public boolean isWalkable(Chap chap) {return walkable;}
+		public boolean isWalkable(Actor actor) {return walkable;}
 		
 		public abstract char symbol();
 		
-		public abstract void interact(Chap chap, Maze maze, int x, int y);
+		public abstract void interact(Actor actor, Maze maze, int x, int y);
 		
 		public boolean isExit() {return false;}
 		
