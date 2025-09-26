@@ -15,9 +15,31 @@
         ],
         [
           "WallTile",
+          "TreasureTile",
+          "FreeTile",
+          "TreasureTile",
+          "TreasureTile",
           "FreeTile",
           "FreeTile",
           "FreeTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "KeyTile[Key[red]]",
+          "FreeTile",
+          "FreeTile",
+          "FreeTile",
+          "TreasureTile",
+          "TreasureTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "LockedDoorTile[red]",
           "FreeTile",
           "FreeTile",
           "FreeTile",
@@ -30,9 +52,20 @@
           "FreeTile",
           "FreeTile",
           "FreeTile",
+          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
+          "TreasureTile",
           "FreeTile",
           "FreeTile",
           "FreeTile",
+          "FreeTile",
+          "WallTile",
           "WallTile"
         ],
         [
@@ -43,48 +76,15 @@
           "FreeTile",
           "FreeTile",
           "FreeTile",
-          "FreeTile",
-          "WallTile"
-        ],
-        [
-          "WallTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "TreasureTile",
-          "FreeTile",
-          "TreasureTile",
-          "FreeTile",
-          "WallTile"
-        ],
-        [
-          "WallTile",
-          "TreasureTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "TreasureTile",
-          "FreeTile",
-          "WallTile",
-          "WallTile"
-        ],
-        [
-          "WallTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "TreasureTile",
-          "FreeTile",
-          "TreasureTile",
           "ExitLockTile",
           "WallTile"
         ],
         [
           "WallTile",
-          "TreasureTile",
           "FreeTile",
           "FreeTile",
           "FreeTile",
+          "LockedDoorTile[blue]",
           "FreeTile",
           "WallTile",
           "ExitTile",
@@ -102,15 +102,17 @@
           "WallTile"
         ]
       ],
-      "numberOfChips": 9
+      "numberOfChips": 10
     },
     "chap": {
       "inventory": {
-        "keys": {},
-        "chipCount": 2
+        "keys": {
+          "blue": 1
+        },
+        "chipCount": 3
       },
-      "x": 6,
-      "y": 2
+      "x": 4,
+      "y": 4
     }
   }
 }

@@ -20,15 +20,6 @@ public class Load {
 	 */
 	public static DataStorage load(String file) {
 		try {
-			/*Gson gson = new GsonBuilder()
-				    .registerTypeAdapter(Tile.class, new InstanceCreator<Tile>() {
-						@Override
-						public Tile createInstance(Type type) {
-							return getTileType(type);
-						}
-				    })
-				    .create();*/
-			
 			FileReader reader = new FileReader(file);
 			JsonObject jsonObject = new Gson().fromJson(reader, JsonObject.class);
 			reader.close();
@@ -65,6 +56,9 @@ public class Load {
 		return null;
 	}
 	
+	/*
+	 * Parses a tile array in the JSON file then returns it
+	 */
 	public static Tile[][] parseGrid(JsonArray mazeGrid) {
 		int rows = mazeGrid.size();
         int cols = mazeGrid.get(0).getAsJsonArray().size();
@@ -75,15 +69,29 @@ public class Load {
         	for (int col = 0; col < cols; col++) {
             	String tileName = rowGrid.get(col).getAsString();
             	grid[row][col] = getTileType(tileName);
-            	
             }
         }
         
         return grid;
 	}
 	
+	/*
+	 * Returns a tile depending on the tile name in the JSON file
+	 */
 	public static Tile getTileType(String tileName) {
-		//String tileName = type.toString();
+		if (tileName.contains("InfoTile")) {
+			String info = tileName.substring(tileName.indexOf("[") + 1, tileName.indexOf("]"));
+			return new InfoFieldTile(info);
+		}
+		if (tileName.contains("KeyTile")) {
+			String keyColour = tileName.substring(tileName.lastIndexOf("[") + 1, tileName.indexOf("]"));
+			Key key = new Key(Colour.valueOf(keyColour));
+			return new KeyTile(key);
+		}
+		if (tileName.contains("LockedDoorTile")) {
+			String doorColour = tileName.substring(tileName.indexOf("[") + 1, tileName.indexOf("]"));
+			return new LockedDoorTile(Colour.valueOf(doorColour));
+		}
 		
 		switch (tileName){
 			case "ExitLockTile":
@@ -95,12 +103,6 @@ public class Load {
 			case "FreeTile":
 				return new FreeTile();
 				
-			case "InfoTile":
-				
-			case "KeyTile":
-				
-			case "LockedDoorTile":
-				
 			case "TreasureTile":
 				return new TreasureTile();
 				
@@ -108,9 +110,8 @@ public class Load {
 				return new WallTile();
 			
 			default:
-				return new FreeTile();
+				throw new IllegalArgumentException("Exception: Tile not detected! ");
 		}
-			
 	}
 	
 	// temporary testing while fields arent fixed

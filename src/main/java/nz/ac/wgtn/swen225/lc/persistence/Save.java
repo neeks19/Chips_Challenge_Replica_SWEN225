@@ -15,7 +15,6 @@ public class Save {
 	 */
 	public static void save(Game game) {
 		try {
-			
 			Gson gson = new GsonBuilder()
 					.setPrettyPrinting()
 					.registerTypeAdapter(Tile.class, new TileTypeAdapter())
@@ -24,13 +23,11 @@ public class Save {
 			FileWriter writer = new FileWriter("src/resources/levels/save.json");
 			
 			DataStorage ds = new DataStorage();
-			
 			ds.setGame(game);
-			
-			
 			gson.toJson(ds, writer);
 			writer.close();
-			System.out.println("Saved to levels\\save.json");
+			
+			System.out.println("Saved to src/resources/levels/save.json");
 			
 		} catch(IOException e) {
 			System.out.println("Save Exception: " + e);
