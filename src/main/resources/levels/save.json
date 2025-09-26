@@ -15,12 +15,12 @@
         ],
         [
           "WallTile",
-          "TreasureTile",
           "FreeTile",
-          "TreasureTile",
           "TreasureTile",
           "FreeTile",
           "FreeTile",
+          "FreeTile",
+          "TreasureTile",
           "FreeTile",
           "WallTile"
         ],
@@ -31,50 +31,50 @@
           "FreeTile",
           "FreeTile",
           "FreeTile",
-          "TreasureTile",
-          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
           "WallTile"
         ],
         [
           "WallTile",
           "FreeTile",
-          "FreeTile",
+          "TreasureTile",
           "LockedDoorTile[red]",
           "FreeTile",
-          "FreeTile",
-          "FreeTile",
+          "TreasureTile",
+          "TreasureTile",
           "FreeTile",
           "WallTile"
         ],
         [
           "WallTile",
+          "FreeTile",
           "FreeTile",
           "FreeTile",
           "FreeTile",
           "FreeTile",
           "TreasureTile",
           "FreeTile",
-          "FreeTile",
           "WallTile"
         ],
         [
           "WallTile",
+          "FreeTile",
+          "FreeTile",
+          "KeyTile[Key[blue]]",
+          "TreasureTile",
+          "TreasureTile",
+          "FreeTile",
+          "WallTile",
+          "WallTile"
+        ],
+        [
+          "WallTile",
+          "FreeTile",
           "FreeTile",
           "TreasureTile",
           "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "WallTile",
-          "WallTile"
-        ],
-        [
-          "WallTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
-          "FreeTile",
+          "TreasureTile",
           "FreeTile",
           "ExitLockTile",
           "WallTile"
@@ -106,13 +106,11 @@
     },
     "chap": {
       "inventory": {
-        "keys": {
-          "blue": 1
-        },
-        "chipCount": 3
+        "keys": {},
+        "chipCount": 0
       },
-      "x": 4,
-      "y": 4
+      "x": 2,
+      "y": 3
     }
   }
 }

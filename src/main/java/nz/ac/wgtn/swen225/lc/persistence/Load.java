@@ -117,7 +117,7 @@ public class Load {
 	
 	// temporary testing while fields arent fixed
 	public static void main(String[] args) {
-		DataStorage ds = Load.load("src/resources/levels/save.json");
+		DataStorage ds = Load.load("src/main/resources/levels/save.json");
 		System.out.println(ds.getGame());
 		Game game = ds.getGame();
 		//System.out.println(game.getChap());
