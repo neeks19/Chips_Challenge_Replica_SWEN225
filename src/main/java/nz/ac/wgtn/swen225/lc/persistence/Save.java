@@ -20,14 +20,14 @@ public class Save {
 					.registerTypeAdapter(Tile.class, new TileTypeAdapter())
 					.create();
 			
-			FileWriter writer = new FileWriter("src/resources/levels/save.json");
+			FileWriter writer = new FileWriter("src/main/resources/levels/save.json");
 			
 			DataStorage ds = new DataStorage();
 			ds.setGame(game);
 			gson.toJson(ds, writer);
 			writer.close();
 			
-			System.out.println("Saved to src/resources/levels/save.json");
+			System.out.println("Saved to src/main/resources/levels/save.json");
 			
 		} catch(IOException e) {
 			System.out.println("Save Exception: " + e);
