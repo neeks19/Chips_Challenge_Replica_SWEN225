@@ -15,7 +15,7 @@ import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 public class MazeView extends JPanel {
- private static final int FOCUS_SIZE = 20;
+ private static final int FOCUS_SIZE = 9;
  private static final int TILE_SIZE = 50;
  private Game game;
 
