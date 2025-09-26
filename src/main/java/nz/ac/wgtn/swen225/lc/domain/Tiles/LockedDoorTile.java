@@ -1,5 +1,6 @@
 package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
+import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Colour;
 import nz.ac.wgtn.swen225.lc.domain.Maze;
@@ -13,14 +14,20 @@ public class LockedDoorTile extends Tile{
 	}
 	
 	@Override
-	public boolean isWalkable(Chap chap) {
-		return chap.getInventory().hasKey(colour);
+	public boolean isWalkable(Actor actor) {
+		if(actor instanceof Chap chap) {
+			return chap.getInventory().hasKey(colour);
+		}
+		return false;
 	}
 
 	@Override
-	public void interact(Chap chap, Maze maze, int x, int y) {
-		if(chap.getInventory().hasKey(colour)) {
-			maze.setTile(x, y, new FreeTile());
+	public void interact(Actor actor, Maze maze, int x, int y) {
+		if(actor instanceof Chap chap) {
+			if(chap.getInventory().hasKey(colour)) {
+				chap.getInventory().removeKey(colour);
+				maze.setTile(x, y, new FreeTile());
+			}
 		}
 	}
 

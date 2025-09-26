@@ -10,6 +10,10 @@ public class Inventory {
     public void addKey(Key key) {
         keys.merge(key.getColour(), 1, Integer::sum);
     }
+    
+    public void removeKey(Colour colour) {
+    	keys.computeIfPresent(colour, (c, count) -> (count > 1) ? count - 1 : null);
+    }
 
     public boolean hasKey(Colour colour) {
         return keys.getOrDefault(colour, 0) > 0;
