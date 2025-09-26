@@ -12,9 +12,14 @@ import java.awt.*;
 public class GameScreen extends JFrame implements ActionListener {
 	Save s = new Save();
 	Game g;
+	Game firstGame;
 	Recorder r = new Recorder();
 	Controller c;
 	MazeView mazeView;
+	LevelHandler l = new LevelHandler();
+	
+	JPanel rightPanel;
+	
 	private JMenuBar menuBar;
 	
 	private JMenu settings;
@@ -31,10 +36,11 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	private int update = 0;
 	
-	public void pause() {}
-	public GameScreen(Game g) {System.out.println(g.getGameMaze()); this.g = g; create(); }
-	public GameScreen() { g = new Game(); create();}
+	//Game Screen 
+	public GameScreen(Game g) {System.out.println(g.getGameMaze()); this.g = g; create(); firstGame = l.game(); }
+	public GameScreen() { g = new Game(); firstGame = new Game(); create();}
 	
+	//create the visuals, menu bar and start recording
 	public void create() {
 		r.startRecording();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -42,13 +48,12 @@ public class GameScreen extends JFrame implements ActionListener {
 	    setLayout(new BorderLayout());
 	    setupMenu();
 	    mazeView = new MazeView(g);
+	    //create a controller with this game and mazeview
 	    c  = new Controller(this, mazeView);
 	    add(mazeView, BorderLayout.CENTER);
 
 	    addKeyListener(c);
-
-
-	    JPanel rightPanel = new JPanel(new FlowLayout());
+	    rightPanel = new JPanel(new FlowLayout());
 	    rightPanel.setPreferredSize(new Dimension(200, 0));
 	    timerLabel = new JLabel("Time: " + currentTime + "s");
 	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
@@ -60,6 +65,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	    startTimer();
 	}
 	
+	//buttons on the menubar
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource()==home) {new MenuScreen(); this.dispose();}
@@ -73,7 +79,7 @@ public class GameScreen extends JFrame implements ActionListener {
 			}
 		if (e.getSource()==exitGame) {LevelHandler.exit();}
 	}
-	
+	//create the menubar
 	public void setupMenu() {
 		menuBar = new JMenuBar();
 		settings = new JMenu("Settings");
@@ -94,7 +100,7 @@ public class GameScreen extends JFrame implements ActionListener {
 		
 		menuBar.add(settings);	
     }
-	
+	//create the timer, ticks every 100ms, updates timer every 10 ticks
 	private void startTimer() {
 	    new Timer(100, e -> {
 	    	if (c.getTime()) {
@@ -102,6 +108,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	    		update++;
 	    		mazeView.updateGame(g);
 	    		mazeView.repaint();
+	    		if (c.isRecording()) { c.playRecording(r.getCurrent()); }
 	    		if (update >= 10) { 
 	    			updateTime();
 	    			
@@ -110,13 +117,14 @@ public class GameScreen extends JFrame implements ActionListener {
 	    	}
 	    }).start();
 	}
-	
+	//update time
 	public void updateTime() {
 		update = 0;
 		currentTime++;
-        timerLabel.setText("Time: " + currentTime + "s");
+        timerLabel.setText("Time: " + (60 - currentTime) + "s");
 	}
 	
+	//getters
 	public Game getGame() {
 		return this.g;
 	}
@@ -129,6 +137,8 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	public int getUpdate() { return (currentTime * 10) +update; }
 	public int getCurrent() { return currentTime; }
+	
+	public void resetTimer() {g = firstGame; currentTime = 0; update = 0; }
 	
 	public void save() {s.save(g);}
 

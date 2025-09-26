@@ -15,8 +15,6 @@ public class MenuScreen extends JFrame {
     	setFocusable(true);
     	requestFocusInWindow();
 
-    	
-    	
     	//Generate application window
         setTitle("Chip's Challenge");
         setSize(800, 600);

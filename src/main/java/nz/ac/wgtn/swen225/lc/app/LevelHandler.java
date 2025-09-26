@@ -44,6 +44,11 @@ public class LevelHandler {
 	public void level2() {l.load("src/resources/levels/level1.json");}
 	public void save() {s.save(g);}
 	
+	public Game game() { 
+		DataStorage d = l.load("src/resources/levels/level1.json");
+		return d.getGame();
+		}
+	
 	public static void exit() {System.exit(0);}
 	
 
