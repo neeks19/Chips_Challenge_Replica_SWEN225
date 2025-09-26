@@ -19,7 +19,8 @@ public class GameTest {
 			    { new FreeTile(), new KeyTile(new Key(Colour.red)),   new FreeTile()  }
 			};
 		Maze m = new Maze(layout);
-		Chap c = new Chap(1,1, m);
+		Inventory i = new Inventory();
+		Chap c = new Chap(1,1, m, i);
 		Game g = new Game(m, c);
 		System.out.println(g);
 	}
