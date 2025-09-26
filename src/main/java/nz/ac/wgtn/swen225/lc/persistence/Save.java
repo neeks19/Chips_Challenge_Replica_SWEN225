@@ -55,8 +55,9 @@ public class Save {
 		grid[5][0] = new LockedDoorTile(Colour.red);
 		grid[6][0] = new WallTile();
 		
+		Inventory inv = new Inventory();
 		Maze maze = new Maze(grid);
-		Chap chap = new Chap(5,5,maze);
+		Chap chap = new Chap(5,5,maze, inv);
 		Game game = new Game(maze, chap);
 		
 		Save.save(game);

@@ -7,7 +7,7 @@ public class Game {
     public Game() {
     	this.maze = new Maze(9,9,10);
         
-    	this.chap = new Chap(2,3,maze);
+    	this.chap = new Chap(2,3,maze, new Inventory());
     }
     //Use this constructor
     public Game(Maze maze, Chap chap) {

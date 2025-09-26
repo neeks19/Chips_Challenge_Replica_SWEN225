@@ -49,8 +49,9 @@ public class Load {
 			int chapX = chapObject.get("x").getAsInt();
             int chapY = chapObject.get("y").getAsInt();
 			
+            Inventory inv =  new Inventory();
             Maze maze = new Maze(grid);
-            Chap chap = new Chap(chapX, chapY, maze);
+            Chap chap = new Chap(chapX, chapY, maze, inv);
             Game game = new Game(maze, chap);
             
 			DataStorage ds = new DataStorage();

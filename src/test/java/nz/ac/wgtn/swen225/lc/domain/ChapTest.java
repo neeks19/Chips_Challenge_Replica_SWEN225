@@ -27,16 +27,18 @@ public class ChapTest {
 	@Test 
 	void createIllegalChapPosition(){
 		Maze m = new Maze(layout);
-		Chap c = new Chap(5,5, m);
+		Inventory i = new Inventory();
+		Chap c = new Chap(5,5, m, i);
 		Assertions.assertThrows(IllegalArgumentException.class, ()->new Game(m, c));
-		Chap c2 = new Chap(-1,-1, m);
+		Chap c2 = new Chap(-1,-1, m, i);
 		Assertions.assertThrows(IllegalArgumentException.class, ()->new Game(m, c2));
 	}
 	
 	@Test
 	void createLegalChapPosition() {
 		Maze m = new Maze(layout);
-		Chap c = new Chap(1,1, m);
+		Inventory i = new Inventory();
+		Chap c = new Chap(1,1, m, i);
 		Game g = new Game(m,c);
 		Assertions.assertEquals(c.getX(), 1);
 		Assertions.assertEquals(c.getY(), 1);
@@ -45,14 +47,16 @@ public class ChapTest {
 	@Test
 	void illegalMoveChap() {
 		Maze m = new Maze(layout);
-		Chap c = new Chap(0,2, m);
+		Inventory i = new Inventory();
+		Chap c = new Chap(0,2, m, i);
 		Assertions.assertThrows(IllegalStateException.class, ()->c.move(null, m));
 	}
 	
 	@Test
 	void moveChap() {
 		Maze m = new Maze(layout);
-		Chap c = new Chap(0,2, m);
+		Inventory i = new Inventory();
+		Chap c = new Chap(0,2, m, i);
 		System.out.println(m);
 		System.out.println(c);
 		//Attempt to move out of bounds check
@@ -62,7 +66,7 @@ public class ChapTest {
 		//Moves to (1,2) Key Tile, and picks up key
 		Assertions.assertEquals(true, c.move(Direction.RIGHT, m));
 		//Check for player position, and key
-		Assertions.assertEquals("Chap[x=1,y=2,Inventory[keys={RED=1}, chips=0]]", c.toString());
+		Assertions.assertEquals("Chap[x=1,y=2,Inventory[keys={red=1}, chips=0]]", c.toString());
 		//Check that freetile was placed after picked up key
 		Assertions.assertEquals("""
 						           W**
@@ -74,7 +78,7 @@ public class ChapTest {
 		//Move to treasuretile, player chips incremented by 1
 		Assertions.assertEquals(true, c.move(Direction.UP, m));
 		//Check correct chip count amount
-		Assertions.assertEquals("Chap[x=1,y=0,Inventory[keys={RED=1}, chips=1]]", c.toString());
+		Assertions.assertEquals("Chap[x=1,y=0,Inventory[keys={red=1}, chips=1]]", c.toString());
 		//Check that treasuretile was replaced with freetile
 		Assertions.assertEquals("""
 		           W-*
@@ -84,7 +88,7 @@ public class ChapTest {
 		Assertions.assertEquals(true, c.move(Direction.DOWN , m));
 		//Check tile at (1,0) is freetile
 		Assertions.assertEquals(true, c.move(Direction.UP, m));
-		Assertions.assertEquals("Chap[x=1,y=0,Inventory[keys={RED=1}, chips=1]]", c.toString());
+		Assertions.assertEquals("Chap[x=1,y=0,Inventory[keys={red=1}, chips=1]]", c.toString());
 		System.out.println(c);
 	}
 }
