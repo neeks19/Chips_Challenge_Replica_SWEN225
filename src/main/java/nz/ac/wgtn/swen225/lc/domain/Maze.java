@@ -32,7 +32,15 @@ public class Maze {
             }
         }
         
-        this.setTile(2, 2, new KeyTile(new Key(Colour.red)));
+        this.setTile(2, 2, new KeyTile(new Key(Colour.red)));			/*Gson gson = new GsonBuilder()
+	    .registerTypeAdapter(Tile.class, new InstanceCreator<Tile>() {
+			@Override
+			public Tile createInstance(Type type) {
+				return getTileType(type);
+			}
+	    })
+	    .create();*/
+
         this.setTile(3, 3, new LockedDoorTile(Colour.red));
         this.setTile(4,7, new LockedDoorTile(Colour.blue));
         this.setTile(3, 5, new KeyTile(new Key(Colour.blue)));
