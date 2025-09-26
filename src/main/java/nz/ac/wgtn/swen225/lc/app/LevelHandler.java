@@ -31,13 +31,13 @@ public class LevelHandler {
 	    System.out.println("Level started");
 	}
 	
-	public void loadGame() {DataStorage d = l.load("src/main/resources/levels/save.json");
+	public void loadGame() {DataStorage d = l.load("src/resources/levels/level1.json");
 	System.out.println(d.getGame());
 	new GameScreen(d.getGame());}
 	
-	public void level1() {DataStorage d = l.load("src/main/resources/levels/level1.json");
+	public void level1() {DataStorage d = l.load("src/resources/levels/level1.json");
 	new GameScreen(d.getGame());}
-	public void level2() {l.load("src/main/resources/levels/level2.json");}
+	public void level2() {l.load("src/resources/levels/level1.json");}
 	public void save() {s.save(g);}
 	
 	public static void exit() {System.exit(0);}
