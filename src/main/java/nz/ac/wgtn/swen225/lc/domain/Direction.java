@@ -16,4 +16,11 @@ public enum Direction {
 	
 	public int dx() {return dx;}
 	public int dy() {return dy;}
+	
+	public static Direction fromDelta(int dx, int dy) {
+        for (Direction d : values()) {
+            if (d.dx == dx && d.dy == dy) return d;
+        }
+        return null; // invalid delta
+    }
 }

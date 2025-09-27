@@ -39,7 +39,6 @@ public class ChapTest {
 		Maze m = new Maze(layout);
 		Inventory i = new Inventory();
 		Chap c = new Chap(1,1, m, i);
-		Game g = new Game(m,c);
 		Assertions.assertEquals(c.getX(), 1);
 		Assertions.assertEquals(c.getY(), 1);
 	}
