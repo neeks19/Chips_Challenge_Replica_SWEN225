@@ -19,12 +19,10 @@ public class Controller implements KeyListener {
 	}
 	public Controller() {}
 	private boolean isGamePaused = false;
-	private boolean isGameRecording = false;
+	private boolean isRecordingPlaying = false;
 	LevelHandler l = new LevelHandler();
 	private boolean time = true;
-	
-	public boolean getTime() {return time;}
-	
+	public boolean getTime() { return time; }
 	public void keyTyped(KeyEvent e) {}
 	
 	/*
@@ -33,13 +31,35 @@ public class Controller implements KeyListener {
 	 */
 	public void keyPressed(KeyEvent e) {
 		int keyCode = e.getKeyCode();
-		if (!isGamePaused || !isGameRecording) {
-				r.recordAction(keyCode, (screen.getUpdate()));
-
-		    if (keyCode == KeyEvent.VK_W) {s.playPickup(); screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   }
-		    if (keyCode == KeyEvent.VK_A) {s.playMove(); screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); }
-		    if (keyCode == KeyEvent.VK_D) {s.playMove(); screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());}
-	    if (keyCode == KeyEvent.VK_S) {s.playMove(); screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());}
+		if (!isGamePaused & !isRecordingPlaying) {
+			
+			if (r.getCurrent().getActions().isEmpty()) { 
+				//TODO
+				//set GameScreens game object to be the state of the game at the first move
+			}
+			r.recordAction(keyCode, (screen.getUpdate()));
+				//movements for character
+		    if (keyCode == KeyEvent.VK_W) {
+		    	s.playPickup();
+		        screen.getGame().getChap().move
+		        (Direction.UP,screen.getGame().getGameMaze());   
+		    }
+		    
+		    if (keyCode == KeyEvent.VK_A) {
+		    	s.playMove();
+		        screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); 
+		    }
+		    
+		    if (keyCode == KeyEvent.VK_D) {
+		    	s.playMove();
+		        screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());
+		    }
+		    
+	        if (keyCode == KeyEvent.VK_S) {
+	        	s.playMove();
+	            screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());
+	        }
+	    //redraw the screen
 	    w.repaint();
 	    	
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
@@ -77,26 +97,46 @@ public class Controller implements KeyListener {
 		}
 			
 		if (keyCode == KeyEvent.VK_J) {
-			isGameRecording = true;
+			isRecordingPlaying = true;
 			screen.resetTimer();
 		}
 	}
 	
 	public void playRecording(Recording current) {
-	    if (current.getActions().isEmpty()) { isGameRecording = false; return; }
-
+	    if (current.getActions().isEmpty()) { isRecordingPlaying = false; return; }
+	    //list was created in order from lowest tick to highest tick
+	    //if current game tick == the the tick of the index 0 item in list. play that item
 	    if (screen.getUpdate() >= current.getActions().get(0).getTick()) {
-	        System.out.println("\n\n\n\n" + current.getActions());
 	        int keyCode = current.getActions().remove(0).getType();
-	        if (keyCode == KeyEvent.VK_W) {s.playPickup(); screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   }
-		    if (keyCode == KeyEvent.VK_A) {s.playMove(); screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); }
-		    if (keyCode == KeyEvent.VK_D) {s.playMove(); screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());}
-	    if (keyCode == KeyEvent.VK_S) {s.playMove(); screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());}
+	        //move up
+	        if (keyCode == KeyEvent.VK_W) {
+	        	s.playPickup(); 
+	        	screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   
+	        }
+	        //move left
+		    if (keyCode == KeyEvent.VK_A) {
+		    	s.playMove();
+		    	screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); 
+		    }
+		    //move right
+		    if (keyCode == KeyEvent.VK_D) {
+		    	s.playMove(); 
+		    	screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());
+		    }
+		    //move down
+	        if (keyCode == KeyEvent.VK_S) {
+	        	s.playMove(); 
+	        	screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());
+	        }
 	    }
 	}
 	
-	public boolean isRecording() {
-		return isGameRecording;
+	public boolean isRecordingPlaying() {
+		return isRecordingPlaying;
+	}
+	
+	public void setRecordingPlaying(boolean b) {
+		this.isRecordingPlaying = b;
 	}
 	
 	public void keyReleased(KeyEvent e) {}
@@ -104,4 +144,6 @@ public class Controller implements KeyListener {
 	public void exit() {
 		System.exit(0);
 	}
+	
+	public void setTime(boolean b) { this.time = b; }
 }
