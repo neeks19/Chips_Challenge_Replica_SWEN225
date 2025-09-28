@@ -10,7 +10,7 @@ import nz.ac.wgtn.swen225.lc.persistence.Save;
 
 public class LevelHandler {
 	 private Load l = new Load();
-	 private Game g = new Game();
+	 private Game g;
 	 private Maze m = new Maze(10,10,10);
 	 private Inventory inv = new Inventory();
 	 private Chap c = new Chap(5,5, m, inv);
@@ -26,32 +26,32 @@ public class LevelHandler {
 	}
 	
 	public void startLevel() {     	
-		DataStorage d = l.load("src/resources/levels/level1.json");
+		DataStorage d = l.load("src/main/resources/levels/level1.json");
 		level = 0;
 		setGame(d.getGame());
-	    new GameScreen(new Game(), this);
+	    new GameScreen(game(), this);
 	}
 	
 
 	public void loadGame() {
-	    DataStorage d = l.load("src/resources/levels/level1.json");
+	    DataStorage d = l.load("src/main/resources/levels/level2.json");
 	    level = 1;
 	    setGame(d.getGame());
-	    new GameScreen(d.getGame(), this);
+	    new GameScreen(game(), this);
 	}
 	
 	public void level1() {
-		DataStorage d = l.load("src/resources/levels/level1.json");
+		DataStorage d = l.load("src/main/resources/levels/level1.json");
 		level = 1;
 		setGame(d.getGame());
-    	new GameScreen(d.getGame(), this);
+    	new GameScreen(game(), this);
 	}
 	
 	public void level2() {
-		DataStorage d = l.load("src/resources/levels/level2.json");
+		DataStorage d = l.load("src/main/resources/levels/level2.json");
 		level = 2;
 		setGame(d.getGame());
-		new GameScreen(d.getGame(), this);
+		new GameScreen(game(), this);
 	}
 	
 	public void save() {

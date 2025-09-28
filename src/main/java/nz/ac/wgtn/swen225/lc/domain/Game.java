@@ -29,7 +29,7 @@ public class Game {
     }
     
     private boolean collectedAllTreasures() {
-    	return chap.getInventory().hasAllChips(maze.countChips());
+    	return maze.countChips() == 0;
     }
     
     public Chap getChap() {return chap;}

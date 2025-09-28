@@ -131,12 +131,11 @@ public class GameScreen extends JFrame implements ActionListener {
 
 	//update time
 	public void updateTime() {
-		System.out.println(g.isLevelComplete() + "\n" + l.getLevel() + "\n");
-		if (g.isLevelComplete() && l.getLevel() == 0) { 
-			System.out.println("gello");
-			l.level1();
-			this.dispose();
-			c.setTime(false);
+		if (l.game().isLevelComplete() && l.getLevel() == 0) {
+			l.loadGame();
+        	gameTimer.stop(); 
+        	currentTime = 0;
+        	this.dispose(); 
 		}
 		update = 0;
 		currentTime++;
@@ -168,7 +167,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	public int getUpdate() { return (currentTime * 10) +update; }
 	public int getCurrent() { return currentTime; }
 	
-	public void resetTimer() {g = new Game(); currentTime = 0; update = 0; }
+	public void resetTimer() { currentTime = 0; update = 0; }
 	
 	public void save() {s.save(g);}
 
@@ -183,8 +182,7 @@ public class GameScreen extends JFrame implements ActionListener {
 			c.setTime(false);
 		}
 		if (e.getSource()==loadGame) {
-		    LevelHandler levelHandler = new LevelHandler();
-		    levelHandler.loadGame();
+		    l.loadGame();
 		    }
 		if (e.getSource()==saveGame) {
 			s.save(g);
