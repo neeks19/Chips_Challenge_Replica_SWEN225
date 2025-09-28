@@ -100,10 +100,12 @@ public class Controller implements KeyListener {
 			isRecordingPlaying = true;
 			screen.resetTimer();
 		}
+		if (keyCode == KeyEvent.VK_O && isRecordingPlaying) {screen.changeTimer(screen.getTimer()/2); }
+		if (keyCode == KeyEvent.VK_P && isRecordingPlaying) {screen.changeTimer(screen.getTimer()*2); }
 	}
 	
 	public void playRecording(Recording current) {
-	    if (current.getActions().isEmpty()) { isRecordingPlaying = false; return; }
+	    if (current.getActions().isEmpty()) { screen.changeTimer(100); isRecordingPlaying = false; return; }
 	    //list was created in order from lowest tick to highest tick
 	    //if current game tick == the the tick of the index 0 item in list. play that item
 	    if (screen.getUpdate() >= current.getActions().get(0).getTick()) {

@@ -16,6 +16,7 @@ public class LevelHandler {
 	 private Chap c = new Chap(5,5, m, inv);
 	 private Save s = new Save();
 	 public boolean time = true;
+	 private int level;
 	 
 	public Chap getC() {
 		return c;
@@ -24,30 +25,33 @@ public class LevelHandler {
 		return m;
 	}
 	
-	public void startLevel(Game game) {
-		new GameScreen(game);
-	}
-	
-	
 	public void startLevel() {     	
-	    new GameScreen();
-	    System.out.println("Level started");
+		DataStorage d = l.load("src/resources/levels/level1.json");
+		level = 0;
+		setGame(d.getGame());
+	    new GameScreen(new Game(), this);
 	}
 	
 
 	public void loadGame() {
 	    DataStorage d = l.load("src/resources/levels/level1.json");
-	    System.out.println(d.getGame());
-	    new GameScreen(d.getGame());
+	    level = 1;
+	    setGame(d.getGame());
+	    new GameScreen(d.getGame(), this);
 	}
 	
 	public void level1() {
 		DataStorage d = l.load("src/resources/levels/level1.json");
-    	new GameScreen(d.getGame());
+		level = 1;
+		setGame(d.getGame());
+    	new GameScreen(d.getGame(), this);
 	}
 	
 	public void level2() {
-		l.load("src/resources/levels/level1.json");
+		DataStorage d = l.load("src/resources/levels/level2.json");
+		level = 2;
+		setGame(d.getGame());
+		new GameScreen(d.getGame(), this);
 	}
 	
 	public void save() {
@@ -55,13 +59,18 @@ public class LevelHandler {
 	}
 	
 	public Game game() { 
-		DataStorage d = l.load("src/resources/levels/level1.json");
-		return d.getGame();
+		return g;
 		}
+	public void setGame(Game g) {
+		this.g = g;
+	}
 	
 	public static void exit() {
 		System.exit(0);
     }
+	
+	public int getLevel() { return level; }
+	public int setLevel(int num) { level += num; return level; }
 	
 
 

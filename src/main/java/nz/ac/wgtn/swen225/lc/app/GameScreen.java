@@ -10,13 +10,15 @@ import nz.ac.wgtn.swen225.lc.persistence.*;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
+	int timerSpeed = 100;
 	Save s = new Save();
 	Game g;
-	Game firstGame;
 	Recorder r = new Recorder();
 	Controller c;
 	MazeView mazeView;
-	LevelHandler l = new LevelHandler();
+	LevelHandler l;
+	
+	private Timer gameTimer;
 	
 	JPanel rightPanel;
 	
@@ -40,8 +42,11 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	
 	//Game Screen 
-	public GameScreen(Game g) {System.out.println(g.getGameMaze()); this.g = g; create(); firstGame = l.game(); }
-	public GameScreen() { g = new Game(); firstGame = new Game(); create();}
+	public GameScreen(Game g, LevelHandler l) {
+		this.g = g;
+		this.l = l;
+		create();
+	}
 	
 	
 	//create the visuals, menu bar and start recording
@@ -107,8 +112,9 @@ public class GameScreen extends JFrame implements ActionListener {
     }
 	//create the timer, ticks every 100ms, updates timer every 10 ticks
 	private void startTimer() {
-	    new Timer(100, e -> {
+	    gameTimer = new Timer(timerSpeed, e -> {
 	    	if (c.getTime()) {
+	    		
 	    		
 	    		update++;
 	    		mazeView.updateGame(g);
@@ -120,14 +126,29 @@ public class GameScreen extends JFrame implements ActionListener {
 	    			//System.out.println("Chap =" + g.getChap().getX());
 	    			}
 	    	}
-	    }).start();
+	    }); gameTimer.start();
 	}
 
 	//update time
 	public void updateTime() {
+		System.out.println(g.isLevelComplete() + "\n" + l.getLevel() + "\n");
+		if (g.isLevelComplete() && l.getLevel() == 0) { 
+			System.out.println("gello");
+			l.level1();
+			this.dispose();
+			c.setTime(false);
+		}
 		update = 0;
 		currentTime++;
+		
         timerLabel.setText("Time: " + (60 - currentTime) + "s");
+        
+        if (currentTime >= 60) { 
+        	MenuScreen m = new MenuScreen(); 
+        	gameTimer.stop(); 
+        	currentTime = 0;
+        	this.dispose(); 
+        }
 	}
 	
 	
@@ -147,7 +168,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	public int getUpdate() { return (currentTime * 10) +update; }
 	public int getCurrent() { return currentTime; }
 	
-	public void resetTimer() {g = firstGame; currentTime = 0; update = 0; }
+	public void resetTimer() {g = new Game(); currentTime = 0; update = 0; }
 	
 	public void save() {s.save(g);}
 
@@ -175,9 +196,15 @@ public class GameScreen extends JFrame implements ActionListener {
 			mazeView.requestFocusInWindow();
 		}
 		if (e.getSource()==loadRecordButton) {
+			resetTimer();
 			r.loadRecordingFromFile();
 			c.setRecordingPlaying(true);
 			mazeView.requestFocusInWindow();
 		}
 	}
+	
+	public void changeTimer(int num) {
+		timerSpeed += num;
+	}
+	public int getTimer() { return timerSpeed; }
 }
