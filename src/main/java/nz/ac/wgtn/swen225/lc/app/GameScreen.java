@@ -18,6 +18,9 @@ public class GameScreen extends JFrame implements ActionListener {
 	Controller c;
 	MazeView mazeView;
 	LevelHandler level;
+
+	boolean isRecordedLevel;
+	Recording recordingToPlay;
 	
 	private Timer gameTimer;
 	
@@ -50,18 +53,34 @@ public class GameScreen extends JFrame implements ActionListener {
 	public GameScreen(Game g, LevelHandler level) {
 		this.g = g;
 		this.level = level;
+		this.isRecordedLevel = false;
 		create();
 	}
 	
+	public GameScreen(Game g, LevelHandler level, boolean isRecordedLevel, Recording record) {
+		this.g = g;
+		this.level = level;
+		this.isRecordedLevel = isRecordedLevel;
+		create();
+	}
+
+	public Recording getRecordingToPlay() {
+		return recordingToPlay;
+	}
 	
+	public boolean getIsRecordedLevel() {
+		return isRecordedLevel;
+	}
+
 	//create the visuals, menu bar and start recording
 	public void create() {
-		r.startRecording();
+		r.startRecording(level.getLevel());
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	    setSize(1200,800);
 	    setLayout(new BorderLayout());
 	    setupMenu();
 	    mazeView = new MazeView(g);
+		r.clearCurrent(level.getLevel());
 	    //create a controller with this game and mazeview
 	    c  = new Controller(this, mazeView);
 	    add(mazeView, BorderLayout.CENTER);
