@@ -138,6 +138,14 @@ public class GameScreen extends JFrame implements ActionListener {
         	currentTime = 0;
         	this.dispose(); 
 		}
+		
+		if (l.game().isLevelComplete() && l.getLevel() == 1) {
+			System.out.println("GOOD GAME");
+        	gameTimer.stop(); 
+        	currentTime = 0;
+        	this.dispose(); 
+		}
+		
 		update = 0;
 		currentTime++;
 		
@@ -150,9 +158,6 @@ public class GameScreen extends JFrame implements ActionListener {
         	this.dispose(); 
         }
 	}
-	
-	
-	
 	
 	//getters
 	public Game getGame() {
@@ -199,9 +204,13 @@ public class GameScreen extends JFrame implements ActionListener {
 			mazeView.requestFocusInWindow();
 		}
 		if (e.getSource()==loadRecordButton) {
+			Recording replay = r.loadRecordingFromFile();
+			if (replay != null) {
+				r.setCurrent(replay);
 			resetTimer();
 			c.setRecordingPlaying(true);
 			mazeView.requestFocusInWindow();
+			}
 		}
 	}
 	
@@ -209,4 +218,5 @@ public class GameScreen extends JFrame implements ActionListener {
 		timerSpeed += num;
 	}
 	public int getTimer() { return timerSpeed; }
+	public Timer getGameTimer() { return gameTimer; }
 }

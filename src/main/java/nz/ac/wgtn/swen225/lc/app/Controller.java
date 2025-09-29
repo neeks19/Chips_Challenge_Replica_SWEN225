@@ -45,7 +45,7 @@ public class Controller implements KeyListener {
 		        (Direction.UP,screen.getGame().getGameMaze());   
 		    }
 		    
-		    if (keyCode == KeyEvent.VK_A) {
+	        if (keyCode == KeyEvent.VK_A) {
 		    	s.playMove();
 		        screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); 
 		    }
@@ -73,12 +73,19 @@ public class Controller implements KeyListener {
 		    	l.loadGame();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
+		    	screen.dispose();
+		    	screen.getGameTimer().stop();
+		    	screen.resetTimer();
 		    	l.level1();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
+		    	screen.dispose();
+		    	screen.getGameTimer().stop(); 
+		    	screen.resetTimer();
 		    	l.level2();
 		    }
-	    }
+		}
+	    
 		
 		if (keyCode == KeyEvent.VK_SPACE) {
 			if (!isGamePaused) {
