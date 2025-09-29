@@ -10,31 +10,46 @@ import nz.ac.wgtn.swen225.lc.persistence.*;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
+	int timerSpeed = 100;
 	Save s = new Save();
 	Game g;
 	Recorder r = new Recorder();
 	Controller c;
 	MazeView mazeView;
+	LevelHandler l;
+	
+	private Timer gameTimer;
+	
+	JPanel rightPanel;
+	
+	//menubar items
 	private JMenuBar menuBar;
-	
 	private JMenu settings;
-	
 	private JMenuItem home;
 	private JMenuItem loadGame;
 	private JMenuItem saveGame;
 	private JMenuItem exitGame;
 	
+	//time items
 	static int second = 0;
 	static int currentTime = 0;
-	
 	private JLabel timerLabel;
-	
 	private int update = 0;
 	
-	public void pause() {}
-	public GameScreen(Game g) {System.out.println(g.getGameMaze()); this.g = g; create(); }
-	public GameScreen() { g = new Game(); create();}
+	//record items
+	private JButton saveRecordButton;
+	private JButton loadRecordButton;
 	
+	
+	//Game Screen 
+	public GameScreen(Game g, LevelHandler l) {
+		this.g = g;
+		this.l = l;
+		create();
+	}
+	
+	
+	//create the visuals, menu bar and start recording
 	public void create() {
 		r.startRecording();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -42,38 +57,39 @@ public class GameScreen extends JFrame implements ActionListener {
 	    setLayout(new BorderLayout());
 	    setupMenu();
 	    mazeView = new MazeView(g);
+	    //create a controller with this game and mazeview
 	    c  = new Controller(this, mazeView);
 	    add(mazeView, BorderLayout.CENTER);
 
-	    addKeyListener(c);
-
-
-	    JPanel rightPanel = new JPanel(new FlowLayout());
+	    mazeView.setFocusable(true);
+	    mazeView.requestFocusInWindow();
+	    mazeView.addKeyListener(c);
+	    
+	    //right side panel
+	    rightPanel = new JPanel(new FlowLayout());
 	    rightPanel.setPreferredSize(new Dimension(200, 0));
+	    //time stuff
 	    timerLabel = new JLabel("Time: " + currentTime + "s");
 	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
 	    rightPanel.add(timerLabel);
+	    //record stuff
+	    saveRecordButton = new JButton("Save Recording");
+	    saveRecordButton.addActionListener(this);
+	    rightPanel.add(saveRecordButton);
+	    loadRecordButton = new JButton("Load Recording");
+	    loadRecordButton.addActionListener(this);
+	    rightPanel.add(loadRecordButton);
+	    
+	    //add rightPanel to screen
 	    add(rightPanel, BorderLayout.EAST);
 
 	    this.setJMenuBar(menuBar);
 	    setVisible(true);
+	    
 	    startTimer();
 	}
 	
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		if (e.getSource()==home) {new MenuScreen(); this.dispose();}
-		if (e.getSource()==loadGame) {
-		    LevelHandler levelHandler = new LevelHandler();
-		    levelHandler.loadGame();
-		    }
-		if (e.getSource()==saveGame) {
-			save();
-			//levelHandler.save();
-			}
-		if (e.getSource()==exitGame) {LevelHandler.exit();}
-	}
-	
+	//create the menubar
 	public void setupMenu() {
 		menuBar = new JMenuBar();
 		settings = new JMenu("Settings");
@@ -94,29 +110,51 @@ public class GameScreen extends JFrame implements ActionListener {
 		
 		menuBar.add(settings);	
     }
-	
+	//create the timer, ticks every 100ms, updates timer every 10 ticks
 	private void startTimer() {
-	    new Timer(100, e -> {
+	    gameTimer = new Timer(timerSpeed, e -> {
 	    	if (c.getTime()) {
+	    		
 	    		
 	    		update++;
 	    		mazeView.updateGame(g);
 	    		mazeView.repaint();
+	    		if (c.isRecordingPlaying()) {
+	    			c.playRecording(r.getCurrent()); }
 	    		if (update >= 10) { 
 	    			updateTime();
 	    			
 	    			//System.out.println("Chap =" + g.getChap().getX());
 	    			}
 	    	}
-	    }).start();
+	    }); gameTimer.start();
 	}
-	
+
+	//update time
 	public void updateTime() {
+		if (l.game().isLevelComplete() && l.getLevel() == 0) {
+			l.loadGame();
+        	gameTimer.stop(); 
+        	currentTime = 0;
+        	this.dispose(); 
+		}
 		update = 0;
 		currentTime++;
-        timerLabel.setText("Time: " + currentTime + "s");
+		
+        timerLabel.setText("Time: " + (60 - currentTime) + "s");
+        
+        if (currentTime >= 60) { 
+        	MenuScreen m = new MenuScreen(); 
+        	gameTimer.stop(); 
+        	currentTime = 0;
+        	this.dispose(); 
+        }
 	}
 	
+	
+	
+	
+	//getters
 	public Game getGame() {
 		return this.g;
 	}
@@ -130,7 +168,45 @@ public class GameScreen extends JFrame implements ActionListener {
 	public int getUpdate() { return (currentTime * 10) +update; }
 	public int getCurrent() { return currentTime; }
 	
+	public void resetTimer() { 
+		this.g = new Game(); 
+		currentTime = 0; 
+		update = 0; 
+	}
+	
 	public void save() {s.save(g);}
 
 	
+	
+	//buttons on the menubar
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource()==home) {
+			new MenuScreen();
+			this.dispose();
+			c.setTime(false);
+		}
+		if (e.getSource()==loadGame) {
+		    l.loadGame();
+		    }
+		if (e.getSource()==saveGame) {
+			s.save(g);
+			}
+		if (e.getSource()==exitGame) {LevelHandler.exit();}
+		
+		if (e.getSource()==saveRecordButton) {
+			r.saveRecordingToFile();
+			mazeView.requestFocusInWindow();
+		}
+		if (e.getSource()==loadRecordButton) {
+			resetTimer();
+			c.setRecordingPlaying(true);
+			mazeView.requestFocusInWindow();
+		}
+	}
+	
+	public void changeTimer(int num) {
+		timerSpeed += num;
+	}
+	public int getTimer() { return timerSpeed; }
 }
