@@ -12,11 +12,12 @@ import java.awt.*;
 public class GameScreen extends JFrame implements ActionListener {
 	int timerSpeed = 100;
 	Save s = new Save();
+	Load l = new Load();
 	Game g;
 	Recorder r = new Recorder();
 	Controller c;
 	MazeView mazeView;
-	LevelHandler l;
+	LevelHandler level;
 	
 	private Timer gameTimer;
 	
@@ -40,11 +41,15 @@ public class GameScreen extends JFrame implements ActionListener {
 	private JButton saveRecordButton;
 	private JButton loadRecordButton;
 	
+	//save and load buttons
+	private JButton saveGameButton;
+	private JButton loadGameButton;
+	
 	
 	//Game Screen 
-	public GameScreen(Game g, LevelHandler l) {
+	public GameScreen(Game g, LevelHandler level) {
 		this.g = g;
-		this.l = l;
+		this.level = level;
 		create();
 	}
 	
@@ -79,6 +84,14 @@ public class GameScreen extends JFrame implements ActionListener {
 	    loadRecordButton = new JButton("Load Recording");
 	    loadRecordButton.addActionListener(this);
 	    rightPanel.add(loadRecordButton);
+	    
+	    //save/load stuf
+	    saveGameButton = new JButton("Save game");
+	    saveGameButton.addActionListener(this);
+	    rightPanel.add(saveGameButton);
+	    loadGameButton = new JButton("Load game");
+	    loadGameButton.addActionListener(this);
+	    rightPanel.add(loadGameButton);
 	    
 	    //add rightPanel to screen
 	    add(rightPanel, BorderLayout.EAST);
@@ -132,12 +145,20 @@ public class GameScreen extends JFrame implements ActionListener {
 
 	//update time
 	public void updateTime() {
-		if (l.game().isLevelComplete() && l.getLevel() == 0) {
-			l.loadGame();
+		if (level.game().isLevelComplete() && level.getLevel() == 0) {
+			level.loadGame();
         	gameTimer.stop(); 
         	currentTime = 0;
         	this.dispose(); 
 		}
+		
+		if (level.game().isLevelComplete() && level.getLevel() == 1) {
+			System.out.println("GOOD GAME");
+        	gameTimer.stop(); 
+        	currentTime = 0;
+        	this.dispose(); 
+		}
+		
 		update = 0;
 		currentTime++;
 		
@@ -150,9 +171,6 @@ public class GameScreen extends JFrame implements ActionListener {
         	this.dispose(); 
         }
 	}
-	
-	
-	
 	
 	//getters
 	public Game getGame() {
@@ -187,20 +205,37 @@ public class GameScreen extends JFrame implements ActionListener {
 			c.setTime(false);
 		}
 		if (e.getSource()==loadGame) {
-		    l.loadGame();
+		    level.loadGame();
 		    }
 		if (e.getSource()==saveGame) {
 			s.save(g);
 			}
 		if (e.getSource()==exitGame) {LevelHandler.exit();}
 		
+		//recording buttons
 		if (e.getSource()==saveRecordButton) {
 			r.saveRecordingToFile();
 			mazeView.requestFocusInWindow();
 		}
 		if (e.getSource()==loadRecordButton) {
+			Recording replay = r.loadRecordingFromFile();
+			if (replay != null) {
+				r.setCurrent(replay);
 			resetTimer();
 			c.setRecordingPlaying(true);
+			mazeView.requestFocusInWindow();
+			}
+		}
+		
+		//save/load buttons
+		if (e.getSource()==saveGameButton) {
+			s.save(g);
+			mazeView.requestFocusInWindow();
+		}
+		if (e.getSource()==loadGameButton) {
+			this.dispose();
+			gameTimer.stop();
+			level.loadGame();
 			mazeView.requestFocusInWindow();
 		}
 	}
@@ -209,4 +244,5 @@ public class GameScreen extends JFrame implements ActionListener {
 		timerSpeed += num;
 	}
 	public int getTimer() { return timerSpeed; }
+	public Timer getGameTimer() { return gameTimer; }
 }
