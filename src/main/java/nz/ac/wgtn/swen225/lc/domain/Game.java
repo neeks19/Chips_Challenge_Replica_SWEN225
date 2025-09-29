@@ -9,7 +9,7 @@ public class Game {
     //Temporary Constructor
     public Game() {
     	this.maze = new Maze(9,9,10);
-        
+        //this.maze.setGame(this);
     	this.chap = new Chap(2,3,maze, new Inventory());
     	this.enemies = List.of(new Enemy(5,7, "Chaser"));
     }
@@ -18,10 +18,7 @@ public class Game {
     	maze.checkBounds(chap.getX(), chap.getY());
     	this.maze = maze;
     	this.chap = chap;
-    }
-    
-    public void completeLevel() {
-    	System.out.println("Level Complete!");
+    	this.enemies = List.of(new Enemy(5,7, "Chaser"));
     }
     
     public boolean isLevelComplete() {
@@ -33,7 +30,7 @@ public class Game {
     }
     
     private boolean collectedAllTreasures() {
-    	return chap.getInventory().hasAllChips(maze.countChips());
+    	return chap.getInventory().hasAllChips(maze.initialNumberOfChips());
     }
     
     public void moveEnemies() {

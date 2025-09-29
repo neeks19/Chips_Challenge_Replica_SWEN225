@@ -16,13 +16,12 @@ public class Enemy extends Actor{
 	public Enemy(int x, int y, String name) {
 		super(x, y);
 		this.name = name;
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public boolean move(Direction dir, Maze m) {
 		if (dir == null) {
-            throw new IllegalStateException("Direction cannot be null");
+            throw new IllegalArgumentException("Direction cannot be null");
         }
     	int newX = getX() + dir.dx();
     	int newY = getY() + dir.dy();
@@ -30,10 +29,7 @@ public class Enemy extends Actor{
     	if (newX < 0 || newX >= m.getCols()|| newY < 0 || newY >= m.getRows())
             return false;
     	
-    
         Tile tile = m.getTile(newX,newY);
-        
-        
         
         if (!tile.isWalkable(this)) {
         	System.out.printf("Move blocked: %s at (%d,%d)%n", tile.getClass().getSimpleName(), newX, newY);
@@ -44,19 +40,21 @@ public class Enemy extends Actor{
         tile.interact(this, m, newX, newY);
         return true;
 	}
-	
+	/**
+	 * Implements A* algorithm to follow/chase player in maze
+	 * @param chap
+	 * @param maze
+	 */
 	public void chasePlayer(Chap chap, Maze maze) {
 	    List<Node> path = findPathToPlayer(maze, chap);
 	    if (path != null && path.size() > 1) {
-	        Node nextStep = path.get(1); // path[0] is current position
+	        Node nextStep = path.get(1);
 
-	        // Calculate direction
 	        int dx = nextStep.x - getX();
 	        int dy = nextStep.y - getY();
 
 	        Direction dir = Direction.fromDelta(dx, dy);
-	        // Call your existing move method
-	        move(dir, maze); // Assuming your move method takes dx, dy, maze
+	        move(dir, maze);
 	    }
 	}
 	
@@ -115,16 +113,8 @@ public class Enemy extends Actor{
 	}
 
 	// Node class for A*
-	private static class Node implements Comparable<Node> {
-	    int x, y;
-	    Node parent;
-	    int g, h;
-
-	    Node(int x, int y, Node parent, int g, int h) {
-	        this.x = x; this.y = y; this.parent = parent; this.g = g; this.h = h;
-	    }
-
-	    int f() { return g + h; }
+	private static record Node(int x, int y, Node parent, int g, int h) implements Comparable<Node>{
+		int f() { return g + h; }
 
 	    @Override
 	    public int compareTo(Node o) { return Integer.compare(this.f(), o.f()); }
