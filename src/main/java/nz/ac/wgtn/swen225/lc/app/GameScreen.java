@@ -119,7 +119,8 @@ public class GameScreen extends JFrame implements ActionListener {
 	    		update++;
 	    		mazeView.updateGame(g);
 	    		mazeView.repaint();
-	    		if (c.isRecordingPlaying()) { c.playRecording(r.getCurrent()); }
+	    		if (c.isRecordingPlaying()) {
+	    			c.playRecording(r.getCurrent()); }
 	    		if (update >= 10) { 
 	    			updateTime();
 	    			
@@ -167,7 +168,11 @@ public class GameScreen extends JFrame implements ActionListener {
 	public int getUpdate() { return (currentTime * 10) +update; }
 	public int getCurrent() { return currentTime; }
 	
-	public void resetTimer() { currentTime = 0; update = 0; }
+	public void resetTimer() { 
+		this.g = new Game(); 
+		currentTime = 0; 
+		update = 0; 
+	}
 	
 	public void save() {s.save(g);}
 
