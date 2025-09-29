@@ -1,23 +1,24 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
+import java.util.List;
+
 public class Game {
     private Maze maze;
     private Chap chap;
+    private List<Enemy> enemies; 
     //Temporary Constructor
     public Game() {
     	this.maze = new Maze(9,9,10);
-        
+        //this.maze.setGame(this);
     	this.chap = new Chap(2,3,maze, new Inventory());
+    	this.enemies = List.of(new Enemy(5,7, "Chaser"));
     }
     //Use this constructor
     public Game(Maze maze, Chap chap) {
     	maze.checkBounds(chap.getX(), chap.getY());
     	this.maze = maze;
     	this.chap = chap;
-    }
-    
-    public void completeLevel() {
-    	System.out.println("Level Complete!");
+    	this.enemies = List.of(new Enemy(5,7, "Chaser"));
     }
     
     public boolean isLevelComplete() {
@@ -29,8 +30,23 @@ public class Game {
     }
     
     private boolean collectedAllTreasures() {
-    	return maze.countChips() == 0;
+    	return chap.getInventory().hasAllChips(maze.initialNumberOfChips());
     }
+    
+    public void moveEnemies() {
+    	for(Enemy e : enemies) {
+    		e.chasePlayer(chap,maze);
+    		if(checkCollision(chap, e)) {
+    			System.exit(0);
+    		}
+    	}
+    }
+    
+    private boolean checkCollision(Actor a1, Actor a2) {
+    	return a1.getX() == a2.getX() && a1.getY() == a2.getY(); 
+    }
+    
+    public List<Enemy> getEnemies(){return enemies;}
     
     public Chap getChap() {return chap;}
     
