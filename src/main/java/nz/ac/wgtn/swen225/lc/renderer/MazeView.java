@@ -45,6 +45,20 @@ public class MazeView extends JPanel {
     g.drawImage(img, x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
    }
   }
+
+  // Draw enemies
+  if (game.getEnemies() != null) {
+   for (Actor enemy : game.getEnemies()) {
+    int enemyScreenX = (enemy.getX() - startCol) * TILE_SIZE;
+    int enemyScreenY = (enemy.getY() - startRow) * TILE_SIZE;
+    if (enemyScreenX >= 0 && enemyScreenX < FOCUS_SIZE * TILE_SIZE &&
+            enemyScreenY >= 0 && enemyScreenY < FOCUS_SIZE * TILE_SIZE) {
+     BufferedImage enemyImg = SpriteLoader.getSprite("enemy");
+     g.drawImage(enemyImg, enemyScreenX, enemyScreenY, TILE_SIZE, TILE_SIZE, null);
+    }
+   }
+  }
+
   // Draw player at center
   BufferedImage playerImg = SpriteLoader.getSprite("player");
   g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
