@@ -4,11 +4,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.FileReader; 
 
 import javax.swing.JFileChooser;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 
 public class Recorder {
@@ -46,6 +48,10 @@ public class Recorder {
 	    } else {
 	        System.out.println("No recording available.");
 	    }
+	}
+
+	public Recording getCurrent() {
+		return current;
 	}
 	
 	private JsonObject recordingToJson(Recording record) {
@@ -110,6 +116,27 @@ public class Recorder {
 			System.out.println("Saving cancelled");
 		}
 		
+	}
+	
+	public Recording loadRecordingFromFile() {
+		JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setDialogTitle("Open recording");
+		
+		int userSelection = fileChooser.showOpenDialog(null);
+		if(userSelection ==JFileChooser.APPROVE_OPTION) {
+			String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+			
+			try(FileReader reader = new FileReader(filePath)){
+				JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+				Recording record = jsonToRecording(json);
+				System.out.println("Recording loaded from " + filePath);
+				return record;
+			}catch(IOException e) {
+				System.out.println("Error loading recording: " + e.getMessage());
+			}
+		}else {System.out.println("Loading cancelled");}
+		
+		return null;
 	}
 	
 }
