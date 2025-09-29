@@ -34,7 +34,7 @@ public class LevelHandler {
 	
 
 	public void loadGame() {
-	    DataStorage d = l.load("src/main/resources/levels/level2.json");
+	    DataStorage d = l.load("src/main/resources/levels/save.json");
 	    level = 1;
 	    setGame(d.getGame());
 	    new GameScreen(game(), this);

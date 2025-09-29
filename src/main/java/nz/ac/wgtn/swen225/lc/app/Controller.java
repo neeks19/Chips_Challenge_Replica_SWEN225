@@ -85,7 +85,6 @@ public class Controller implements KeyListener {
 		    	l.level2();
 		    }
 		}
-	    
 		
 		if (keyCode == KeyEvent.VK_SPACE) {
 			if (!isGamePaused) {
