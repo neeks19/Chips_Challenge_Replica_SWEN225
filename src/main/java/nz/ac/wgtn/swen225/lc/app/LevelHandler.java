@@ -10,12 +10,13 @@ import nz.ac.wgtn.swen225.lc.persistence.Save;
 
 public class LevelHandler {
 	 private Load l = new Load();
-	 private Game g = new Game();
+	 private Game g;
 	 private Maze m = new Maze(10,10,10);
 	 private Inventory inv = new Inventory();
 	 private Chap c = new Chap(5,5, m, inv);
 	 private Save s = new Save();
 	 public boolean time = true;
+	 private int level;
 	 
 	public Chap getC() {
 		return c;
@@ -24,27 +25,52 @@ public class LevelHandler {
 		return m;
 	}
 	
-	public void startLevel(Game game) {
-		new GameScreen(game);
-	}
-	
-	
 	public void startLevel() {     	
-		
-	    new GameScreen();
-	    System.out.println("Level started");
+		DataStorage d = l.load("src/main/resources/levels/level1.json");
+		level = 0;
+		setGame(d.getGame());
+	    new GameScreen(game(), this);
 	}
 	
-	public void loadGame() {DataStorage d = l.load("src/resources/levels/save.json");
-	System.out.println(d.getGame());
-	new GameScreen(d.getGame());}
+
+	public void loadGame() {
+	    DataStorage d = l.load("src/main/resources/levels/level2.json");
+	    level = 1;
+	    setGame(d.getGame());
+	    new GameScreen(game(), this);
+	}
 	
-	public void level1() {DataStorage d = l.load("src/resources/levels/level1.json");
-	new GameScreen(d.getGame());}
-	public void level2() {l.load("src/resources/levels/level1.json");}
-	public void save() {s.save(g);}
+	public void level1() {
+		DataStorage d = l.load("src/main/resources/levels/level1.json");
+		level = 1;
+		setGame(d.getGame());
+    	new GameScreen(game(), this);
+	}
 	
-	public static void exit() {System.exit(0);}
+	public void level2() {
+		DataStorage d = l.load("src/main/resources/levels/level2.json");
+		level = 2;
+		setGame(d.getGame());
+		new GameScreen(game(), this);
+	}
+	
+	public void save() {
+		s.save(g);
+	}
+	
+	public Game game() { 
+		return g;
+		}
+	public void setGame(Game g) {
+		this.g = g;
+	}
+	
+	public static void exit() {
+		System.exit(0);
+    }
+	
+	public int getLevel() { return level; }
+	public int setLevel(int num) { level += num; return level; }
 	
 
 
