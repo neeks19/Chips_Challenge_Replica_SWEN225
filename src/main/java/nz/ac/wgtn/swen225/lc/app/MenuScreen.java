@@ -8,6 +8,7 @@ import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Game;
 
 public class MenuScreen extends JFrame {
+	LevelHandler levelHandler = new LevelHandler();
     Dimension buttonSize = new Dimension(200, 50);
 
     public MenuScreen() {
@@ -15,8 +16,6 @@ public class MenuScreen extends JFrame {
     	setFocusable(true);
     	requestFocusInWindow();
 
-    	
-    	
     	//Generate application window
         setTitle("Chip's Challenge");
         setSize(800, 600);
@@ -55,12 +54,10 @@ public class MenuScreen extends JFrame {
     }
     
     public void startLevel() {
-    	LevelHandler levelHandler = new LevelHandler();
     	levelHandler.startLevel();
     	this.dispose();
     }
     public void loadGame() {
-    	LevelHandler levelHandler = new LevelHandler();
     	levelHandler.loadGame();
     }
     public void exit() {LevelHandler.exit();}
