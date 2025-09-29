@@ -15,14 +15,17 @@ public class SoundManager {
     private Clip backgroundClip;
 
     // Sound file paths (all in resources/)
-    private static final String AMBIENT = "Resources/audio/background3.wav";
-    private static final String MOVE = "Resources/audio/soundMove2.wav";
-    private static final String LOCKED_DOOR = "Resources/audio/soundLocked.wav";
-    private static final String OPEN_DOOR = "Resources/audio/soundOpen.wav";
-    private static final String KEY_PICKUP = "Resources/audio/soundKeyPickup.wav";
-    private static final String PICKUP = "Resources/audio/soundPickup.wav";
-    private static final String CHAP_STUNG = "Resources/audio/soundStung.wav";
-    private static final String WIN = "Resources/audio/soundWin.wav";
+
+    // sound file paths
+    private static final String AUDIO_PATH = "team1-chips-challenge/src/main/resources/audio/";
+    private static final String AMBIENT = AUDIO_PATH + "background3.wav";
+    private static final String MOVE = AUDIO_PATH + "soundMove2.wav";
+    private static final String LOCKED_DOOR = AUDIO_PATH + "soundLocked.wav";
+    private static final String OPEN_DOOR = AUDIO_PATH + "soundOpen.wav";
+    private static final String KEY_PICKUP = AUDIO_PATH + "soundKeyPickup.wav";
+    private static final String PICKUP = AUDIO_PATH + "soundPickup.wav";
+    private static final String CHAP_STUNG = AUDIO_PATH + "soundStung.wav";
+    private static final String WIN = AUDIO_PATH + "soundWin.wav";
 
     private Clip loadClip(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         if (soundClips.containsKey(path)) {
