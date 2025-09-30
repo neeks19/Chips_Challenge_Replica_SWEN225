@@ -10,13 +10,25 @@ public class Controller implements KeyListener {
 	private GameScreen screen;
 	private Recorder r;
 	private MazeView w;
+	RecordingPlayer rp = new RecordingPlayer();
 	
 	public Controller(GameScreen screen, MazeView w) {
 			this.screen = screen;
 			this.w = w;
 			this.r = screen.getRecorder();
-			
 	}
+
+	public Controller(GameScreen screen, MazeView w, Boolean isRecordedLevel) {
+		this.screen = screen;
+		this.w = w;
+		this.r = screen.getRecorder();
+		if(isRecordedLevel) {
+			Recording record = screen.getRecordingToPlay();
+			RecordingPlayer rp = new RecordingPlayer();
+			w.repaint();
+		}
+	}
+
 	public Controller() {}
 	private boolean isGamePaused = false;
 	private boolean isRecordingPlaying = false;
@@ -31,7 +43,7 @@ public class Controller implements KeyListener {
 	 */
 	public void keyPressed(KeyEvent e) {
 		int keyCode = e.getKeyCode();
-		if (!isGamePaused & !isRecordingPlaying) {
+		if (!isGamePaused && !screen.getIsRecordedLevel()) {
 			
 			if (r.getCurrent().getActions().isEmpty()) { 
 				//TODO
@@ -45,7 +57,7 @@ public class Controller implements KeyListener {
 		        (Direction.UP,screen.getGame().getGameMaze());   
 		    }
 		    
-		    if (keyCode == KeyEvent.VK_A) {
+	        if (keyCode == KeyEvent.VK_A) {
 		    	s.playMove();
 		        screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); 
 		    }
@@ -73,12 +85,18 @@ public class Controller implements KeyListener {
 		    	l.loadGame();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
+		    	screen.dispose();
+		    	screen.getGameTimer().stop();
+		    	screen.resetTimer();
 		    	l.level1();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
+		    	screen.dispose();
+		    	screen.getGameTimer().stop(); 
+		    	screen.resetTimer();
 		    	l.level2();
 		    }
-	    }
+		}
 		
 		if (keyCode == KeyEvent.VK_SPACE) {
 			if (!isGamePaused) {
