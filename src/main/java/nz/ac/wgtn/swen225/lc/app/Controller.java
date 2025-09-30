@@ -22,6 +22,7 @@ public class Controller implements KeyListener {
 		this.screen = screen;
 		this.w = w;
 		this.r = screen.getRecorder();
+		System.out.println(isRecordedLevel);
 		if(isRecordedLevel) {
 			Recording record = screen.getRecordingToPlay();
 			RecordingPlayer rp = new RecordingPlayer();
@@ -52,7 +53,7 @@ public class Controller implements KeyListener {
 			r.recordAction(keyCode, (screen.getUpdate()));
 				//movements for character
 		    if (keyCode == KeyEvent.VK_W) {
-		    	s.playPickup();
+		    	s.playMove();
 		        screen.getGame().getChap().move
 		        (Direction.UP,screen.getGame().getGameMaze());   
 		    }
@@ -123,6 +124,7 @@ public class Controller implements KeyListener {
 	}
 	
 	public void playRecording(Recording current) {
+		System.out.println(current.getActions());
 	    if (current.getActions().isEmpty()) { 
 	    	screen.changeTimer(100); 
 	        setRecordingPlaying(false); 
@@ -130,11 +132,13 @@ public class Controller implements KeyListener {
 	    }
 	    //list was created in order from lowest tick to highest tick
 	    //if current game tick == the the tick of the index 0 item in list. play that item
+	    System.out.println(screen.getUpdate() + "\n" + current.getActions().get(0).getTick());
 	    if (screen.getUpdate() >= current.getActions().get(0).getTick()) {
+	    	System.out.println(current.getActions());
 	        int keyCode = current.getActions().remove(0).getType();
 	        //move up
 	        if (keyCode == KeyEvent.VK_W) {
-	        	s.playPickup(); 
+	        	s.playMove(); 
 	        	screen.getGame().getChap().move(Direction.UP,screen.getGame().getGameMaze());   
 	        }
 	        //move left
