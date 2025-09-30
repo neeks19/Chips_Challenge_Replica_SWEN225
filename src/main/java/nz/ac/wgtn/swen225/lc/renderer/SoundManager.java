@@ -17,9 +17,9 @@ public class SoundManager {
     // Sound file paths (all in resources/)
 
     // sound file paths
-    private static final String AUDIO_PATH = "team1-chips-challenge/src/main/resources/audio/";
+    private static final String AUDIO_PATH = "src/main/resources/audio/";
     private static final String AMBIENT = AUDIO_PATH + "background3.wav";
-    private static final String MOVE = AUDIO_PATH + "soundMove2.wav";
+    private static final String MOVE = AUDIO_PATH + "soundMove.wav";
     private static final String LOCKED_DOOR = AUDIO_PATH + "soundLocked.wav";
     private static final String OPEN_DOOR = AUDIO_PATH + "soundOpen.wav";
     private static final String KEY_PICKUP = AUDIO_PATH + "soundKeyPickup.wav";
