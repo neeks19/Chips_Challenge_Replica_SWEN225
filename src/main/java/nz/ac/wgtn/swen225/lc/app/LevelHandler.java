@@ -7,6 +7,8 @@ import nz.ac.wgtn.swen225.lc.domain.Maze;
 import nz.ac.wgtn.swen225.lc.persistence.DataStorage;
 import nz.ac.wgtn.swen225.lc.persistence.Load;
 import nz.ac.wgtn.swen225.lc.persistence.Save;
+import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+import nz.ac.wgtn.swen225.lc.recorder.Recording;
 
 public class LevelHandler {
 	 private Load l = new Load();
@@ -17,6 +19,7 @@ public class LevelHandler {
 	 private Save s = new Save();
 	 public boolean time = true;
 	 private int level;
+	 public boolean isARecording = false;
 	 
 	public Chap getC() {
 		return c;
@@ -24,20 +27,48 @@ public class LevelHandler {
 	public Maze getM() {
 		return m;
 	}
+
+	public void startRecordedLevel() {
+		isARecording = true;
+		Recording record = Recorder.loadRecordingFromFile();
+		int level = record.getLevel();
+		DataStorage d;
+		
+		switch(level) {
+			case 0:
+				d = l.load("src/main/resources/levels/level1.json");
+				break;
+			case 1:
+				d = l.load("src/main/resources/levels/level2.json");
+				break;
+			case 2:
+				d = l.load("src/main/resources/levels/level3.json");
+				break;
+			default:
+				d = l.load("src/main/resources/levels/level1.json");
+				break;
+		}
+		
+		setGame(d.getGame());
+		new GameScreen(game(), this, isARecording, record);
+		isARecording = false;
+	}
 	
 	public void startLevel() {     	
 		DataStorage d = l.load("src/main/resources/levels/level1.json");
 		level = 0;
 		setGame(d.getGame());
 	    new GameScreen(game(), this);
+		isARecording = false;
 	}
 	
 
 	public void loadGame() {
-	    DataStorage d = l.load("src/main/resources/levels/level2.json");
+	    DataStorage d = l.load("src/main/resources/levels/save.json");
 	    level = 1;
 	    setGame(d.getGame());
 	    new GameScreen(game(), this);
+		isARecording = false;
 	}
 	
 	public void level1() {
@@ -45,6 +76,7 @@ public class LevelHandler {
 		level = 1;
 		setGame(d.getGame());
     	new GameScreen(game(), this);
+		isARecording = false;
 	}
 	
 	public void level2() {
@@ -52,6 +84,7 @@ public class LevelHandler {
 		level = 2;
 		setGame(d.getGame());
 		new GameScreen(game(), this);
+		isARecording = false;
 	}
 	
 	public void save() {

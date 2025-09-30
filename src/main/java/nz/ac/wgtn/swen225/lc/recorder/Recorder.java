@@ -4,11 +4,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.FileReader; 
 
 import javax.swing.JFileChooser;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 
 public class Recorder {
@@ -19,8 +21,8 @@ public class Recorder {
 		isRecording = false;
 	}
 	
-	public void startRecording() {
-		this.current = new Recording();
+	public void startRecording(int level) {
+		this.current = new Recording(level);
 		isRecording = true;
 	}
 	
@@ -31,6 +33,11 @@ public class Recorder {
 	public void continueRecording() {
 		isRecording = true;
 	}
+	
+	public void clearCurrent(int level) {
+		this.current = new Recording(level);
+	}
+
 	
 	public void recordAction(int act, int tick){
 		if(isRecording) {
@@ -47,9 +54,18 @@ public class Recorder {
 	        System.out.println("No recording available.");
 	    }
 	}
+
+	public Recording getCurrent() {
+		return current;
+	}
+	
+	public void setCurrent(Recording record) {
+		current = record;
+	}
 	
 	private JsonObject recordingToJson(Recording record) {
 		JsonObject json = new JsonObject();
+		json.addProperty("level", record.getLevel());
 		
 		JsonArray actions = new JsonArray();
 		for(Action action : record.getActions()) {
@@ -62,9 +78,10 @@ public class Recorder {
 		return json;
 	}
 	
-	private Recording jsonToRecording(JsonObject json) {
+	private static Recording jsonToRecording(JsonObject json) {
 		Recording record = new Recording();
 		List<Action> actions = new ArrayList<>();
+		record.setLevel(json.get("level").getAsInt());
 		
 		JsonArray jsonActions = json.getAsJsonArray("Actions");
 		for(int i = 0; i < jsonActions.size(); i++) {
@@ -110,6 +127,27 @@ public class Recorder {
 			System.out.println("Saving cancelled");
 		}
 		
+	}
+	
+	public static Recording loadRecordingFromFile() {
+		JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setDialogTitle("Open recording");
+		
+		int userSelection = fileChooser.showOpenDialog(null);
+		if(userSelection ==JFileChooser.APPROVE_OPTION) {
+			String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+			
+			try(FileReader reader = new FileReader(filePath)){
+				JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+				Recording record = jsonToRecording(json);
+				System.out.println("Recording loaded from " + filePath);
+				return record;
+			}catch(IOException e) {
+				System.out.println("Error loading recording: " + e.getMessage());
+			}
+		}else {System.out.println("Loading cancelled");}
+		
+		return null;
 	}
 	
 }
