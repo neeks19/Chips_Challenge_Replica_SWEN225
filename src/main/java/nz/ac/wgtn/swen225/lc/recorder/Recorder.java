@@ -21,8 +21,8 @@ public class Recorder {
 		isRecording = false;
 	}
 	
-	public void startRecording() {
-		this.current = new Recording();
+	public void startRecording(int level) {
+		this.current = new Recording(level);
 		isRecording = true;
 	}
 	
@@ -33,6 +33,11 @@ public class Recorder {
 	public void continueRecording() {
 		isRecording = true;
 	}
+	
+	public void clearCurrent(int level) {
+		this.current = new Recording(level);
+	}
+
 	
 	public void recordAction(int act, int tick){
 		if(isRecording) {
@@ -54,8 +59,13 @@ public class Recorder {
 		return current;
 	}
 	
+	public void setCurrent(Recording record) {
+		current = record;
+	}
+	
 	private JsonObject recordingToJson(Recording record) {
 		JsonObject json = new JsonObject();
+		json.addProperty("level", record.getLevel());
 		
 		JsonArray actions = new JsonArray();
 		for(Action action : record.getActions()) {
@@ -68,9 +78,10 @@ public class Recorder {
 		return json;
 	}
 	
-	private Recording jsonToRecording(JsonObject json) {
+	private static Recording jsonToRecording(JsonObject json) {
 		Recording record = new Recording();
 		List<Action> actions = new ArrayList<>();
+		record.setLevel(json.get("level").getAsInt());
 		
 		JsonArray jsonActions = json.getAsJsonArray("Actions");
 		for(int i = 0; i < jsonActions.size(); i++) {
@@ -118,7 +129,7 @@ public class Recorder {
 		
 	}
 	
-	public Recording loadRecordingFromFile() {
+	public static Recording loadRecordingFromFile() {
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser.setDialogTitle("Open recording");
 		

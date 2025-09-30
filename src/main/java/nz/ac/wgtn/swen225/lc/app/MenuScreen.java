@@ -47,12 +47,21 @@ public class MenuScreen extends JFrame {
         startBtn.addActionListener(e -> startLevel() );
         loadBtn.addActionListener(e -> loadGame());
         quitBtn.addActionListener(e -> exit());
+
+        JButton loadRecBtn = new JButton("Load Recording");
+        loadRecBtn.setPreferredSize(buttonSize);
+        panel.add(loadRecBtn);
+        
+        loadRecBtn.addActionListener(e -> loadRecording());
         
         //Add panel to window
         add(panel, BorderLayout.CENTER);
         setVisible(true);
     }
-    
+    public void loadRecording() {
+    	levelHandler.startRecordedLevel();
+    }
+
     public void startLevel() {
     	levelHandler.startLevel();
     	this.dispose();
