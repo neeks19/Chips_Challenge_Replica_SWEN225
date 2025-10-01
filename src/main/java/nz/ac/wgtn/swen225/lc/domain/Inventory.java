@@ -27,6 +27,10 @@ public class Inventory {
     	return chipCount == required;
     }
     
+    public Map<Colour,Integer> getKeys() {
+    	return keys;
+    }
+    
     public String toString() {return "Inventory[keys="+keys+", chips="+chipCount+"]";}
     
 }
