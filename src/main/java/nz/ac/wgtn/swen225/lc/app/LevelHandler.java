@@ -72,12 +72,13 @@ public class LevelHandler {
 		isARecording = false;
 	}
 	
-	public void level1() {
+	public Game level1() {
 		DataStorage d = l.load("src/main/resources/levels/level1.json");
 		level = 1;
 		setGame(d.getGame());
-    	new GameScreen(game(), this);
-		isARecording = false;
+
+    	return game();
+
 	}
 	
 	public void level2() {
