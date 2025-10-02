@@ -3,6 +3,8 @@ package nz.ac.wgtn.swen225.lc.persistence;
 import java.io.FileReader;
 import java.io.IOException;
 
+import javax.swing.JFileChooser;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -12,6 +14,22 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 // Allows the user to load game given a .json file
 public class Load {
+	/*
+	 * Calls load method allows user to select save file
+	 */
+	public static DataStorage loadSave() {
+		JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setDialogTitle("Specify location to load file:");
+		int userSelection = fileChooser.showSaveDialog(null);
+		
+		if (userSelection == JFileChooser.APPROVE_OPTION) {
+			String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+			return load(filePath);
+		}
+		
+		throw new IllegalArgumentException("Exception: file not selected!");
+	}
+	
 	/*
 	 * Returns a DataStorage class containing all relevant game information
 	 */

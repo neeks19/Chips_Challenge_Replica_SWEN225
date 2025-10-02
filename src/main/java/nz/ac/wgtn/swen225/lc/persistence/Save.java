@@ -18,19 +18,34 @@ public class Save {
 	 */
 	public static void save(Game game) {
 		try {
-			Gson gson = new GsonBuilder()
-					.setPrettyPrinting()
-					.registerTypeAdapter(Tile.class, new TileTypeAdapter())
-					.create();
+			JFileChooser fileChooser = new JFileChooser();
+			fileChooser.setDialogTitle("Specify location to save file:");
+			int userSelection = fileChooser.showSaveDialog(null);
 			
-			FileWriter writer = new FileWriter("src/main/resources/levels/save.json");
-			
-			DataStorage ds = new DataStorage();
-			ds.setGame(game);
-			gson.toJson(ds, writer);
-			writer.close();
-			
-			System.out.println("Saved to src/main/resources/levels/save.json");
+			if (userSelection == JFileChooser.APPROVE_OPTION) {
+				String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+
+				if (!filePath.toLowerCase().endsWith(".json")) {
+		            filePath += ".json";
+		        }
+				
+				Gson gson = new GsonBuilder()
+						.setPrettyPrinting()
+						.registerTypeAdapter(Tile.class, new TileTypeAdapter())
+						.create();
+				
+				FileWriter writer = new FileWriter(filePath);
+				DataStorage ds = new DataStorage();
+				
+				ds.setGame(game);
+				gson.toJson(ds, writer);
+				writer.close();
+				
+				System.out.println(filePath);
+				
+			} else {
+				System.out.println("Game not saved. ");
+			}
 			
 		} catch(IOException e) {
 			System.out.println("Save Exception: " + e);
