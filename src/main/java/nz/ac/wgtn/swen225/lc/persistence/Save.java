@@ -1,6 +1,9 @@
 package nz.ac.wgtn.swen225.lc.persistence;
 
 import java.io.*;
+
+import javax.swing.JFileChooser;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.stream.JsonWriter;
@@ -33,31 +36,4 @@ public class Save {
 			System.out.println("Save Exception: " + e);
 		}
 	}
-	
-	//testing 
-	public static void main(String[] args) {
-		
-		Tile[][] grid = new Tile[7][7];
-		
-		for (int i = 0; i < grid.length; i++) {
-			for (int j = 0; j < grid[0].length; j++) {
-				grid[i][j] = new FreeTile();
-			}
-		}
-		grid[0][0] = new TreasureTile();
-		grid[1][0] = new ExitLockTile();
-		grid[2][0] = new ExitTile();
-		grid[3][0] = new InfoFieldTile("test");
-		grid[4][0] = new KeyTile(new Key(Colour.red));
-		grid[5][0] = new LockedDoorTile(Colour.red);
-		grid[6][0] = new WallTile();
-		
-		Inventory inv = new Inventory();
-		Maze maze = new Maze(grid);
-		Chap chap = new Chap(5,5,maze, inv);
-		Game game = new Game(maze, chap);
-		
-		Save.save(game);
-	}
-	
 }
