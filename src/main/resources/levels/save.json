@@ -37,12 +37,12 @@
         ],
         [
           "WallTile",
-          "FreeTile",
           "TreasureTile",
+          "FreeTile",
           "LockedDoorTile[red]",
           "FreeTile",
-          "TreasureTile",
-          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
           "FreeTile",
           "WallTile"
         ],
@@ -61,8 +61,8 @@
           "WallTile",
           "FreeTile",
           "FreeTile",
-          "KeyTile[Key[blue]]",
-          "TreasureTile",
+          "FreeTile",
+          "FreeTile",
           "TreasureTile",
           "FreeTile",
           "WallTile",
@@ -106,11 +106,20 @@
     },
     "chap": {
       "inventory": {
-        "keys": {},
-        "chipCount": 0
+        "keys": {
+          "blue": 1
+        },
+        "chipCount": 3
       },
-      "x": 2,
+      "x": 6,
       "y": 3
-    }
+    },
+    "enemies": [
+      {
+        "name": "Chaser",
+        "x": 5,
+        "y": 7
+      }
+    ]
   }
 }
