@@ -13,20 +13,22 @@ import java.util.HashMap;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
-	int timerSpeed = 100;
-	Save s = new Save();
-	Load l = new Load();
-	Game g;
-	Recorder r = new Recorder();
-	Controller c;
-	MazeView mazeView;
-	LevelHandler level;
+	boolean hasMoved = false;
+	
+	private int timerSpeed = 250;
+	private Save s = new Save();
+	private Load l = new Load();
+	private Game g;
+	private Recorder r = new Recorder();
+	private Controller c;
+	private MazeView mazeView;
+	private LevelHandler level;
 	
 	//inventory
-	JPanel inventory;
-	InventoryDisplay inventoryDisplay = new InventoryDisplay();
+	private JPanel inventory;
+	private InventoryDisplay inventoryDisplay = new InventoryDisplay();
 	
-	JPanel rightPanel;
+	private JPanel rightPanel;
 	
 	//menubar items
 	private JMenuBar menuBar;
@@ -88,6 +90,13 @@ public class GameScreen extends JFrame implements ActionListener {
 	    setLayout(new BorderLayout());
 	    setupMenu();
 		r.clearCurrent(level.getLevel());
+
+	    createPanels();
+
+	    this.setJMenuBar(menuBar);
+	    setVisible(true);
+	    
+	    startTimer();
 	    //create a controller with this game and mazeview
 		if (!isRecordedLevel) {
 	    c  = new Controller(this, mazeView);
@@ -100,12 +109,6 @@ public class GameScreen extends JFrame implements ActionListener {
 	    mazeView.requestFocusInWindow();
 	    mazeView.addKeyListener(c);
 	    
-	    createPanels();
-
-	    this.setJMenuBar(menuBar);
-	    setVisible(true);
-	    
-	    startTimer();
 	}
 	
 	//create the menubar
@@ -135,7 +138,8 @@ public class GameScreen extends JFrame implements ActionListener {
 	    rightPanel = new JPanel(new GridLayout(6,1,1,1));
 	    rightPanel.setPreferredSize(new Dimension(200, 0));
 	    //time stuff
-	    timerLabel = new JLabel("Time: " + currentTime + "s");
+	    timerLabel = new JLabel();
+	    timerLabel.setText("Level: "+ level.getLevel() + " " +"Time: " + currentTime + "s");
 	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
 	    rightPanel.add(timerLabel);
 	    
@@ -248,11 +252,11 @@ public class GameScreen extends JFrame implements ActionListener {
 			gameTimer.start();
 		}
 		if (e.getSource()==speedUp) {
-			timerSpeed -= 50;
+			timerSpeed /= 2;
 			gameTimer.setDelay(timerSpeed);
 		}
 		if (e.getSource()==slowDown) {
-			timerSpeed += 50;
+			timerSpeed *=2 ;
 			gameTimer.setDelay(timerSpeed);
 		}
 	}
@@ -262,19 +266,27 @@ public class GameScreen extends JFrame implements ActionListener {
 	    gameTimer = new Timer(timerSpeed, e -> {
 	    	if (c.getTime()) {
 	    		inventoryDisplay.updateInventory(inventory, g);
-	    		
-	    		
+	 
 	    		update++;
 	    		mazeView.updateGame(g);
 	    		mazeView.repaint();
-	    		if (isRecordedLevel) { 
-	    			c.playRecording(recordingToPlay);
+	    		setMoved(false);
+	    		
+	    		if (update == 1 || update == 3) {
+    			for (Enemy enemy : g.getEnemies()) {
+    				enemy.chasePlayer(g.getChap(), g.getGameMaze());
+    				if (enemy.getX() == g.getChap().getX() && enemy.getY() == g.getChap().getY()) {
+    					MenuScreen m = new MenuScreen();
+    					gameTimer.restart();
+    					gameTimer.stop();
+    					this.dispose();
+    					
+    				}
+    			}
 	    		}
-	    		if (c.isRecordingPlaying()) {
-	    			c.playRecording(r.getCurrent()); }
-	    		if (update >= 10) { 
+    			
+	    		if (update >= 4) { 
 	    			updateTime();
-	    			
 	    			//System.out.println("Chap =" + g.getChap().getX());
 	    			}
 	    	}
@@ -290,16 +302,15 @@ public class GameScreen extends JFrame implements ActionListener {
 		}
 		
 		if (level.game().isLevelComplete() && level.getLevel() == 1) {
-			System.out.println("GOOD GAME");
+			VictoryScreen s = new VictoryScreen(g, r);
         	gameTimer.stop(); 
         	currentTime = 0;
         	this.dispose(); 
 		}
-		
 		update = 0;
 		currentTime++;
 		
-        timerLabel.setText("Time: " + (60 - currentTime) + "s");
+        timerLabel.setText("Level: "+ level.getLevel() + " " +"Time: " + currentTime + "s");
         
         if (currentTime >= 60) { 
         	MenuScreen m = new MenuScreen(); 
@@ -311,6 +322,13 @@ public class GameScreen extends JFrame implements ActionListener {
 
 	
 	//getters/setters
+	public boolean moved() {
+		return hasMoved;
+	}
+	
+	public void setMoved(boolean b) {
+		this.hasMoved = b;
+	}
 	
 	public Recording getRecordingToPlay() {
 		return recordingToPlay;
