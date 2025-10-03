@@ -2,11 +2,10 @@ package nz.ac.wgtn.swen225.lc.persistence;
 
 import java.io.FileReader;
 import java.io.IOException;
-import java.lang.reflect.Type;
+
+import javax.swing.JFileChooser;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.InstanceCreator;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -15,6 +14,22 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 // Allows the user to load game given a .json file
 public class Load {
+	/*
+	 * Calls load method allows user to select save file
+	 */
+	public static DataStorage loadSave() {
+		JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setDialogTitle("Specify location to load file:");
+		int userSelection = fileChooser.showSaveDialog(null);
+		
+		if (userSelection == JFileChooser.APPROVE_OPTION) {
+			String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+			return load(filePath);
+		}
+		
+		throw new IllegalArgumentException("Exception: file not selected!");
+	}
+	
 	/*
 	 * Returns a DataStorage class containing all relevant game information
 	 */
@@ -29,18 +44,14 @@ public class Load {
 			
 			JsonArray mazeGrid = mazeObject.getAsJsonArray("grid");
 			Tile[][] grid = parseGrid(mazeGrid);
-			int numberOfChips = mazeObject.get("numberOfChips").getAsInt();
 			
 			JsonObject chapObject = gameObject.getAsJsonObject("chap");
-			
 			JsonObject chapInventory = chapObject.getAsJsonObject("inventory");
-			JsonObject keysObject = chapInventory.getAsJsonObject("keys");
-            int chipCount = chapInventory.get("chipCount").getAsInt();
 			
 			int chapX = chapObject.get("x").getAsInt();
             int chapY = chapObject.get("y").getAsInt();
 			
-            Inventory inv =  new Inventory();
+            Inventory inv = new Gson().fromJson(chapInventory, Inventory.class);
             Maze maze = new Maze(grid);
             Chap chap = new Chap(chapX, chapY, maze, inv);
             Game game = new Game(maze, chap);
@@ -113,15 +124,5 @@ public class Load {
 			default:
 				throw new IllegalArgumentException("Exception: Tile not detected! ");
 		}
-	}
-	
-	// temporary testing while fields arent fixed
-	public static void main(String[] args) {
-		DataStorage ds = Load.load("src/main/resources/levels/save.json");
-		System.out.println(ds.getGame());
-		Game game = ds.getGame();
-		//System.out.println(game.getChap());
-		//System.out.println(game.getGameMaze());
-		//System.out.println(game.getChap().getInventory());
 	}
 }

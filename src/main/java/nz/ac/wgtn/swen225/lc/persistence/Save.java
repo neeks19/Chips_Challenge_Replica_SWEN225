@@ -1,6 +1,9 @@
 package nz.ac.wgtn.swen225.lc.persistence;
 
 import java.io.*;
+
+import javax.swing.JFileChooser;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.stream.JsonWriter;
@@ -15,49 +18,37 @@ public class Save {
 	 */
 	public static void save(Game game) {
 		try {
-			Gson gson = new GsonBuilder()
-					.setPrettyPrinting()
-					.registerTypeAdapter(Tile.class, new TileTypeAdapter())
-					.create();
+			JFileChooser fileChooser = new JFileChooser();
+			fileChooser.setDialogTitle("Specify location to save file:");
+			int userSelection = fileChooser.showSaveDialog(null);
 			
-			FileWriter writer = new FileWriter("src/main/resources/levels/save.json");
-			
-			DataStorage ds = new DataStorage();
-			ds.setGame(game);
-			gson.toJson(ds, writer);
-			writer.close();
-			
-			System.out.println("Saved to src/main/resources/levels/save.json");
+			if (userSelection == JFileChooser.APPROVE_OPTION) {
+				String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+
+				if (!filePath.toLowerCase().endsWith(".json")) {
+		            filePath += ".json";
+		        }
+				
+				Gson gson = new GsonBuilder()
+						.setPrettyPrinting()
+						.registerTypeAdapter(Tile.class, new TileTypeAdapter())
+						.create();
+				
+				FileWriter writer = new FileWriter(filePath);
+				DataStorage ds = new DataStorage();
+				
+				ds.setGame(game);
+				gson.toJson(ds, writer);
+				writer.close();
+				
+				System.out.println(filePath);
+				
+			} else {
+				System.out.println("Game not saved. ");
+			}
 			
 		} catch(IOException e) {
 			System.out.println("Save Exception: " + e);
 		}
 	}
-	
-	//testing 
-	public static void main(String[] args) {
-		
-		Tile[][] grid = new Tile[7][7];
-		
-		for (int i = 0; i < grid.length; i++) {
-			for (int j = 0; j < grid[0].length; j++) {
-				grid[i][j] = new FreeTile();
-			}
-		}
-		grid[0][0] = new TreasureTile();
-		grid[1][0] = new ExitLockTile();
-		grid[2][0] = new ExitTile();
-		grid[3][0] = new InfoFieldTile("test");
-		grid[4][0] = new KeyTile(new Key(Colour.red));
-		grid[5][0] = new LockedDoorTile(Colour.red);
-		grid[6][0] = new WallTile();
-		
-		Inventory inv = new Inventory();
-		Maze maze = new Maze(grid);
-		Chap chap = new Chap(5,5,maze, inv);
-		Game game = new Game(maze, chap);
-		
-		Save.save(game);
-	}
-	
 }

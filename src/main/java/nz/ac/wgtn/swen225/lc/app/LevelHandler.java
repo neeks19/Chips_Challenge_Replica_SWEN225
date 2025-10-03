@@ -42,13 +42,14 @@ public class LevelHandler {
 				d = l.load("src/main/resources/levels/level2.json");
 				break;
 			case 2:
-				d = l.load("src/main/resources/levels/level3.json");
+				d = l.load("src/main/resources/levels/level2.json");
 				break;
 			default:
 				d = l.load("src/main/resources/levels/level1.json");
 				break;
 		}
-		
+		Recorder r = new Recorder();
+		r.setCurrent(record);
 		setGame(d.getGame());
 		new GameScreen(game(), this, isARecording, record);
 		isARecording = false;

@@ -1,8 +1,8 @@
 package nz.ac.wgtn.swen225.lc.renderer;
 
 import javax.sound.sampled.*;
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,34 +14,33 @@ public class SoundManager {
     private final Map<String, Clip> soundClips = new HashMap<>();
     private Clip backgroundClip;
 
-    // Sound file paths (all in resources/)
+    // Sound file paths (relative to resources/audio/)
+    private static final String AMBIENT = "audio/background3.wav";
+    private static final String MOVE = "audio/soundMove.wav";
+    private static final String LOCKED_DOOR = "audio/soundLocked.wav";
+    private static final String OPEN_DOOR = "audio/soundOpen.wav";
+    private static final String KEY_PICKUP = "audio/soundKeyPickup.wav";
+    private static final String PICKUP = "audio/soundPickup.wav";
+    private static final String CHAP_STUNG = "audio/soundStung.wav";
+    private static final String WIN = "audio/soundWin.wav";
 
-    // sound file paths
-    private static final String AUDIO_PATH = "team1-chips-challenge/src/main/resources/audio/";
-    private static final String AMBIENT = AUDIO_PATH + "background3.wav";
-    private static final String MOVE = AUDIO_PATH + "soundMove2.wav";
-    private static final String LOCKED_DOOR = AUDIO_PATH + "soundLocked.wav";
-    private static final String OPEN_DOOR = AUDIO_PATH + "soundOpen.wav";
-    private static final String KEY_PICKUP = AUDIO_PATH + "soundKeyPickup.wav";
-    private static final String PICKUP = AUDIO_PATH + "soundPickup.wav";
-    private static final String CHAP_STUNG = AUDIO_PATH + "soundStung.wav";
-    private static final String WIN = AUDIO_PATH + "soundWin.wav";
-
-    private Clip loadClip(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        if (soundClips.containsKey(path)) {
-            return soundClips.get(path);
+    private Clip loadClip(String resourcePath) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+        if (soundClips.containsKey(resourcePath)) {
+            return soundClips.get(resourcePath);
         }
-        File file = new File(path);
-        AudioInputStream stream = AudioSystem.getAudioInputStream(file);
-        Clip clip = AudioSystem.getClip();
-        clip.open(stream);
-        soundClips.put(path, clip);
-        return clip;
+        try (InputStream stream = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
+            if (stream == null) throw new IOException("Resource not found: " + resourcePath);
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(stream);
+            Clip clip = AudioSystem.getClip();
+            clip.open(audioStream);
+            soundClips.put(resourcePath, clip);
+            return clip;
+        }
     }
 
-    private void playSound(String path) {
+    private void playSound(String resourcePath) {
         try {
-            Clip clip = loadClip(path);
+            Clip clip = loadClip(resourcePath);
             if (clip.isRunning()) clip.stop();
             clip.setFramePosition(0);
             clip.start();

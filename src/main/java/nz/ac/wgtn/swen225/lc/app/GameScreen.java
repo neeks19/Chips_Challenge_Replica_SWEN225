@@ -6,7 +6,10 @@ import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 import nz.ac.wgtn.swen225.lc.recorder.*;
 import nz.ac.wgtn.swen225.lc.persistence.*;
-
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.awt.*;
 
 public class GameScreen extends JFrame implements ActionListener {
@@ -18,6 +21,10 @@ public class GameScreen extends JFrame implements ActionListener {
 	Controller c;
 	MazeView mazeView;
 	LevelHandler level;
+	
+	//inventory
+	JPanel inventory;
+	InventoryDisplay inventoryDisplay = new InventoryDisplay();
 
 	boolean isRecordedLevel;
 	Recording recordingToPlay;
@@ -51,6 +58,8 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	//Game Screen 
 	public GameScreen(Game g, LevelHandler level) {
+		mazeView = new MazeView(g);
+		currentTime = 0;
 		this.g = g;
 		this.level = level;
 		this.isRecordedLevel = false;
@@ -58,9 +67,14 @@ public class GameScreen extends JFrame implements ActionListener {
 	}
 	
 	public GameScreen(Game g, LevelHandler level, boolean isRecordedLevel, Recording record) {
+		mazeView = new MazeView(g);
+		System.out.println(record.getActions());
+		System.out.println("n");
+		currentTime = 0;
 		this.g = g;
 		this.level = level;
 		this.isRecordedLevel = isRecordedLevel;
+		this.recordingToPlay = record;
 		create();
 	}
 
@@ -79,41 +93,20 @@ public class GameScreen extends JFrame implements ActionListener {
 	    setSize(1200,800);
 	    setLayout(new BorderLayout());
 	    setupMenu();
-	    mazeView = new MazeView(g);
 		r.clearCurrent(level.getLevel());
 	    //create a controller with this game and mazeview
+		if (!isRecordedLevel) {
 	    c  = new Controller(this, mazeView);
+		} else {
+			c = new Controller(this, mazeView, isRecordedLevel);
+		}
 	    add(mazeView, BorderLayout.CENTER);
 
 	    mazeView.setFocusable(true);
 	    mazeView.requestFocusInWindow();
 	    mazeView.addKeyListener(c);
 	    
-	    //right side panel
-	    rightPanel = new JPanel(new FlowLayout());
-	    rightPanel.setPreferredSize(new Dimension(200, 0));
-	    //time stuff
-	    timerLabel = new JLabel("Time: " + currentTime + "s");
-	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
-	    rightPanel.add(timerLabel);
-	    //record stuff
-	    saveRecordButton = new JButton("Save Recording");
-	    saveRecordButton.addActionListener(this);
-	    rightPanel.add(saveRecordButton);
-	    loadRecordButton = new JButton("Load Recording");
-	    loadRecordButton.addActionListener(this);
-	    rightPanel.add(loadRecordButton);
-	    
-	    //save/load stuf
-	    saveGameButton = new JButton("Save game");
-	    saveGameButton.addActionListener(this);
-	    rightPanel.add(saveGameButton);
-	    loadGameButton = new JButton("Load game");
-	    loadGameButton.addActionListener(this);
-	    rightPanel.add(loadGameButton);
-	    
-	    //add rightPanel to screen
-	    add(rightPanel, BorderLayout.EAST);
+	    createPanels();
 
 	    this.setJMenuBar(menuBar);
 	    setVisible(true);
@@ -146,11 +139,15 @@ public class GameScreen extends JFrame implements ActionListener {
 	private void startTimer() {
 	    gameTimer = new Timer(timerSpeed, e -> {
 	    	if (c.getTime()) {
+	    		inventoryDisplay.updateInventory(inventory, g);
 	    		
 	    		
 	    		update++;
 	    		mazeView.updateGame(g);
 	    		mazeView.repaint();
+	    		if (isRecordedLevel) { 
+	    			c.playRecording(recordingToPlay);
+	    		}
 	    		if (c.isRecordingPlaying()) {
 	    			c.playRecording(r.getCurrent()); }
 	    		if (update >= 10) { 
@@ -165,7 +162,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	//update time
 	public void updateTime() {
 		if (level.game().isLevelComplete() && level.getLevel() == 0) {
-			level.loadGame();
+			level.level2();
         	gameTimer.stop(); 
         	currentTime = 0;
         	this.dispose(); 
@@ -220,6 +217,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource()==home) {
 			new MenuScreen();
+			gameTimer.restart();
 			this.dispose();
 			c.setTime(false);
 		}
@@ -237,13 +235,9 @@ public class GameScreen extends JFrame implements ActionListener {
 			mazeView.requestFocusInWindow();
 		}
 		if (e.getSource()==loadRecordButton) {
-			Recording replay = r.loadRecordingFromFile();
-			if (replay != null) {
-				r.setCurrent(replay);
-			resetTimer();
-			c.setRecordingPlaying(true);
-			mazeView.requestFocusInWindow();
-			}
+			this.dispose();
+			gameTimer.stop();
+			level.startRecordedLevel();
 		}
 		
 		//save/load buttons
@@ -257,6 +251,47 @@ public class GameScreen extends JFrame implements ActionListener {
 			level.loadGame();
 			mazeView.requestFocusInWindow();
 		}
+	}
+	
+	public void createPanels() {
+	    //right side panel
+	    rightPanel = new JPanel(new FlowLayout());
+	    rightPanel.setPreferredSize(new Dimension(200, 0));
+	    //time stuff
+	    timerLabel = new JLabel("Time: " + currentTime + "s");
+	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
+	    rightPanel.add(timerLabel);
+	    //record stuff
+	    saveRecordButton = new JButton("Save Recording");
+	    saveRecordButton.addActionListener(this);
+	    rightPanel.add(saveRecordButton);
+	    loadRecordButton = new JButton("Load Recording");
+	    loadRecordButton.addActionListener(this);
+	    rightPanel.add(loadRecordButton);
+	    
+	    //save/load stuf
+	    saveGameButton = new JButton("Save game");
+	    saveGameButton.addActionListener(this);
+	    rightPanel.add(saveGameButton);
+	    loadGameButton = new JButton("Load game");
+	    loadGameButton.addActionListener(this);
+	    rightPanel.add(loadGameButton);
+	    
+	    //inventory
+	    inventory = new JPanel(new GridLayout(2,4,1,1));
+	    inventory.setPreferredSize(new Dimension(200,100));
+	    
+	    for (int i = 0; i < 8; i++) {
+	    	JLabel square = new JLabel();
+	    	square.setPreferredSize(new Dimension(40,40));
+	    	square.setHorizontalAlignment(SwingConstants.CENTER);
+	    	square.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+	    	inventory.add(square);
+	    }
+	    rightPanel.add(inventory,BorderLayout.SOUTH);
+	    
+	    //add rightPanel to screen
+	    add(rightPanel, BorderLayout.EAST);
 	}
 	
 	public void changeTimer(int num) {
