@@ -2,6 +2,7 @@ package nz.ac.wgtn.swen225.lc.persistence;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import javax.swing.JFileChooser;
 
@@ -48,6 +49,9 @@ public class Load {
 			JsonObject chapObject = gameObject.getAsJsonObject("chap");
 			JsonObject chapInventory = chapObject.getAsJsonObject("inventory");
 			
+			JsonArray enemyObject = gameObject.getAsJsonArray("enemies");
+			ArrayList<Enemy> enemies = parseEnemies(enemyObject);
+			
 			int chapX = chapObject.get("x").getAsInt();
             int chapY = chapObject.get("y").getAsInt();
 			
@@ -85,6 +89,20 @@ public class Load {
         }
         
         return grid;
+	}
+	
+	/*
+	 * Parses an array list in the JSON file then returns it
+	 */
+	public static ArrayList<Enemy> parseEnemies(JsonArray enemyArray) {
+		int rows = enemyArray.size();
+		ArrayList<Enemy> enemies = new ArrayList<>();
+		for (int row = 0; row < rows; row++) {
+			JsonObject enemyObject = enemyArray.get(row).getAsJsonObject();
+			Enemy enemy = new Gson().fromJson(enemyObject, Enemy.class);
+			enemies.add(enemy);
+		}
+		return enemies;
 	}
 	
 	/*

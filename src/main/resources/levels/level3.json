@@ -1,0 +1,31 @@
+{
+  "game": {
+    "maze": {
+      "grid": [
+        [ "WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile" ],  
+        [ "WallTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","WallTile" ],
+        [ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+        [ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+        [ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+        [ "WallTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","WallTile" ],
+        [ "WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile" ]
+      ],
+      "numberOfChips": 10
+    },
+    "chap": {
+      "inventory": {
+        "keys": {},
+        "chipCount": 0
+      },
+      "x": 13,
+      "y": 4
+    },
+    "enemies": [
+      {
+        "name": "Chaser",
+        "x": 3,
+        "y": 3
+      }
+    ]
+  }
+}
