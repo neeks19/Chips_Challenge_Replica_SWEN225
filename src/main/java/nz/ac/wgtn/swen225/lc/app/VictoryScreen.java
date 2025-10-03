@@ -1,0 +1,54 @@
+package nz.ac.wgtn.swen225.lc.app;
+
+import java.awt.*;
+import java.io.*;
+import javax.swing.*;
+
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.persistence.Save;
+import nz.ac.wgtn.swen225.lc.recorder.*;
+
+public class VictoryScreen extends JFrame {
+	LevelHandler levelHandler = new LevelHandler();
+    Dimension buttonSize = new Dimension(200, 50);
+    Game g;
+    Recorder r;
+
+    public VictoryScreen(Game g, Recorder r) {
+    	this.r = r;
+    	this.g = g;
+    	
+    	setFocusable(true);
+    	requestFocusInWindow();
+
+    	//Generate application window
+        setTitle("Chip's Challenge");
+        setSize(800, 600);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        //Create panel 1 column 20 px apart
+        JPanel panel = new JPanel(new GridLayout(0,1,0,20));
+
+        //Add game title to panel
+        JLabel title = new JLabel("VICTORY", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 100));
+        panel.add(title);
+
+        //Add record button
+        JButton menuBtn = new JButton("Menu");
+        menuBtn.setPreferredSize(buttonSize);
+        panel.add(menuBtn);
+
+        menuBtn.addActionListener(e -> menuScreen());
+        
+        //Add panel to window
+        add(panel, BorderLayout.CENTER);
+        setVisible(true);
+    }
+    
+    public void menuScreen() {
+    	MenuScreen m = new MenuScreen();
+    	this.dispose();
+    }
+}

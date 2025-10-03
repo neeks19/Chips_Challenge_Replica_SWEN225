@@ -34,7 +34,7 @@ public class InventoryDisplay {
 	            Colour c = key.getKey();
 	            int count = key.getValue();
 	            //load in and scale the keys to fit in the border
-	            BufferedImage img = SpriteLoader.getSprite(c.name().toLowerCase() + "_Key");
+	            BufferedImage img = SpriteLoader.getSprite(c.name().toLowerCase() + "_key");
 	            Image scaled = img.getScaledInstance(35, 35, Image.SCALE_SMOOTH);
 	            //add image to the border square
 	            JLabel square = (JLabel) inventory.getComponent(index);
