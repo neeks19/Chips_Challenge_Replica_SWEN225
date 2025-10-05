@@ -104,19 +104,22 @@ public class LevelHandler {
 		level = 1;
 		setGame(d.getGame());
 		attachSoundToGame(d.getGame());
-    	new GameScreen(game(), this);
-		isARecording = false;
-
     	return game();
 	}
 	
-	public void level2() {
+	public Game level2() {
 		DataStorage d = l.load("src/main/resources/levels/level2.json");
 		level = 2;
 		setGame(d.getGame());
 		attachSoundToGame(d.getGame());
-		new GameScreen(game(), this);
-		isARecording = false;
+		return game();
+	}
+	
+	public Game level3() {
+		DataStorage d = l.load("src/main/resources/levels/level3.json");
+		level = 2;
+		setGame(d.getGame());
+		return game();
 	}
 	
 	public void save() {
