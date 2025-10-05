@@ -44,7 +44,9 @@ public class Controller implements KeyListener {
 	 */
 	public void keyPressed(KeyEvent e) {
 		int keyCode = e.getKeyCode();
-		if (!isGamePaused && !screen.getIsRecordedLevel() && !screen.moved()) {
+		if (!screen.getIsRecordedLevel()) {
+			
+			if (!isGamePaused && !screen.moved()) {
 			screen.setMoved(true);
 			if (r.getCurrent().getActions().isEmpty()) { 
 				//TODO
@@ -72,6 +74,8 @@ public class Controller implements KeyListener {
 	        	s.playMove();
 	            screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());
 	        }
+			}
+	        
 	    //redraw the screen
 	    w.repaint();
 	    	
@@ -86,16 +90,10 @@ public class Controller implements KeyListener {
 		    	l.loadGame();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
-		    	screen.dispose();
-		    	screen.getGameTimer().stop();
-		    	screen.resetTimer();
-		    	l.level1();
+		    	screen.newGame(l.level1());
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
-		    	screen.dispose();
-		    	screen.getGameTimer().stop(); 
-		    	screen.resetTimer();
-		    	l.level2();
+		    	screen.newGame(l.level3());
 		    }
 		}
 		

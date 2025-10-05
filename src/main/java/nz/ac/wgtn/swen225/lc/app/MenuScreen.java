@@ -23,6 +23,7 @@ public class MenuScreen extends JFrame {
 
         //Create panel 1 column 20 px apart
         JPanel panel = new JPanel(new GridLayout(0,1,0,20));
+        panel.setBorder(BorderFactory.createEmptyBorder(50,200,50,200));
 
         //Add game title to panel
         JLabel title = new JLabel("Chip's Challenge", SwingConstants.CENTER);
@@ -30,33 +31,42 @@ public class MenuScreen extends JFrame {
         panel.add(title);
         
         //Add start button to panel
-        JButton startBtn = new JButton("Start");
-        startBtn.setPreferredSize(buttonSize);
-        panel.add(startBtn);
+        JButton startBtn = createButton("Start");
 
         //Add load game button to panel
-        JButton loadBtn = new JButton("Load Game");
-        loadBtn.setPreferredSize(buttonSize);
-        panel.add(loadBtn);
+        JButton loadBtn = createButton("Load Game");
         
         //Add quit button
-        JButton quitBtn = new JButton("Quit");
-        quitBtn.setPreferredSize(buttonSize);
-        panel.add(quitBtn);
+        JButton quitBtn = createButton("Quit");
         
         //Add record button
-        JButton loadRecBtn = new JButton("Load Recording");
-        loadRecBtn.setPreferredSize(buttonSize);
-        panel.add(loadRecBtn);
+        JButton loadRecBtn = createButton("Load Recording");
         
         startBtn.addActionListener(e -> startLevel() );
         loadBtn.addActionListener(e -> loadGame());
         quitBtn.addActionListener(e -> exit());
         loadRecBtn.addActionListener(e -> loadRecording());
         
+        panel.add(startBtn);
+        panel.add(loadBtn);
+        panel.add(loadRecBtn);
+        panel.add(quitBtn);
+        
         //Add panel to window
         add(panel, BorderLayout.CENTER);
         setVisible(true);
+    }
+    
+    
+    private JButton createButton(String text) {
+        JButton btn = new JButton(text);
+        btn.setPreferredSize(buttonSize);
+        btn.setFocusPainted(false);
+        btn.setFont(new Font("Arial", Font.BOLD, 18));
+        btn.setBackground(new Color(150, 150, 150));
+        btn.setForeground(Color.WHITE);
+        btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        return btn;
     }
     public void loadRecording() {
     	this.dispose();
@@ -68,6 +78,7 @@ public class MenuScreen extends JFrame {
     	this.dispose();
     }
     public void loadGame() {
+    	this.dispose();
     	levelHandler.loadGame();
     }
     public void exit() {LevelHandler.exit();}
