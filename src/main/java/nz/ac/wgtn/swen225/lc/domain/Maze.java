@@ -12,15 +12,17 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
 
 
 public class Maze {
     private final Tile[][] grid;
-    private final int numberOfChips;
+    private final int initialNumberOfChips;
+    private SoundEventListener soundEventListener;
     /*TODO Fix constructor to either generate a maze
      * with tiles, or remove it entirely*/ 
-    public Maze(int cols, int rows, int numberOfChips) {
-    	checkMazeBounds(cols, rows, numberOfChips);
+    public Maze(int cols, int rows, int initialNumberOfChips) {
+    	checkMazeBounds(cols, rows, initialNumberOfChips);
         this.grid = new Tile[rows][cols];
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -40,11 +42,11 @@ public class Maze {
         this.setTile(7, 6, new ExitLockTile());
         this.setTile(6, 7, new WallTile());
         this.setTile(7, 7, new ExitTile());
-        this.numberOfChips = numberOfChips;
+        this.initialNumberOfChips = initialNumberOfChips;
         
         Random rand = new Random();
         int placed = 0;
-        while (placed < numberOfChips) {
+        while (placed < initialNumberOfChips) {
             int r = rand.nextInt(rows - 2) + 1; 
             int c = rand.nextInt(cols - 2) + 1; 
 
@@ -59,7 +61,7 @@ public class Maze {
      * Constructor for custom grid array
      * @param grid
      */
-    public Maze(Tile[][] grid) {
+    public Maze(Tile[][] grid, int initialNumberOfChips) {
     	checkMazeBounds(grid);
     	// Shallow copy of grid
         this.grid = Arrays.stream(grid)
@@ -67,7 +69,15 @@ public class Maze {
                 .toArray(Tile[][]::new);
 
         // Count TreasureTiles using streams
-        this.numberOfChips = countChips();
+        this.initialNumberOfChips = initialNumberOfChips;
+    }
+    
+    public void setSoundEventListener(SoundEventListener listener) {
+        this.soundEventListener = listener;
+    }
+
+    public SoundEventListener getSoundEventListener() {
+        return soundEventListener;
     }
     
     public Tile[][] getTiles(){
@@ -86,12 +96,13 @@ public class Maze {
     
     public int getCols() {return grid[0].length;}
     public int getRows() {return grid.length;}
-    public int initialNumberOfChips() {return numberOfChips;}
+    public int initialNumberOfChips() {return initialNumberOfChips;}
+    
     /**
-     * Counts chips on board
+     * Counts amount of chips on board at the time
      * @return number of chips on board
      */
-    public int countChips() {
+    public int countCurrentChips() {
     	return (int) Arrays.stream(grid)
                 .flatMap(Arrays::stream)
                 .filter(t -> t instanceof TreasureTile)
@@ -110,7 +121,7 @@ public class Maze {
     }
     
     public int getCollectedChips() {
-        return numberOfChips - countChips();
+        return initialNumberOfChips - countCurrentChips();
     }
     
     

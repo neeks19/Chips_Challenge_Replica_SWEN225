@@ -6,10 +6,10 @@ public class Game {
     private Maze maze;
     private Chap chap;
     private List<Enemy> enemies; 
+    private SoundEventListener soundListener;
     //Temporary Constructor
     public Game() {
     	this.maze = new Maze(9,9,10);
-        //this.maze.setGame(this);
     	this.chap = new Chap(2,3,maze, new Inventory());
     	this.enemies = List.of(new Enemy(5,7, "Chaser"));
     }
@@ -19,6 +19,14 @@ public class Game {
     	this.maze = maze;
     	this.chap = chap;
     	this.enemies = List.of(new Enemy(5,7, "Chaser"));
+    }
+    
+    public void setSoundEventListener(SoundEventListener listener) {
+        this.soundListener = listener;
+    }
+
+    public SoundEventListener getSoundListener() {
+        return soundListener;
     }
     
     public boolean isLevelComplete() {
