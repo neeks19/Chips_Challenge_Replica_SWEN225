@@ -25,6 +25,8 @@ public class GameScreen extends JFrame implements ActionListener {
 	private MazeView mazeView;
 	private LevelHandler level;
 	
+	private RecordingPlayer rp;
+	
 	//inventory
 	private JPanel inventory;
 	private InventoryDisplay inventoryDisplay = new InventoryDisplay();
@@ -66,9 +68,14 @@ public class GameScreen extends JFrame implements ActionListener {
 		this.g = g;
 		this.level = level;
 		this.isRecordedLevel = isRecordedLevel;
+
+
 		this.recordingToPlay = record;
 		this.timerLogic = new TimerLogic(this);
+
 		create();
+		rp = new RecordingPlayer(this);
+		rp.playRecording(record);
 	}
 
 	//create the visuals, menu bar and start recording
@@ -210,7 +217,11 @@ public class GameScreen extends JFrame implements ActionListener {
 	    gameTimer = new Timer(timerSpeed, e -> {
 	    	if (c.getTime()) {
 	    		inventoryDisplay.updateInventory(inventory, g);
-	 
+
+	    		if(isRecordedLevel) {
+	    			rp.update();
+	    		}
+	    		
 	    		tick++;
 	    		mazeView.updateGame(g);
 	    		mazeView.repaint();
