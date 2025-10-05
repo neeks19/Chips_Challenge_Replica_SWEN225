@@ -146,8 +146,10 @@ public class GameScreen extends JFrame implements ActionListener {
 		
 		//recorder buttons
 		if (pressedButton==saveRecordButton) {
+			gameTimer.stop();
 			r.saveRecordingToFile();
 			mazeView.requestFocusInWindow();
+			gameTimer.start();
 		}
 		if (pressedButton==loadRecordButton) {
 			this.dispose();
