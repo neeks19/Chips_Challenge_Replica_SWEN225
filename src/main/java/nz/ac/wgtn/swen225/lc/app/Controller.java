@@ -10,7 +10,6 @@ public class Controller implements KeyListener {
 	private GameScreen screen;
 	private Recorder r;
 	private MazeView w;
-	RecordingPlayer rp = new RecordingPlayer();
 	
 	public Controller(GameScreen screen, MazeView w) {
 			this.screen = screen;
@@ -24,8 +23,6 @@ public class Controller implements KeyListener {
 		this.r = screen.getRecorder();
 		System.out.println(isRecordedLevel);
 		if(isRecordedLevel) {
-			Recording record = screen.getRecordingToPlay();
-			RecordingPlayer rp = new RecordingPlayer();
 			w.repaint();
 		}
 	}
@@ -123,7 +120,7 @@ public class Controller implements KeyListener {
 		if (keyCode == KeyEvent.VK_P && isRecordingPlaying) {screen.changeTimer(screen.getTimer()*2); }
 	}
 	
-	public void playRecording(int keyCode) {
+	public void playAction(int keyCode) {
 	        //move up
 	        if (keyCode == KeyEvent.VK_W) {
 	        	s.playMove(); 
@@ -144,6 +141,8 @@ public class Controller implements KeyListener {
 	        	s.playMove(); 
 	        	screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());
 	        }
+	        
+	        w.repaint();
 	    }
 	
 	public boolean isRecordingPlaying() {
@@ -161,4 +160,5 @@ public class Controller implements KeyListener {
 	}
 	
 	public void setTime(boolean b) { this.time = b; }
+	
 }
