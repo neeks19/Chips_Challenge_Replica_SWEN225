@@ -276,6 +276,7 @@ public class GameScreen extends JFrame implements ActionListener {
     			for (Enemy enemy : g.getEnemies()) {
     				enemy.chasePlayer(g.getChap(), g.getGameMaze());
     				if (enemy.getX() == g.getChap().getX() && enemy.getY() == g.getChap().getY()) {
+    					level.stopAmbient();
     					MenuScreen m = new MenuScreen();
     					gameTimer.restart();
     					gameTimer.stop();

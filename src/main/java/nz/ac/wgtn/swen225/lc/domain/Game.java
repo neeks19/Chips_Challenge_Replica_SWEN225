@@ -41,16 +41,16 @@ public class Game {
     	return chap.getInventory().hasAllChips(maze.initialNumberOfChips());
     }
     
-    public void moveEnemies() {
+    /*public void moveEnemies() {
     	for(Enemy e : enemies) {
     		e.chasePlayer(chap,maze);
     		if(checkCollision(chap, e)) {
     			System.exit(0);
     		}
     	}
-    }
+    }*/
     
-    private boolean checkCollision(Actor a1, Actor a2) {
+    public boolean checkCollision(Actor a1, Actor a2) {
     	return a1.getX() == a2.getX() && a1.getY() == a2.getY(); 
     }
     

@@ -31,8 +31,11 @@ public class LevelHandler {
 		    @Override public void playOpenDoor() { sound.playOpenDoor(); }
 		    @Override public void playLockedDoor() { sound.playLockedDoor(); }
 		    @Override public void playStung() { sound.playStung(); }
-			@Override public void playAmbient() {sound.playAmbient();}
-		};
+	 };
+	 
+	public void stopAmbient() {
+		sound.stopAmbient();
+	}
 		
 	private void attachSoundToGame(Game game) {
 		if (game == null) return;
@@ -62,7 +65,7 @@ public class LevelHandler {
 				d = l.load("src/main/resources/levels/level2.json");
 				break;
 			case 2:
-				d = l.load("src/main/resources/levels/level2.json");
+				d = l.load("src/main/resources/levels/level3.json");
 				break;
 			default:
 				d = l.load("src/main/resources/levels/level1.json");
@@ -80,6 +83,7 @@ public class LevelHandler {
 		level = 0;
 		setGame(d.getGame());
 		attachSoundToGame(d.getGame());
+		sound.stopAmbient();
 		sound.playAmbient();
 	    new GameScreen(game(), this);
 		isARecording = false;

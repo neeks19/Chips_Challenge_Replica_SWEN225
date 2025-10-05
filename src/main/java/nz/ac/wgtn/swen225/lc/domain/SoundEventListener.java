@@ -8,5 +8,4 @@ public interface SoundEventListener {
     void playKeyPickup();
     void playStung();
     void playWin();
-    void playAmbient();
 }

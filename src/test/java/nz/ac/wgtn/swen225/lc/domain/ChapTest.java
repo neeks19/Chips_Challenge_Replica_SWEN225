@@ -26,7 +26,7 @@ public class ChapTest {
 	
 	@Test 
 	void createIllegalChapPosition(){
-		Maze m = new Maze(layout);
+		Maze m = new Maze(layout, 2);
 		Inventory i = new Inventory();
 		Chap c = new Chap(5,5, m, i);
 		Assertions.assertThrows(IllegalArgumentException.class, ()->new Game(m, c));
@@ -36,7 +36,7 @@ public class ChapTest {
 	
 	@Test
 	void createLegalChapPosition() {
-		Maze m = new Maze(layout);
+		Maze m = new Maze(layout,2);
 		Inventory i = new Inventory();
 		Chap c = new Chap(1,1, m, i);
 		Assertions.assertEquals(c.getX(), 1);
@@ -45,7 +45,7 @@ public class ChapTest {
 	
 	@Test
 	void illegalMoveChap() {
-		Maze m = new Maze(layout);
+		Maze m = new Maze(layout,2);
 		Inventory i = new Inventory();
 		Chap c = new Chap(0,2, m, i);
 		Assertions.assertThrows(IllegalStateException.class, ()->c.move(null, m));
@@ -53,7 +53,7 @@ public class ChapTest {
 	
 	@Test
 	void moveChap() {
-		Maze m = new Maze(layout);
+		Maze m = new Maze(layout,2);
 		Inventory i = new Inventory();
 		Chap c = new Chap(0,2, m, i);
 		System.out.println(m);
