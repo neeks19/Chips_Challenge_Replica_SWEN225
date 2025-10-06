@@ -3,7 +3,7 @@
     "maze": {
       "grid": [
         [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ],
-        [ "WallTile", "FreeTile", "TreasureTile", "FreeTile", "FreeTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile" ],
+        [ "WallTile", "TreasureTile", "TreasureTile", "TreasureTile", "TreasureTile", "TreasureTile", "TreasureTile", "FreeTile", "WallTile" ],
         [ "WallTile", "FreeTile", "KeyTile[Key[red]]", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile" ],
         [ "WallTile", "TreasureTile", "FreeTile", "LockedDoorTile[red]", "FreeTile", "TreasureTile", "TreasureTile", "FreeTile", "WallTile" ],
         [ "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile" ],
@@ -12,7 +12,7 @@
         [ "WallTile", "FreeTile", "FreeTile", "FreeTile", "LockedDoorTile[blue]", "FreeTile", "WallTile", "ExitTile", "WallTile" ],
         [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ]
       ],
-      "numberOfChips": 10
+      "initialNumberOfChips": 14
     },
     "chap": {
       "inventory": {
@@ -21,6 +21,7 @@
       },
       "x": 2,
       "y": 3
-    }
+    },
+	"enemies": []
   }
 }

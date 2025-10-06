@@ -272,5 +272,4 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	
 	public void save() {s.save(g);}
-
 }

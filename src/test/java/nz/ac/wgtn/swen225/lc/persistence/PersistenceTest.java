@@ -26,7 +26,7 @@ public class PersistenceTest {
 		grid[6][0] = new WallTile();
 		
 		Inventory inv = new Inventory();
-		Maze maze = new Maze(grid);
+		Maze maze = new Maze(grid,1);
 		Chap chap = new Chap(5,5,maze, inv);
 		Game game = new Game(maze, chap);
 		
