@@ -36,10 +36,13 @@ public class VictoryScreen extends JFrame {
         panel.add(title);
 
         //Add record button
-        JButton menuBtn = new JButton("Menu");
-        menuBtn.setPreferredSize(buttonSize);
+        JButton menuBtn = createButton("Menu");
         panel.add(menuBtn);
-
+        
+        JButton saveRecBtn = createButton("Save Recording");
+        panel.add(saveRecBtn);
+        
+        saveRecBtn.addActionListener(e -> menuScreen());
         menuBtn.addActionListener(e -> menuScreen());
         
         //Add panel to window
@@ -50,5 +53,17 @@ public class VictoryScreen extends JFrame {
     public void menuScreen() {
     	MenuScreen m = new MenuScreen();
     	this.dispose();
+    }
+    
+    private JButton createButton(String text) {
+        JButton btn = new JButton(text);
+        
+        btn.setFocusPainted(false);
+        btn.setPreferredSize(new Dimension(200,100));
+        btn.setFont(new Font("Arial", Font.BOLD, 18));
+        btn.setBackground(new Color(150, 150, 150));
+        btn.setForeground(Color.WHITE);
+        btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        return btn;
     }
 }
