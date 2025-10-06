@@ -19,6 +19,9 @@ public class TimerLogic {
 	//create the timer, ticks every 100ms, updates timer every 10 ticks
 	public void startTimer() {
 	    screen.setTimer(new Timer(screen.getTimer(), e -> {
+
+			if(screen.getIsRecordedLevel()) { screen.getRp().update(); }
+			
 	    	if (screen.getController().getTime()) {
 	    		screen.getInventoryDisplay().updateInventory(screen.getInventory(), screen.getGame());
 	 
