@@ -18,7 +18,7 @@ public class LevelHandler {
 	 private Chap c = new Chap(5,5, m, inv);
 	 private Save s = new Save();
 	 public boolean time = true;
-	 private int level;
+	 private int level = 1;
 	 public boolean isARecording = false;
 	 
 	public Chap getC() {
@@ -57,7 +57,7 @@ public class LevelHandler {
 	
 	public void startLevel() {     	
 		DataStorage d = l.load("src/main/resources/levels/level1.json");
-		level = 0;
+		level = getLevel();
 		setGame(d.getGame());
 	    new GameScreen(game(), this);
 		isARecording = false;
@@ -65,36 +65,21 @@ public class LevelHandler {
 	
 
 	public void loadGame() {
-	    DataStorage d = l.load("src/main/resources/levels/save.json");
-	    level = 1;
+	    DataStorage d = l.loadSave();
+	    level = getLevel();
 	    setGame(d.getGame());
 	    new GameScreen(game(), this);
 		isARecording = false;
 	}
 	
-	public Game level1() {
-		DataStorage d = l.load("src/main/resources/levels/level2.json");
-		level = 1;
+	public Game changeLevel(int num) {
+		String s = "src/main/resources/levels/level" + num + ".json";
+		DataStorage d = l.load(s);
+		level = num;
 		setGame(d.getGame());
 
     	return game();
-
 	}
-	
-	public Game level2() {
-		DataStorage d = l.load("src/main/resources/levels/level2.json");
-		level = 2;
-		setGame(d.getGame());
-		return game();
-	}
-	
-	public Game level3() {
-		DataStorage d = l.load("src/main/resources/levels/level3.json");
-		level = 2;
-		setGame(d.getGame());
-		return game();
-	}
-	
 	public void save() {
 		s.save(g);
 	}
@@ -111,7 +96,7 @@ public class LevelHandler {
     }
 	
 	public int getLevel() { return level; }
-	public int setLevel(int num) { level += num; return level; }
+	public void setLevel(int num) { level = num; }
 	
 
 

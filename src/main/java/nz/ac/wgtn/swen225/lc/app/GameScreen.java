@@ -78,7 +78,7 @@ public class GameScreen extends JFrame implements ActionListener {
 		rp.playRecording(record);
 	}
 
-	//create the visuals, menu bar and start recording
+	//create the vaisuals, menu bar and start recording
 	public void create() {
 		r.startRecording(level.getLevel());
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -134,14 +134,16 @@ public class GameScreen extends JFrame implements ActionListener {
 		
 		//save/load buttons
 		if (pressedButton==saveGameButton) {
+			gameTimer.stop();
 			s.save(g);
 			mazeView.requestFocusInWindow();
+			gameTimer.start();
 		}
 		if (pressedButton==loadGameButton) {
-			this.dispose();
 			gameTimer.stop();
 			level.loadGame();
 			mazeView.requestFocusInWindow();
+			gameTimer.start();
 		}
 		
 		//recorder buttons
@@ -210,69 +212,6 @@ public class GameScreen extends JFrame implements ActionListener {
 		speed.add(speedUp);
 		
 		rightPanel.add(speed);
-	}
-	
-	//create the timer, ticks every 100ms, updates timer every 10 ticks
-	private void startTimer() {
-	    gameTimer = new Timer(timerSpeed, e -> {
-	    	if (c.getTime()) {
-	    		inventoryDisplay.updateInventory(inventory, g);
-	    		
-	    		if(isRecordedLevel) {
-	    			rp.update();
-	    		}
-	    		
-	    		tick++;
-	    		mazeView.updateGame(g);
-	    		mazeView.repaint();
-	    		setMoved(false);
-	    		
-	    		if (tick == 1 || tick == 3) {
-    			for (Enemy enemy : g.getEnemies()) {
-    				enemy.chasePlayer(g.getChap(), g.getGameMaze());
-    				if (enemy.getX() == g.getChap().getX() && enemy.getY() == g.getChap().getY()) {
-    					MenuScreen m = new MenuScreen();
-    					gameTimer.restart();
-    					gameTimer.stop();
-    					this.dispose();
-    					
-    				}
-    			}
-	    		}
-    			
-	    		if (tick >= 4) { 
-	    			updateTime();
-	    			//System.out.println("Chap =" + g.getChap().getX());
-	    			}
-	    	}
-	    }); gameTimer.start();
-	}
-
-	//update time
-	public void updateTime() {
-		if (level.game().isLevelComplete() && level.getLevel() == 0) {
-			this.g = level.level1();
-        	gameTimer.restart(); 
-        	currentTime = 0;
-		}
-		
-		if (level.game().isLevelComplete() && level.getLevel() == 1) {
-			VictoryScreen s = new VictoryScreen(g, r);
-        	gameTimer.stop(); 
-        	currentTime = 0;
-        	this.dispose(); 
-		}
-		tick = 0;
-		currentTime++;
-		
-        timerLabel.setText("Level: "+ level.getLevel() + " " +"Time: " + currentTime + "s");
-        
-        if (currentTime >= 60) { 
-        	MenuScreen m = new MenuScreen(); 
-        	gameTimer.stop(); 
-        	currentTime = 0;
-        	this.dispose(); 
-        }
 	}
 
     private JButton createButton(String text) {

@@ -3,6 +3,9 @@ import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.renderer.*;
 import nz.ac.wgtn.swen225.lc.recorder.*;
 import java.util.*;
+
+import javax.swing.JOptionPane;
+
 import java.awt.event.*;
 
 public class Controller implements KeyListener {
@@ -10,11 +13,13 @@ public class Controller implements KeyListener {
 	private GameScreen screen;
 	private Recorder r;
 	private MazeView w;
+	private LevelHandler level;
 	
 	public Controller(GameScreen screen, MazeView w) {
 			this.screen = screen;
 			this.w = w;
 			this.r = screen.getRecorder();
+			this.level = screen.getLevel();
 	}
 
 	public Controller(GameScreen screen, MazeView w, Boolean isRecordedLevel) {
@@ -30,7 +35,6 @@ public class Controller implements KeyListener {
 	public Controller() {}
 	private boolean isGamePaused = false;
 	private boolean isRecordingPlaying = false;
-	LevelHandler l = new LevelHandler();
 	private boolean time = true;
 	public boolean getTime() { return time; }
 	public void keyTyped(KeyEvent e) {}
@@ -84,13 +88,19 @@ public class Controller implements KeyListener {
 		    	screen.save();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_R) {
-		    	l.loadGame();
+		    	level.loadGame();
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
-		    	screen.newGame(l.level1());
+		    	level.setLevel(1);
+		    	screen.getGameTimer().restart();
+		    	screen.setCurrent(0);
+		    	screen.newGame(level.changeLevel(level.getLevel()));
 		    }
 		    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
-		    	screen.newGame(l.level3());
+		    	level.setLevel(2);
+		    	screen.getGameTimer().restart();
+		    	screen.setCurrent(0);
+		    	screen.newGame(level.changeLevel(level.getLevel()));
 		    }
 		}
 		
@@ -98,6 +108,13 @@ public class Controller implements KeyListener {
 			if (!isGamePaused) {
 	    		isGamePaused = true;
 	    		time = false;
+	    		JOptionPane.showMessageDialog(
+	    			    null,
+	    			    "Game Paused",
+	    			    "Press 'esc' to continue",
+	    			    JOptionPane.INFORMATION_MESSAGE
+	    			);
+
 	    		r.stopRecording();
 	    		
 			}

@@ -1,6 +1,7 @@
 package nz.ac.wgtn.swen225.lc.app;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
 import nz.ac.wgtn.swen225.lc.domain.Enemy;
@@ -30,11 +31,24 @@ public class TimerLogic {
     			for (Enemy enemy : screen.getGame().getEnemies()) {
     				enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
     				if (enemy.getX() == screen.getGame().getChap().getX() && enemy.getY() == screen.getGame().getChap().getY()) {
-    					MenuScreen m = new MenuScreen();
-    					screen.getGameTimer().restart();
-    					screen.getGameTimer().stop();
-    					screen.dispose();
-    					
+    					int choice = JOptionPane.showConfirmDialog(
+    						    null,
+    						    "Return to Menu?",
+    						    "You Died",
+    						    JOptionPane.YES_NO_OPTION,
+    						    JOptionPane.QUESTION_MESSAGE
+    						);
+    					if (choice == JOptionPane.YES_OPTION) {
+    						MenuScreen m = new MenuScreen();
+    						screen.dispose();
+    						screen.getGameTimer().stop();
+    						screen.setCurrent(0);
+    					}
+    					if (choice == JOptionPane.NO_OPTION) {
+    						screen.getGameTimer().restart();
+        					screen.setCurrent(0);
+        					screen.newGame(level.changeLevel(level.getLevel()));
+    					}
     				}
     			}
 	    		}
@@ -48,23 +62,16 @@ public class TimerLogic {
 
 		//update time
 		public void updateTime() {
-			if (level.game().isLevelComplete() && level.getLevel() == 0) {
-				screen.newGame(level.level1());
-	        	screen.getGameTimer().restart();
-			}
-			if (level.game().isLevelComplete() && level.getLevel() == 1) {
-				screen.newGame(level.level2());
-	        	screen.getGameTimer().restart();
-			}
-			if (level.game().isLevelComplete() && level.getLevel() == 2) {
-				screen.newGame(level.level3());
-	        	screen.getGameTimer().restart();
-			}
 			
-			if (level.game().isLevelComplete() && level.getLevel() == 3) {
+			if (level.game().isLevelComplete() && level.getLevel() == 2) {
 				VictoryScreen s = new VictoryScreen(screen.getGame(), screen.getRecorder());
 	        	screen.getGameTimer().stop();
 	        	screen.dispose();
+			} else if (level.game().isLevelComplete()) {
+				level.setLevel(level.getLevel() + 1);
+				screen.newGame(level.changeLevel(level.getLevel()));
+	        	screen.getGameTimer().restart();
+	        	screen.setCurrent(0);
 			}
 			screen.update();
 	        screen.getTimerLabel().setText("Level: "+ level.getLevel() + " " +"Time: " + (60 - screen.getCurrent()) + "s");
