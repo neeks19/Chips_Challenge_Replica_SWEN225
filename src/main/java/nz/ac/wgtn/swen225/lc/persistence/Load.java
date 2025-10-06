@@ -50,6 +50,7 @@ public class Load {
 			JsonObject chapInventory = chapObject.getAsJsonObject("inventory");
 			
 			JsonArray enemyObject = gameObject.getAsJsonArray("enemies");
+			
 			ArrayList<Enemy> enemies = parseEnemies(enemyObject);
 			
 			int chapX = chapObject.get("x").getAsInt();
@@ -95,6 +96,7 @@ public class Load {
 	 * Parses an array list in the JSON file then returns it
 	 */
 	public static ArrayList<Enemy> parseEnemies(JsonArray enemyArray) {
+		if (enemyArray != null) {
 		int rows = enemyArray.size();
 		ArrayList<Enemy> enemies = new ArrayList<>();
 		for (int row = 0; row < rows; row++) {
@@ -103,6 +105,8 @@ public class Load {
 			enemies.add(enemy);
 		}
 		return enemies;
+		}
+		return null;
 	}
 	
 	/*
