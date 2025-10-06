@@ -269,6 +269,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	public JPanel getInventory() { return this.inventory; }
 	public InventoryDisplay getInventoryDisplay() { return this.inventoryDisplay; }
 	public JLabel getTimerLabel() { return this.timerLabel; }
+	public RecordingPlayer getRp() {return rp;}
 	
 	
 	public void save() {s.save(g);}
