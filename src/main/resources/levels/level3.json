@@ -2,30 +2,49 @@
   "game": {
     "maze": {
       "grid": [
-        [ "WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile" ],  
-        [ "WallTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","WallTile" ],
-        [ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
-        [ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
-        [ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
-        [ "WallTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","WallTile" ],
-        [ "WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile" ]
+        [ "WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile" ],
+		[ "WallTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","FreeTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","FreeTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","WallTile","WallTile","WallTile","WallTile" ],
+		[ "WallTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","FreeTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile","WallTile","WallTile","WallTile","WallTile" ],
+		[ "WallTile","WallTile","FreeTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","FreeTile","WallTile" ],
+		[ "WallTile","FreeTile","FreeTile","FreeTile","WallTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","FreeTile","WallTile" ],
+		[ "WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile","WallTile" ]                                                           
       ],
-      "numberOfChips": 10
+      "initialNumberOfChips": 10
     },
     "chap": {
       "inventory": {
         "keys": {},
         "chipCount": 0
       },
-      "x": 13,
-      "y": 4
+      "x": 2,
+      "y": 10
     },
     "enemies": [
       {
         "name": "Chaser",
-        "x": 3,
-        "y": 3
-      }
+        "x": 1,
+        "y": 1
+      },
+	  {
+		"name": "Chaser",
+	    "x": 1,
+	    "y": 19
+	    }
     ]
   }
 }
