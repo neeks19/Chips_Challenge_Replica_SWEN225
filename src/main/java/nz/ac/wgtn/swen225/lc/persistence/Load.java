@@ -46,6 +46,10 @@ public class Load {
 			JsonArray mazeGrid = mazeObject.getAsJsonArray("grid");
 			Tile[][] grid = parseGrid(mazeGrid);
 			
+			//Mate added
+			int initialChipCount = mazeObject.get("initialNumberOfChips").getAsInt();
+			//End of code I added here
+			
 			JsonObject chapObject = gameObject.getAsJsonObject("chap");
 			JsonObject chapInventory = chapObject.getAsJsonObject("inventory");
 			
@@ -57,7 +61,7 @@ public class Load {
             int chapY = chapObject.get("y").getAsInt();
 			
             Inventory inv = new Gson().fromJson(chapInventory, Inventory.class);
-            Maze maze = new Maze(grid);
+            Maze maze = new Maze(grid, initialChipCount);
             Chap chap = new Chap(chapX, chapY, maze, inv);
             Game game = new Game(maze, chap);
             

@@ -54,7 +54,7 @@ public class MazeTest {
 		/*Useful for maze with tile objects in 2d array, 
 		but when 2d array is unintialised there is no*/
 		System.out.println(m.getTile(15, 6));
-		Maze m2 = new Maze(layout);
+		Maze m2 = new Maze(layout,1);
 		System.out.println(m2.getTile(0, 0));
 	}
 	
@@ -65,7 +65,7 @@ public class MazeTest {
 			    { new WallTile(),  new FreeTile(),   new ExitTile()  },
 			    { new FreeTile(), new KeyTile(new Key(Colour.red)),   new FreeTile()  }
 			};
-		Maze m = new Maze(layout);
+		Maze m = new Maze(layout,1);
 		m.setTile(0, 0, new FreeTile());
 		Assertions.assertEquals("FreeTile", m.getTile(0, 0).toString());
 	}
@@ -86,8 +86,8 @@ public class MazeTest {
 			    { new WallTile(),  new FreeTile(),   new ExitTile()  },
 			    { new FreeTile(), new FreeTile(),   new FreeTile()  }
 			};
-		Maze m = new Maze(layout);
-		Assertions.assertEquals(m.countChips(), 1);
+		Maze m = new Maze(layout,1);
+		Assertions.assertEquals(m.countCurrentChips(), 1);
 		System.out.println(m);
 		System.out.println(m.getCollectedChips());
 	}
@@ -100,11 +100,11 @@ public class MazeTest {
 		Tile[][] rowsZero = new Tile[10][0];
 		Tile[][] nonRectangular = new Tile[9][5];
 		Tile[][] nonRectangular2 = new Tile[6][10];
-		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nullLayout));
-		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nullGrid));
-		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(colsZero));
-		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(rowsZero));
-		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nonRectangular));
-		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nonRectangular2));
+		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nullLayout,1));
+		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nullGrid,1));
+		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(colsZero,1));
+		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(rowsZero,1));
+		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nonRectangular,1));
+		Assertions.assertThrows(IllegalArgumentException.class, ()->new Maze(nonRectangular2,1));
 	}
 }

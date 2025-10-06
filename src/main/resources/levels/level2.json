@@ -17,7 +17,7 @@
         [ "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "KeyTile[Key[green]]", "WallTile", "KeyTile[Key[green]]", "FreeTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile" ],
         [ "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile" ]
       ],
-      "numberOfChips": 10
+      "initialNumberOfChips": 11
     },
     "chap": {
       "inventory": {
@@ -26,6 +26,7 @@
       },
       "x": 7,
       "y": 6
-    }
+    },
+	"enemies": []
   }
 }

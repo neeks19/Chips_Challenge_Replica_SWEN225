@@ -52,7 +52,7 @@ public class Controller implements KeyListener {
 			r.recordAction(keyCode, (screen.getUpdate()));
 				//movements for character
 		    if (keyCode == KeyEvent.VK_W) {
-		    	s.playLockedDoor();
+		    	s.playMove();
 		        screen.getGame().getChap().move
 		        (Direction.UP,screen.getGame().getGameMaze());   
 		    }
