@@ -100,7 +100,10 @@ public class Load {
 	 * Parses an array list in the JSON file then returns it
 	 */
 	public static ArrayList<Enemy> parseEnemies(JsonArray enemyArray) {
-		if (enemyArray != null) {
+		if (enemyArray == null) {
+			return null;
+		}
+		
 		int rows = enemyArray.size();
 		ArrayList<Enemy> enemies = new ArrayList<>();
 		for (int row = 0; row < rows; row++) {
@@ -108,9 +111,8 @@ public class Load {
 			Enemy enemy = new Gson().fromJson(enemyObject, Enemy.class);
 			enemies.add(enemy);
 		}
+		
 		return enemies;
-		}
-		return null;
 	}
 	
 	/*
