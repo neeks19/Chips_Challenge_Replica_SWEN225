@@ -58,13 +58,13 @@ public class LevelHandler {
 		DataStorage d;
 		
 		switch(level) {
-			case 0:
+			case 1:
 				d = l.load("src/main/resources/levels/level1.json");
 				break;
-			case 1:
+			case 2:
 				d = l.load("src/main/resources/levels/level2.json");
 				break;
-			case 2:
+			case 3:
 				d = l.load("src/main/resources/levels/level3.json");
 				break;
 			default:
