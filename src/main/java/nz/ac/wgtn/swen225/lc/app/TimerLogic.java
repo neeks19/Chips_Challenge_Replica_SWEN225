@@ -1,11 +1,9 @@
 package nz.ac.wgtn.swen225.lc.app;
 
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
-import nz.ac.wgtn.swen225.lc.domain.Enemy;
-import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Actor;
 
 public class TimerLogic {
     private Timer gameTimer;

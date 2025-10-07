@@ -1,5 +1,7 @@
 package nz.ac.wgtn.swen225.lc.recorder;
 
+import javax.swing.Timer;
+
 import nz.ac.wgtn.swen225.lc.app.Controller;
 import nz.ac.wgtn.swen225.lc.app.TimerLogic;
 import nz.ac.wgtn.swen225.lc.app.GameScreen;
@@ -45,6 +47,30 @@ public class RecordingPlayer {
 			c.playAction(action);
 			currentIndex++;
 		}
+	}
+	
+	public void speedUp() {
+		Timer timer = gs.getGameTimer();
+		int currentDelay = timer.getDelay();
+		int newDelay = Math.max(30, currentDelay / 2);
+		timer.setDelay(newDelay);
+	}
+	
+	public void slowDown(){
+		Timer timer = gs.getGameTimer();
+		int currentDelay = timer.getDelay();
+		int newDelay = Math.min(1000, currentDelay * 2);
+		timer.setDelay(newDelay);
+	}
+	
+	public void pause() {
+		Timer timer = gs.getGameTimer();
+		timer.stop();
+	}
+	
+	public void play() {
+		Timer timer = gs.getGameTimer();
+		timer.start();
 	}
 	
 	public boolean isPlaying() {
