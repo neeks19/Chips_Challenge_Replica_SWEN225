@@ -11,7 +11,9 @@ public class VoidTile extends Tile {
 	public char symbol() {return 'v';}
 
 	@Override
-	public void interact(Actor actor, Maze maze, int x, int y) {}
+	public void interact(Actor actor, Maze maze, int x, int y) {
+		throw new IllegalStateException("Chap cannot be in void");
+	}
 	
 	public String toString() {return "VoidTile";}
 }

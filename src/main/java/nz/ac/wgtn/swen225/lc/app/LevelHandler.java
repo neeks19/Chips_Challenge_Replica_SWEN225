@@ -74,6 +74,8 @@ public class LevelHandler {
 		Recorder r = new Recorder();
 		r.setCurrent(record);
 		setGame(d.getGame());
+		attachSoundToGame(d.getGame());
+		sound.playAmbient();
 		new GameScreen(game(), this, isARecording, record);
 		isARecording = false;
 	}
@@ -83,7 +85,6 @@ public class LevelHandler {
 		level = getLevel();
 		setGame(d.getGame());
 		attachSoundToGame(d.getGame());
-		sound.stopAmbient();
 		sound.playAmbient();
 	    new GameScreen(game(), this);
 		isARecording = false;
@@ -95,6 +96,7 @@ public class LevelHandler {
 	    level = getLevel();
 	    setGame(d.getGame());
 	    attachSoundToGame(d.getGame());
+	    sound.playAmbient();
 	    new GameScreen(game(), this);
 		isARecording = false;
 	}
