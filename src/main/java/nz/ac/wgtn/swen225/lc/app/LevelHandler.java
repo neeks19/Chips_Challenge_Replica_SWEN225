@@ -56,29 +56,17 @@ public class LevelHandler {
 		Recording record = Recorder.loadRecordingFromFile();
 		int level = record.getLevel();
 		DataStorage d;
-		
-		switch(level) {
-			case 0:
-				d = l.load("src/main/resources/levels/level1.json");
-				break;
-			case 1:
-				d = l.load("src/main/resources/levels/level2.json");
-				break;
-			case 2:
-				d = l.load("src/main/resources/levels/level3.json");
-				break;
-			default:
-				d = l.load("src/main/resources/levels/level1.json");
-				break;
-		}
+		d = l.load("src/main/resources/levels/level" + (level) + ".json");
 		Recorder r = new Recorder();
 		r.setCurrent(record);
 		setGame(d.getGame());
+		attachSoundToGame(game());
 		new GameScreen(game(), this, isARecording, record);
 		isARecording = false;
 	}
 	
 	public void startLevel() {
+		
 		DataStorage d = l.load("src/main/resources/levels/level1.json");
 		level = getLevel();
 		setGame(d.getGame());
@@ -100,7 +88,7 @@ public class LevelHandler {
 	}
 	
 	public Game changeLevel(int num) {
-		String s = "src/main/resources/levels/level" + num + ".json";
+		String s = "src/main/resources/levels/level" + (num) + ".json";
 		DataStorage d = l.load(s);
 		level = num;
 		setGame(d.getGame());
@@ -124,6 +112,8 @@ public class LevelHandler {
 	
 	public int getLevel() { return level; }
 	public void setLevel(int num) { level = num; }
+	
+	public SoundEventListener getSound() { return soundListener; }
 	
 
 

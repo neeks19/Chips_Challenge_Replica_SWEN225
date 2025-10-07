@@ -1,6 +1,7 @@
 package nz.ac.wgtn.swen225.lc.recorder;
 
 import nz.ac.wgtn.swen225.lc.app.Controller;
+import nz.ac.wgtn.swen225.lc.app.TimerLogic;
 import nz.ac.wgtn.swen225.lc.app.GameScreen;
 
 public class RecordingPlayer {
@@ -11,11 +12,13 @@ public class RecordingPlayer {
 	private Recording currentRecording;
 	private Controller c;
 	private GameScreen gs;
+	private TimerLogic timerLogic;
 	
 	public RecordingPlayer(GameScreen gs) {
 		isPlaying = false;
 		this.gs = gs;
 		this.c = gs.getController();
+		this.timerLogic = gs.getTimerLogic();
 	}
 	public RecordingPlayer() {
 		isPlaying = false;
@@ -35,7 +38,7 @@ public class RecordingPlayer {
 			return;
 		}
 		
-		int currentGameTick = gs.getUpdate();
+		int currentGameTick = timerLogic.getTick();
 		while(currentIndex < currentRecording.getActions().size()
 				&& currentRecording.getActions().get(currentIndex).getTick() <= currentGameTick) {
 			int action = currentRecording.getActions().get(currentIndex).getType();
