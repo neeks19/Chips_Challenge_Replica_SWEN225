@@ -5,20 +5,20 @@ import java.util.List;
 public class Game {
     private Maze maze;
     private Chap chap;
-    private List<Enemy> enemies; 
+    private List<Actor> enemies; 
     private SoundEventListener soundListener;
     //Temporary Constructor
     public Game() {
     	this.maze = new Maze(9,9,10);
     	this.chap = new Chap(2,3,maze, new Inventory());
-    	this.enemies = List.of(new Enemy(5,7, "Chaser"));
+    	this.enemies = List.of(new Enemy(5,7));
     }
     //Use this constructor
     public Game(Maze maze, Chap chap) {
     	maze.checkBounds(chap.getX(), chap.getY());
     	this.maze = maze;
     	this.chap = chap;
-    	this.enemies = List.of(new Enemy(5,7, "Chaser"));
+    	this.enemies = List.of(new Enemy(5,7));
     }
     
     public void setSoundEventListener(SoundEventListener listener) {
@@ -54,7 +54,7 @@ public class Game {
     	return a1.getX() == a2.getX() && a1.getY() == a2.getY(); 
     }
     
-    public List<Enemy> getEnemies(){return enemies;}
+    public List<Actor> getEnemies(){return enemies;}
     
     public Chap getChap() {return chap;}
     

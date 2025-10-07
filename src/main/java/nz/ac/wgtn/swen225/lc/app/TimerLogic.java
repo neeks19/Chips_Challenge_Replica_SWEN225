@@ -1,11 +1,9 @@
 package nz.ac.wgtn.swen225.lc.app;
 
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
-import nz.ac.wgtn.swen225.lc.domain.Enemy;
-import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Actor;
 
 public class TimerLogic {
 	private GameScreen screen;
@@ -31,7 +29,7 @@ public class TimerLogic {
 	    		screen.setMoved(false);
 	    		
 	    		if (screen.tick == 2 || screen.tick == 6 ) {
-    			for (Enemy enemy : screen.getGame().getEnemies()) {
+    			for (Actor enemy : screen.getGame().getEnemies()) {
     				enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
     				if (enemy.getX() == screen.getGame().getChap().getX() && enemy.getY() == screen.getGame().getChap().getY()) {
     					int choice = JOptionPane.showConfirmDialog(
@@ -42,6 +40,7 @@ public class TimerLogic {
     						    JOptionPane.QUESTION_MESSAGE
     						);
     					if (choice == JOptionPane.YES_OPTION) {
+    						level.stopAmbient();
     						MenuScreen m = new MenuScreen();
     						screen.dispose();
     						screen.getGameTimer().stop();

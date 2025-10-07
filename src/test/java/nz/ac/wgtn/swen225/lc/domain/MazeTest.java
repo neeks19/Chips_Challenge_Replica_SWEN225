@@ -17,17 +17,17 @@ public class MazeTest {
 	
 	@Test 
 	void mazeConstructorTest(){
-		Maze goodMaze = new Maze(5,5, 10);
+		Maze goodMaze = new Maze(5,5, 3);
 		Assertions.assertEquals(goodMaze.getRows(), 5);
 		Assertions.assertEquals(goodMaze.getCols(), 5);
-		Assertions.assertEquals(goodMaze.initialNumberOfChips(), 10);
+		Assertions.assertEquals(goodMaze.initialNumberOfChips(), 3);
 		System.out.println(goodMaze);
 	}
 	
 	@Test
 	void mazeGridView() {
-		Maze goodMaze = new Maze(5,5, 10);
-		Assertions.assertNotNull(goodMaze.getTiles());
+		Maze goodMaze = new Maze(5,5, 3);
+		//Assertions.assertNotNull(goodMaze.getTiles());
         Assertions.assertEquals(5, goodMaze.getTiles().length);
         Assertions.assertEquals(5, goodMaze.getTiles()[0].length);
 	}

@@ -4,15 +4,10 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
 
-import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
-import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
 
 
 public class Maze {
@@ -33,16 +28,14 @@ public class Maze {
                 }
             }
         }
-        
-        this.setTile(2, 2, new KeyTile(new Key(Colour.red)));
-        this.setTile(3, 3, new LockedDoorTile(Colour.red));
-        this.setTile(4,7, new LockedDoorTile(Colour.blue));
-        this.setTile(3, 5, new KeyTile(new Key(Colour.blue)));
-        this.setTile(7, 5, new WallTile());
-        this.setTile(7, 6, new ExitLockTile());
-        this.setTile(6, 7, new WallTile());
-        this.setTile(7, 7, new ExitTile());
         this.initialNumberOfChips = initialNumberOfChips;
+        
+        int availableTiles = (rows - 2) * (cols - 2) - 1;
+        if (initialNumberOfChips > availableTiles) {
+            throw new IllegalArgumentException(
+                "Not enough space in maze to place all treasure tiles!"
+            );
+        }
         
         Random rand = new Random();
         int placed = 0;
@@ -50,7 +43,7 @@ public class Maze {
             int r = rand.nextInt(rows - 2) + 1; 
             int c = rand.nextInt(cols - 2) + 1; 
 
-            // Only place on FreeTile
+            // Only place treasure on FreeTile
             if (grid[r][c] instanceof FreeTile && !(r == 2 && c == 3)) {
                 grid[r][c] = new TreasureTile();
                 placed++;
