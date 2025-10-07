@@ -159,12 +159,16 @@ public class GameScreen extends JFrame implements ActionListener {
 			level.startRecordedLevel();
 		}
 		if (pressedButton==recordPause) {
+			rp.pause();
 		}
 		if (pressedButton==recordPlay) {
+			rp.play();
 		}
 		if (pressedButton==speedUp) {
+			rp.speedUp();
 		}
 		if (pressedButton==slowDown) {
+			rp.slowDown();
 		}
 	}
 	
@@ -256,6 +260,7 @@ public class GameScreen extends JFrame implements ActionListener {
 	}
 	
 	public void newGame(Game g) {
+		r.startRecording(level.getLevel());
 		this.g = g;
 	    gameTimer.restart();
 	}
