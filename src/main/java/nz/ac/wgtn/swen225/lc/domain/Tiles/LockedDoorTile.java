@@ -17,8 +17,8 @@ public class LockedDoorTile extends Tile{
 	public boolean isWalkable(Actor actor) {
 		if(!(actor instanceof Chap chap)) {return false;}
 		SoundEventListener listener = chap.getMaze().getSoundEventListener();
-		if(chap.getInventory().hasKey(colour)) listener.playOpenDoor();
-		listener.playLockedDoor();
+		if(chap.getInventory().hasKey(colour) &&  listener != null) listener.playOpenDoor();
+		if(listener != null) listener.playLockedDoor();
 		return chap.getInventory().hasKey(colour);
 	}
 

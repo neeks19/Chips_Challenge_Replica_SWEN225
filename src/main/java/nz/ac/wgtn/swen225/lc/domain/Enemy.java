@@ -8,43 +8,18 @@ import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Set;
 
-import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
-
 public class Enemy extends Actor{
 
-	private final String name;
-	public Enemy(int x, int y, String name) {
+	public Enemy(int x, int y) {
 		super(x, y);
-		this.name = name;
 	}
 
-	@Override
-	public boolean move(Direction dir, Maze m) {
-		if (dir == null) {
-            throw new IllegalArgumentException("Direction cannot be null");
-        }
-    	int newX = getX() + dir.dx();
-    	int newY = getY() + dir.dy();
-    	
-    	if (newX < 0 || newX >= m.getCols()|| newY < 0 || newY >= m.getRows())
-            return false;
-    	
-        Tile tile = m.getTile(newX,newY);
-        
-        if (!tile.isWalkable(this)) {
-        	System.out.printf("Move blocked: %s at (%d,%d)%n", tile.getClass().getSimpleName(), newX, newY);
-        	return false;
-        }
-        setPos(newX,newY);
-        System.out.printf("Enemy moved to (%d,%d)%n", getX(), getY());
-        tile.interact(this, m, newX, newY);
-        return true;
-	}
 	/**
 	 * Implements A* algorithm to follow/chase player in maze
 	 * @param chap
 	 * @param maze
 	 */
+	@Override
 	public void chasePlayer(Chap chap, Maze maze) {
 	    List<Node> path = findPathToPlayer(maze, chap);
 	    if (path != null && path.size() > 1) {
@@ -129,6 +104,6 @@ public class Enemy extends Actor{
 	    public int hashCode() { return Objects.hash(x, y); }
 	}
 	
-	public String toString() {return "Enemy[x="+getX()+",y="+getY()+", name="+name+"]";}
+	public String toString() {return "Enemy[x="+getX()+",y="+getY()+"]";}
 
 }
