@@ -6,27 +6,19 @@ import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 import nz.ac.wgtn.swen225.lc.recorder.*;
 import nz.ac.wgtn.swen225.lc.persistence.*;
-import java.util.ArrayList;
-import java.util.EventObject;
-import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
 import java.awt.*;
 
-public class GameScreen extends JFrame implements ActionListener {
-	boolean hasMoved = false;
-	
-	private int timerSpeed = 125;
-	private Save s = new Save();
-	private Load l = new Load();
+/**
+ * this creates a window for the game to be played
+ * includes game panel and side panel (timer, inventory and buttons)
+ */
+public class GameScreen extends JFrame {
 	private Game g;
 	private Recorder r = new Recorder();
 	private Controller c;
 	private MazeView mazeView;
 	private LevelHandler level;
-	
-	private RecordingPlayer rp;
-	
+	private GameListener actions;
 	//inventory
 	private JPanel inventory;
 	private InventoryDisplay inventoryDisplay = new InventoryDisplay();
@@ -35,64 +27,71 @@ public class GameScreen extends JFrame implements ActionListener {
 	
 	//time items
 	private TimerLogic timerLogic;
-	private Timer gameTimer;
 	private JLabel timerLabel;
-	private int second = 0;
-	private int currentTime = 0;
-	protected int tick = 0;
 	
 	//record items
+	private RecordingPlayer rp;
+	private Recording recordingToPlay;
 	boolean isRecordedLevel;
-	Recording recordingToPlay;
-	private JButton saveRecordButton, loadRecordButton, recordPause, recordPlay, slowDown, speedUp;
+	public JButton saveRecordButton, loadRecordButton, recordPause, recordPlay, slowDown, speedUp;
 	private JPanel speed;
 	
 	//save and load buttons
-	private JButton saveGameButton, loadGameButton;
+	public JButton loadGameButton, saveGameButton;
 	
 	
-	//Game Screen 
+	/**
+	 * create GameScreen
+	 * @param g
+	 * @param level
+	 */
 	public GameScreen(Game g, LevelHandler level) {
 		mazeView = new MazeView(g);
-		currentTime = 0;
 		this.g = g;
 		this.level = level;
 		this.isRecordedLevel = false;
 		this.timerLogic = new TimerLogic(this);
+		this.actions = new GameListener(this, r, level);
+		this.c = new Controller(this, mazeView, isRecordedLevel);
 		create();
 	}
 	
+	/**
+	 * creating a GameScreen for recorded levels
+	 * @param g
+	 * @param level
+	 * @param isRecordedLevel
+	 * @param record
+	 */
 	public GameScreen(Game g, LevelHandler level, boolean isRecordedLevel, Recording record) {
 		mazeView = new MazeView(g);
-		currentTime = 0;
 		this.g = g;
 		this.level = level;
 		this.isRecordedLevel = isRecordedLevel;
-
-
+		this.c = new Controller(this, mazeView, isRecordedLevel);
 		this.recordingToPlay = record;
 		this.timerLogic = new TimerLogic(this);
-
+		this.actions = new GameListener(this, r, level);
+		this.rp = new RecordingPlayer(this);
+		this.rp.playRecording(record);
 		create();
-		rp = new RecordingPlayer(this);
-		rp.playRecording(record);
 	}
 
-	//create the vaisuals, menu bar and start recording
+	/**
+	 * creates the window for the game
+	 * 
+	 */
 	public void create() {
-		r.startRecording(level.getLevel());
+		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	    setSize(1200,800);
+	    setSize(1500,1000);
 	    setLayout(new BorderLayout());
+	    
+	    r.startRecording(level.getLevel());
 		r.clearCurrent(level.getLevel());
 	    createPanels();
 	    setVisible(true);
-	    //create a controller with this game and mazeview
-		if (!isRecordedLevel) {
-	    c  = new Controller(this, mazeView);
-		} else {
-			c = new Controller(this, mazeView, isRecordedLevel);
-		}
+	    
 	    timerLogic.startTimer();
 	    
 	    add(mazeView, BorderLayout.CENTER);
@@ -104,76 +103,37 @@ public class GameScreen extends JFrame implements ActionListener {
 	}
 	
 
-	
+	/**
+	 * creates the side panel for the game which
+	 *  - holds buttons (changes depending on if the level is recorded)
+	 *  - holds timer
+	 *  - holds inventory visuals
+	 */
 	public void createPanels() {
 	    //right side panel
 	    rightPanel = new JPanel(new GridLayout(6,1,1,1));
 	    rightPanel.setPreferredSize(new Dimension(200, 0));
 	    //time stuff
 	    timerLabel = new JLabel();
-	    timerLabel.setText("Level: "+ level.getLevel() + " " +"Time: " + (60 - currentTime) + "s");
+	    timerLabel.setText("Level: "+ level.getLevel() + " " +"Time: " + (60 - timerLogic.getCurrent()) + "s");
 	    timerLabel.setFont(new Font("Arial", Font.BOLD, 20));
 	    rightPanel.add(timerLabel);
 	    
-	    if (!getIsRecordedLevel()) { 
-	    	playLevel();}
+	    //use different buttons if level is recorded
+	    if (!getIsRecordedLevel()) { playLevel();}
 	    else { recordedLevel(); }
 	    
+	    //create inventory
 	    inventory = createInventory();
-	    
 	    rightPanel.add(inventory);
 	    
 	    //add rightPanel to screen
 	    add(rightPanel, BorderLayout.EAST);
 	}
 	
-	//buttons on the menubar
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		Object pressedButton = e.getSource();
-		
-		//save/load buttons
-		if (pressedButton==saveGameButton) {
-			gameTimer.stop();
-			s.save(g);
-			mazeView.requestFocusInWindow();
-			gameTimer.start();
-		}
-		if (pressedButton==loadGameButton) {
-			gameTimer.stop();
-			level.loadGame();
-			mazeView.requestFocusInWindow();
-			gameTimer.start();
-		}
-		
-		//recorder buttons
-		if (pressedButton==saveRecordButton) {
-			gameTimer.stop();
-			r.saveRecordingToFile();
-			mazeView.requestFocusInWindow();
-			gameTimer.start();
-		}
-		if (pressedButton==loadRecordButton) {
-			this.dispose();
-			gameTimer.stop();
-			level.startRecordedLevel();
-		}
-		if (pressedButton==recordPause) {
-			rp.pause();
-		}
-		if (pressedButton==recordPlay) {
-			rp.play();
-		}
-		if (pressedButton==speedUp) {
-			rp.speedUp();
-		}
-		if (pressedButton==slowDown) {
-			rp.slowDown();
-		}
-	}
-	
-	//getters/setters
-	
+	/**
+	 * creates a 2x4 inventory using gridLayout
+	 */
 	public JPanel createInventory() {
 		JPanel inventory = new JPanel(new GridLayout(2,4,1,1));
 	    inventory.setPreferredSize(new Dimension(200,100));
@@ -188,6 +148,10 @@ public class GameScreen extends JFrame implements ActionListener {
 	    return inventory;
 	}
 	
+	/**
+	 * adds buttons to the levels
+	 * this is a playable level so have different buttons
+	 */
 	public void playLevel() {
 	    //record stuff
 	    saveRecordButton = createButton("Save Recording");
@@ -202,6 +166,10 @@ public class GameScreen extends JFrame implements ActionListener {
 	    rightPanel.add(loadGameButton);
 	}
 	
+	/**
+	 * add buttons to the level
+	 * this is a recorded level so have different buttons
+	 */
 	public void recordedLevel() {
 		recordPause = createButton("Pause Game");	
 		recordPlay = createButton("Play Game");
@@ -214,13 +182,17 @@ public class GameScreen extends JFrame implements ActionListener {
 		
 		speed.add(slowDown);
 		speed.add(speedUp);
-		
 		rightPanel.add(speed);
 	}
 
+	/**
+	 * method for creating cleaner buttons
+	 * @param text for the text inside the button
+	 * @return a JButton
+	 */
     private JButton createButton(String text) {
         JButton btn = new JButton(text);
-        btn.addActionListener(this);
+		btn.addActionListener(actions);
         btn.setFocusPainted(false);
         btn.setFont(new Font("Arial", Font.BOLD, 18));
         btn.setBackground(new Color(150, 150, 150));
@@ -228,42 +200,10 @@ public class GameScreen extends JFrame implements ActionListener {
         btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         return btn;
     }
-
-	
-	public boolean moved() { return hasMoved; }
-	public void setMoved(boolean b) { this.hasMoved = b; }
-	
+    
+    //getters and setters
 	public Recording getRecordingToPlay() { return recordingToPlay; }
 	public boolean getIsRecordedLevel() { return isRecordedLevel; }
-	
-	//timer methods
-	public void setTimer(Timer t) { this.gameTimer = t; }
-	public int getUpdate() { return (currentTime * 10) +tick; }
-	public int getCurrent() { return currentTime; }
-	public void setCurrent(int num) { currentTime = num; }
-	public int getTimer() { return timerSpeed; }
-	public Timer getGameTimer() { return gameTimer; }
-	
-	public void update() {
-		tick = 0;
-		currentTime++;
-	}
-	
-	public void resetTimer() { 
-		this.g = new Game(); 
-		currentTime = 0; 
-		tick = 0; 
-	}
-	
-	public void changeTimer(int num) {
-		timerSpeed += num;
-	}
-	
-	public void newGame(Game g) {
-		r.startRecording(level.getLevel());
-		this.g = g;
-	    gameTimer.restart();
-	}
 	
 	//get GameScreen items
 	public LevelHandler getLevel() { return level; }
@@ -276,6 +216,14 @@ public class GameScreen extends JFrame implements ActionListener {
 	public JLabel getTimerLabel() { return this.timerLabel; }
 	public RecordingPlayer getRp() {return rp;}
 	
+	public void newGame(Game g) {
+		this.g = g;
+	}
 	
-	public void save() {s.save(g);}
+	public Timer getTimer() {
+		return timerLogic.getGameTimer();
+	}
+	public TimerLogic getTimerLogic() {
+		return timerLogic;
+	}
 }

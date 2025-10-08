@@ -6,85 +6,163 @@ import javax.swing.Timer;
 import nz.ac.wgtn.swen225.lc.domain.Actor;
 
 public class TimerLogic {
+    private Timer gameTimer;
+    private int tick = 0;
+    private int currentTime = 0;
+    private int timerSpeed = 125;
 	private GameScreen screen;
 	private LevelHandler level;
-	
+	private Game g;
+	/**
+	 * @param screen is the GameScreen for the level
+	 */
 	public TimerLogic(GameScreen screen) {
 		this.screen = screen;
+		g = screen.getGame();
 		level = screen.getLevel();
+		//updates the game every tick (125ms)
+		this.gameTimer = new Timer(timerSpeed, e -> update());
 	}
 	
-	//create the timer, ticks every 100ms, updates timer every 10 ticks
 	public void startTimer() {
-	    screen.setTimer(new Timer(screen.getTimer(), e -> {
-
-			if(screen.getIsRecordedLevel()) { screen.getRp().update(); }
+		gameTimer.start();
+	}
+	
+	/*
+	 * plays the recording if its a recorded level
+	 * updates the screen visuals 
+	 * at the start of each tick allow the player to move
+	 */
+	private void update() {
+			if(screen.getIsRecordedLevel() && screen.getRecordingToPlay() != null) {
+				screen.getRp().update(); 
+				if (screen.getRecordingToPlay().getActions().getLast().getTick() < getTick()) {
+					gameTimer.stop();
+					JOptionPane.showMessageDialog(screen, "Recording finished\nPress to return");
+					MenuScreen m = new MenuScreen();
+					screen.dispose();
+				}
+			}
 			
-	    	if (screen.getController().getTime()) {
+	    	if (screen.getController().getTime()) { //check if the timer is running
+	    		
 	    		screen.getInventoryDisplay().updateInventory(screen.getInventory(), screen.getGame());
 	 
-	    		screen.tick++;
+	    		tick++;
 	    		screen.getMazeView().updateGame(screen.getGame());
 	    		screen.getMazeView().repaint();
-	    		screen.setMoved(false);
+	    		screen.getController().setMoved(false);
 	    		
-	    		if (screen.tick == 2 || screen.tick == 6 ) {
-    			for (Actor enemy : screen.getGame().getEnemies()) {
-    				enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
-    				if (enemy.getX() == screen.getGame().getChap().getX() && enemy.getY() == screen.getGame().getChap().getY()) {
-    					int choice = JOptionPane.showConfirmDialog(
-    						    null,
-    						    "Return to Menu?",
-    						    "You Died",
-    						    JOptionPane.YES_NO_OPTION,
-    						    JOptionPane.QUESTION_MESSAGE
-    						);
-    					if (choice == JOptionPane.YES_OPTION) {
-    						level.stopAmbient();
-    						MenuScreen m = new MenuScreen();
-    						screen.dispose();
-    						screen.getGameTimer().stop();
-    						screen.setCurrent(0);
-    					}
-    					if (choice == JOptionPane.NO_OPTION) {
-    						screen.getGameTimer().restart();
-        					screen.setCurrent(0);
-        					screen.newGame(level.changeLevel(level.getLevel()));
-    					}
-    				}
-    			}
+	    		//on the second and sixth tick move enemies
+	    		if (tick == 2 || tick == 6 ) {
+	    			updateEnemies();
 	    		}
-    			
-	    		if (screen.tick >= (1000/screen.getTimer())) { 
+    			//after 1 second worth of ticks reset tick to 0 and call updateTime()
+	    		if (tick >= (1000/timerSpeed)) { 
 	    			updateTime();
+	    			tick = 0;
 	    			}
 	    	}
-	    })); screen.getGameTimer().start();
 	}
-
-		//update time
-		public void updateTime() {
-			
-			if (level.game().isLevelComplete() && level.getLevel() == 2) {
-				VictoryScreen s = new VictoryScreen(screen.getGame(), screen.getRecorder());
-	        	screen.getGameTimer().stop();
-	        	screen.dispose();
-			} else if (level.game().isLevelComplete()) {
-				level.setLevel(level.getLevel() + 1);
-				screen.newGame(level.changeLevel(level.getLevel()));
-	        	screen.getGameTimer().restart();
-	        	screen.setCurrent(0);
-			}
-			screen.update();
-	        screen.getTimerLabel().setText("Level: "+ level.getLevel() + " " +"Time: " + (60 - screen.getCurrent()) + "s");
-	        
-	        if (screen.getCurrent() >= 60) { 
-	        	MenuScreen m = new MenuScreen(); 
-	        	screen.getGameTimer().stop(); 
-	        	screen.setCurrent(0);
-	        	screen.dispose(); 
-	        }
+	
+	/*
+	 * currentTime is how many seconds have passed
+	 * update screen visuals
+	 * if game has been going for a minute then run onDeath popup with reason
+	 * if the level is completed and its the final level then show victory screen
+	 * otherwise go to the next level
+	 */
+	public void updateTime() {
+		currentTime++;
+        screen.getTimerLabel().setText("Level: "+ level.getLevel() + " " +"Time: " + (60 - currentTime) + "s");
+        
+        if (currentTime >= 60) { 
+        	onDeath("Your time ran out");
+        	gameTimer.stop(); 
+            currentTime = 0;
+        	screen.dispose(); 
+        }
+        
+		if (level.game().isLevelComplete() && level.getLevel() == 2) {
+			VictoryScreen s = new VictoryScreen(g, screen.getRecorder(),screen);
+        	gameTimer.stop();
+        	screen.dispose();
+		} else if (level.game().isLevelComplete()) {
+			level.setLevel(level.getLevel() + 1);
+			screen.newGame(level.changeLevel(level.getLevel()));
+        	gameTimer.restart();
+        	currentTime = 0;
 		}
+	}
+	
+	/*
+	 * make the enemy chase the player,
+	 * if the enemy location == player location
+	 * then make the onDeath popup window show up
+	 */
+	private void updateEnemies() {
+		for (Enemy enemy : screen.getGame().getEnemies()) {
+			enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
+			if (enemy.getX() == screen.getGame().getChap().getX() && enemy.getY() == screen.getGame().getChap().getY()) {
+				int level = screen.getLevel().getLevel();
+				screen.getRecorder().clearCurrent(level);
+				onDeath("You Died");
+			}
+		}
+	}
+	
+	/**
+	 * create a popup showing that player lost
+	 * on yes then the level restarts
+	 * on no then it disposes the current level and returns to menu
+	 * @param reason, message on how the player lost
+	 */
+	private void onDeath(String reason) {
+		int choice = JOptionPane.showConfirmDialog(
+			    null,
+			    "Restart Level?",
+			    reason,
+			    JOptionPane.YES_NO_OPTION,
+			    JOptionPane.QUESTION_MESSAGE
+			);
+		if (choice == JOptionPane.NO_OPTION) {
+			MenuScreen m = new MenuScreen();
+			screen.dispose();
+			gameTimer.stop();
+			currentTime = 0;
+		}
+		if (choice == JOptionPane.YES_OPTION) {
+			gameTimer.restart();
+			currentTime = 0;
+			screen.newGame(level.changeLevel(level.getLevel()));
+		}
+	}
+		
+		//timer getters and setters
+		public void setTimer(Timer t) { this.gameTimer = t; }
+		public int getCurrent() { return currentTime; }
+		public void setCurrent(int num) { currentTime = num; }
+		public int getTimer() { return timerSpeed; }
+		public Timer getGameTimer() { return gameTimer; }
+		
+		public void updateTimer() {
+			tick = 0;
+			currentTime++;
+		}
+		
+		public void resetTimer() { 
+			currentTime = 0; 
+			tick = 0; 
+		}
+		
+		public void changeTimer(int num) {
+			timerSpeed += num;
+		}
+		
+		//return the tick 
+		public int getTick() {
+			if (screen.getLevel().getLevel() == 2) { return 6000 + (currentTime * 10) + tick; }
+			return (currentTime * 10) +tick; }
 
 
 }

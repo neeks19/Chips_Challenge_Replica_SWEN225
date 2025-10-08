@@ -24,7 +24,7 @@ public class InventoryDisplay {
 	        }
 
 	        int index = 0;
-
+	        
 	        //keys
 	        Map<Colour,Integer> keys = g.getChap().getInventory().getKeys();
 	        for (Map.Entry<Colour, Integer> key: keys.entrySet()) {

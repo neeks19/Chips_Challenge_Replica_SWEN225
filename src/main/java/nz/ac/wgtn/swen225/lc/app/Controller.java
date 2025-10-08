@@ -9,132 +9,39 @@ import javax.swing.JOptionPane;
 import java.awt.event.*;
 
 public class Controller implements KeyListener {
+	boolean hasMoved = false;
 	SoundManager s = new SoundManager();
 	private GameScreen screen;
 	private Recorder r;
 	private MazeView w;
 	private LevelHandler level;
+	private TimerLogic timerLogic;
+	private boolean isGamePaused = false;
+	private boolean isRecordingPlaying = false;
+	private boolean time = true;
 	
-	public Controller(GameScreen screen, MazeView w) {
-			this.screen = screen;
-			this.w = w;
-			this.r = screen.getRecorder();
-			this.level = screen.getLevel();
-	}
-
+	/**
+	 * controller creation for when the level is recorded
+	 * 
+	 * @param screen, used to send new game states to
+	 * @param w, used to create visuals for the game
+	 * @param isRecordedLevel, used to stop keys from being pressed during recording
+	 */
 	public Controller(GameScreen screen, MazeView w, Boolean isRecordedLevel) {
 		this.screen = screen;
 		this.w = w;
 		this.r = screen.getRecorder();
 		System.out.println(isRecordedLevel);
+		this.timerLogic = screen.getTimerLogic();
 		if(isRecordedLevel) {
 			w.repaint();
 		}
+		this.level = screen.getLevel();
 	}
-
-	public Controller() {}
-	private boolean isGamePaused = false;
-	private boolean isRecordingPlaying = false;
-	private boolean time = true;
-	public boolean getTime() { return time; }
-	public void keyTyped(KeyEvent e) {}
-	
-	/*
-	 * if a key is pressed perform an action based on the key
-	 * keys with 'ctrl' are not movement based actions
+	/**
+	 * method for recorder to use to replay games
+	 * @param keyCode is the action
 	 */
-	public void keyPressed(KeyEvent e) {
-		int keyCode = e.getKeyCode();
-		if (!screen.getIsRecordedLevel()) {
-			
-			if (!isGamePaused && !screen.moved()) {
-			screen.setMoved(true);
-			if (r.getCurrent().getActions().isEmpty()) { 
-				//TODO
-				//set GameScreens game object to be the state of the game at the first move
-			}
-			r.recordAction(keyCode, (screen.getUpdate()));
-				//movements for character
-		    if (keyCode == KeyEvent.VK_W) {
-		    	s.playMove();
-		        screen.getGame().getChap().move
-		        (Direction.UP,screen.getGame().getGameMaze());   
-		    }
-		    
-	        if (keyCode == KeyEvent.VK_A) {
-		    	s.playMove();
-		        screen.getGame().getChap().move(Direction.LEFT,screen.getGame().getGameMaze()); 
-		    }
-		    
-		    if (keyCode == KeyEvent.VK_D) {
-		    	s.playMove();
-		        screen.getGame().getChap().move(Direction.RIGHT,screen.getGame().getGameMaze());
-		    }
-		    
-	        if (keyCode == KeyEvent.VK_S) {
-	        	s.playMove();
-	            screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());
-	        }
-			}
-	        
-	    //redraw the screen
-	    w.repaint();
-	    	
-		    if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
-		    	r.stopRecording();
-		    	exit();
-		    }
-		    if (e.isControlDown() && keyCode == KeyEvent.VK_S) {
-		    	screen.save();
-		    }
-		    if (e.isControlDown() && keyCode == KeyEvent.VK_R) {
-		    	level.loadGame();
-		    }
-		    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
-		    	level.setLevel(1);
-		    	screen.getGameTimer().restart();
-		    	screen.setCurrent(0);
-		    	screen.newGame(level.changeLevel(level.getLevel()));
-		    }
-		    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
-		    	level.setLevel(2);
-		    	screen.getGameTimer().restart();
-		    	screen.setCurrent(0);
-		    	screen.newGame(level.changeLevel(level.getLevel()));
-		    }
-		}
-		
-		if (keyCode == KeyEvent.VK_SPACE) {
-			if (!isGamePaused) {
-	    		isGamePaused = true;
-	    		time = false;
-	    		JOptionPane.showMessageDialog(
-	    			    null,
-	    			    "Game Paused",
-	    			    "Press 'esc' to continue",
-	    			    JOptionPane.INFORMATION_MESSAGE
-	    			);
-
-	    		r.stopRecording();
-	    		
-			}
-		}
-		if (keyCode == KeyEvent.VK_ESCAPE) {
-			if (isGamePaused) {
-		    	isGamePaused = false;
-		    	time = true;
-		    	r.continueRecording();
-			}
-		}
-			
-		if (keyCode == KeyEvent.VK_J) {
-			isRecordingPlaying = true;
-			screen.resetTimer();
-		}
-		if (keyCode == KeyEvent.VK_O && isRecordingPlaying) {screen.changeTimer(screen.getTimer()/2); }
-		if (keyCode == KeyEvent.VK_P && isRecordingPlaying) {screen.changeTimer(screen.getTimer()*2); }
-	}
-	
 	public void playAction(int keyCode) {
 	        //move up
 	        if (keyCode == KeyEvent.VK_W) {
@@ -157,8 +64,129 @@ public class Controller implements KeyListener {
 	        	screen.getGame().getChap().move(Direction.DOWN,screen.getGame().getGameMaze());
 	        }
 	        
+	    w.repaint();
+	}
+	
+	
+	/**
+	 * controller creation for when the game is being played
+	 * @param screen, used to send new game states to
+	 * @param w, used to create visuals for the game
+	 */
+	public Controller(GameScreen screen, MazeView w) {
+			this.screen = screen;
+			this.w = w;
+			this.r = screen.getRecorder();
+			this.level = screen.getLevel();
+			this.timerLogic = screen.getTimerLogic();
+	}
+
+	/*
+	 * if a key is pressed perform an action based on the key
+	 * keys with 'ctrl' are not movement based actions
+	 */
+	public void keyPressed(KeyEvent e) {
+		int keyCode = e.getKeyCode();
+		if (!screen.getIsRecordedLevel()) {
+			//if game is playing and player has not moved this tick
+			if (!isGamePaused && !moved()) {
+				//player has moved and record the action
+		    	setMoved(true);
+		    	r.recordAction(keyCode, (timerLogic.getTick()));
+			
+		    	//movements, WASD keys for up, down, left, right
+		        if (keyCode == KeyEvent.VK_W) {
+		        	level.getSound().playMove();
+		            screen.getGame().getChap().move
+		            (Direction.UP,screen.getGame().getGameMaze());   
+		        }
+		    
+	            if (keyCode == KeyEvent.VK_A) {
+	            	level.getSound().playMove();
+		            screen.getGame().getChap().move
+		            (Direction.LEFT,screen.getGame().getGameMaze()); 
+		        }
+		    
+		        if (keyCode == KeyEvent.VK_D) {
+		        	level.getSound().playMove();
+		            screen.getGame().getChap().move
+		            (Direction.RIGHT,screen.getGame().getGameMaze());
+		        }
+		    
+	            if (keyCode == KeyEvent.VK_S) {
+	            	level.getSound().playMove();
+	                screen.getGame().getChap().move
+	                (Direction.DOWN,screen.getGame().getGameMaze());
+	            }
+	    	}
+			
+			 //pause the game and create a popup saying the game is paused
+		    if (keyCode == KeyEvent.VK_SPACE) {
+			    if (!isGamePaused) {
+	    		    isGamePaused = true;
+	    	    	time = false;
+	    	    	JOptionPane.showMessageDialog(
+	    	    		    null,
+	    	    		    "Game Paused",
+	    	    		    "Press 'esc' to continue",
+	    	     		    JOptionPane.INFORMATION_MESSAGE
+	    	    		);
+	    	    	r.stopRecording();
+			    }
+	    	}  
+		    //unpause the game if its paused
+	     	if (keyCode == KeyEvent.VK_ESCAPE) {
+			    if (isGamePaused) {
+		        	isGamePaused = false;
+		        	time = true;
+		        	r.continueRecording();
+			    }
+		    }
+	        
+	        //redraw the screen
 	        w.repaint();
+	        //if control is down its not a movement action
+	        if (e.isControlDown()) {
+	           nonMovement(keyCode, e);
+	        }
+		}   
+	}
+	
+	
+	/**
+	 * 
+	 * @param keyCode, the key that is pressed
+	 * @param e, the keyEvent to check if control is down
+	 */
+	public void nonMovement(int keyCode, KeyEvent e) { 
+		//quit game
+		if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
+	    	r.stopRecording();
+	    	exit();
 	    }
+		//save game
+	    if (e.isControlDown() && keyCode == KeyEvent.VK_S) {
+	    	level.save();
+	    }
+	    //load game
+	    if (e.isControlDown() && keyCode == KeyEvent.VK_R) {
+	    	level.loadGame();
+	    }
+	    //start level 1
+	    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
+	    	level.setLevel(1);
+	    	timerLogic.getGameTimer().restart();
+	    	timerLogic.setCurrent(0);
+	    	screen.newGame(level.changeLevel(level.getLevel()));
+	    }
+	    //start level 2
+	    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
+	    	level.setLevel(2);
+	    	timerLogic.getGameTimer().restart();
+	    	timerLogic.setCurrent(0);
+	    	screen.newGame(level.changeLevel(level.getLevel()));
+	    }
+	}
 	
 	public boolean isRecordingPlaying() {
 		return isRecordingPlaying;
@@ -167,6 +195,8 @@ public class Controller implements KeyListener {
 	public void setRecordingPlaying(boolean b) {
 		this.isRecordingPlaying = b;
 	}
+	public boolean getTime() { return time; }
+	public void keyTyped(KeyEvent e) {}
 	
 	public void keyReleased(KeyEvent e) {}
 	
@@ -175,5 +205,7 @@ public class Controller implements KeyListener {
 	}
 	
 	public void setTime(boolean b) { this.time = b; }
+	public boolean moved() { return hasMoved; }
+	public void setMoved(boolean b) { this.hasMoved = b; }
 	
 }

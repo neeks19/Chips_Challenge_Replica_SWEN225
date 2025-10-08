@@ -16,6 +16,7 @@ import com.google.gson.JsonParser;
 public class Recorder {
 	private Recording current;
 	private boolean isRecording;
+	private int level;
 	
 	public Recorder(){
 		isRecording = false;
@@ -81,6 +82,7 @@ public class Recorder {
 	private static Recording jsonToRecording(JsonObject json) {
 		Recording record = new Recording();
 		List<Action> actions = new ArrayList<>();
+		System.out.println(json);
 		record.setLevel(json.get("level").getAsInt());
 		
 		JsonArray jsonActions = json.getAsJsonArray("Actions");
