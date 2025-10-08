@@ -55,7 +55,7 @@ public class Load {
 			
 			JsonArray enemyObject = gameObject.getAsJsonArray("enemies");
 			
-			ArrayList<Enemy> enemies = parseEnemies(enemyObject);
+			ArrayList<Actor> enemies = parseEnemies(enemyObject);
 			
 			int chapX = chapObject.get("x").getAsInt();
             int chapY = chapObject.get("y").getAsInt();
@@ -63,7 +63,7 @@ public class Load {
             Inventory inv = new Gson().fromJson(chapInventory, Inventory.class);
             Maze maze = new Maze(grid, initialChipCount);
             Chap chap = new Chap(chapX, chapY, maze, inv);
-            Game game = new Game(maze, chap);
+            Game game = new Game(maze, chap, enemies);
             
 			DataStorage ds = new DataStorage();
 			ds.setGame(game);
@@ -99,13 +99,13 @@ public class Load {
 	/*
 	 * Parses an array list in the JSON file then returns it
 	 */
-	public static ArrayList<Enemy> parseEnemies(JsonArray enemyArray) {
+	public static ArrayList<Actor> parseEnemies(JsonArray enemyArray) {
 		if (enemyArray == null) {
 			return null;
 		}
 		
 		int rows = enemyArray.size();
-		ArrayList<Enemy> enemies = new ArrayList<>();
+		ArrayList<Actor> enemies = new ArrayList<>();
 		for (int row = 0; row < rows; row++) {
 			JsonObject enemyObject = enemyArray.get(row).getAsJsonObject();
 			Enemy enemy = new Gson().fromJson(enemyObject, Enemy.class);
