@@ -6,6 +6,7 @@ import javax.swing.Timer;
 import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Game;
 
+
 public class TimerLogic {
     private Timer gameTimer;
     private int tick = 0;

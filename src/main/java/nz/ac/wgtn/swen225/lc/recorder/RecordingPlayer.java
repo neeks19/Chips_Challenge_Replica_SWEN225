@@ -50,26 +50,26 @@ public class RecordingPlayer {
 	}
 	
 	public void speedUp() {
-		Timer timer = gs.getGameTimer();
+		Timer timer = timerLogic.getGameTimer();
 		int currentDelay = timer.getDelay();
 		int newDelay = Math.max(30, currentDelay / 2);
 		timer.setDelay(newDelay);
 	}
 	
 	public void slowDown(){
-		Timer timer = gs.getGameTimer();
+		Timer timer = timerLogic.getGameTimer();
 		int currentDelay = timer.getDelay();
 		int newDelay = Math.min(1000, currentDelay * 2);
 		timer.setDelay(newDelay);
 	}
 	
 	public void pause() {
-		Timer timer = gs.getGameTimer();
+		Timer timer = timerLogic.getGameTimer();
 		timer.stop();
 	}
 	
 	public void play() {
-		Timer timer = gs.getGameTimer();
+		Timer timer = timerLogic.getGameTimer();
 		timer.start();
 	}
 	
