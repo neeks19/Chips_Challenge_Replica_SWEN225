@@ -4,6 +4,7 @@ import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
 import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Game;
 
 public class TimerLogic {
     private Timer gameTimer;
@@ -36,10 +37,11 @@ public class TimerLogic {
 	private void update() {
 			if(screen.getIsRecordedLevel() && screen.getRecordingToPlay() != null) {
 				screen.getRp().update(); 
+				System.out.println(getTick());
 				if (screen.getRecordingToPlay().getActions().getLast().getTick() < getTick()) {
 					gameTimer.stop();
 					JOptionPane.showMessageDialog(screen, "Recording finished\nPress to return");
-					MenuScreen m = new MenuScreen();
+					new MenuScreen();
 					screen.dispose();
 				}
 			}
@@ -101,7 +103,7 @@ public class TimerLogic {
 	 * then make the onDeath popup window show up
 	 */
 	private void updateEnemies() {
-		for (Enemy enemy : screen.getGame().getEnemies()) {
+		for (Actor enemy : screen.getGame().getEnemies()) {
 			enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
 			if (enemy.getX() == screen.getGame().getChap().getX() && enemy.getY() == screen.getGame().getChap().getY()) {
 				int level = screen.getLevel().getLevel();
@@ -126,7 +128,8 @@ public class TimerLogic {
 			    JOptionPane.QUESTION_MESSAGE
 			);
 		if (choice == JOptionPane.NO_OPTION) {
-			MenuScreen m = new MenuScreen();
+			level.stopAmbient();
+			new MenuScreen();
 			screen.dispose();
 			gameTimer.stop();
 			currentTime = 0;

@@ -174,17 +174,22 @@ public class Controller implements KeyListener {
 	    }
 	    //start level 1
 	    if (e.isControlDown() && keyCode == KeyEvent.VK_1) {
+	    	screen.getRecorder().clearCurrent(2);
 	    	level.setLevel(1);
 	    	timerLogic.getGameTimer().restart();
 	    	timerLogic.setCurrent(0);
+	    	timerLogic.resetTimer();
 	    	screen.newGame(level.changeLevel(level.getLevel()));
+	    	screen.getTimer().restart();
 	    }
 	    //start level 2
 	    if (e.isControlDown() && keyCode == KeyEvent.VK_2) {
+	    	screen.getRecorder().clearCurrent(2);
 	    	level.setLevel(2);
 	    	timerLogic.getGameTimer().restart();
-	    	timerLogic.setCurrent(0);
+	    	timerLogic.resetTimer();
 	    	screen.newGame(level.changeLevel(level.getLevel()));
+	    	screen.getTimer().restart();
 	    }
 	}
 	
