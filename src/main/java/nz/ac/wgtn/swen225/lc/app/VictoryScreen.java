@@ -10,15 +10,15 @@ import nz.ac.wgtn.swen225.lc.persistence.Save;
 import nz.ac.wgtn.swen225.lc.recorder.*;
 
 public class VictoryScreen extends JFrame {
-	LevelHandler levelHandler = new LevelHandler();
+	LevelHandler levelHandler;
     Dimension buttonSize = new Dimension(200, 50);
     Game g;
     Recorder r;
+    Save s = new Save();
 
-    public VictoryScreen(Game g, Recorder r) {
+    public VictoryScreen(Game g, Recorder r, GameScreen s) {
     	this.r = r;
-    	this.g = g;
-    	
+    	this.g = g; 
     	setFocusable(true);
     	requestFocusInWindow();
 
@@ -42,7 +42,7 @@ public class VictoryScreen extends JFrame {
         JButton saveRecBtn = createButton("Save Recording");
         panel.add(saveRecBtn);
         
-        saveRecBtn.addActionListener(e -> menuScreen());
+        saveRecBtn.addActionListener(e -> s.getRecorder().saveRecordingToFile());
         menuBtn.addActionListener(e -> menuScreen());
         
         //Add panel to window
@@ -51,13 +51,12 @@ public class VictoryScreen extends JFrame {
     }
     
     public void menuScreen() {
-    	MenuScreen m = new MenuScreen();
+    	new MenuScreen();
     	this.dispose();
     }
     
     private JButton createButton(String text) {
         JButton btn = new JButton(text);
-        
         btn.setFocusPainted(false);
         btn.setPreferredSize(new Dimension(200,100));
         btn.setFont(new Font("Arial", Font.BOLD, 18));

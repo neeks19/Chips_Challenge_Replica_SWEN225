@@ -11,6 +11,10 @@ public class MenuScreen extends JFrame {
 	LevelHandler levelHandler = new LevelHandler();
     Dimension buttonSize = new Dimension(200, 50);
 
+    /**
+     * create window for the menu
+     * window contains game name, start, load, loadRecording and quit buttons
+     */
     public MenuScreen() {
     	
     	setFocusable(true);
@@ -18,7 +22,7 @@ public class MenuScreen extends JFrame {
 
     	//Generate application window
         setTitle("Chip's Challenge");
-        setSize(800, 600);
+        setSize(1200, 800);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         //Create panel 1 column 20 px apart
@@ -36,17 +40,19 @@ public class MenuScreen extends JFrame {
         //Add load game button to panel
         JButton loadBtn = createButton("Load Game");
         
-        //Add quit button
-        JButton quitBtn = createButton("Quit");
-        
         //Add record button
         JButton loadRecBtn = createButton("Load Recording");
         
+        //Add quit button
+        JButton quitBtn = createButton("Quit");
+        
+        //when button is pressed do the buttons method
         startBtn.addActionListener(e -> startLevel() );
         loadBtn.addActionListener(e -> loadGame());
-        quitBtn.addActionListener(e -> exit());
         loadRecBtn.addActionListener(e -> loadRecording());
+        quitBtn.addActionListener(e -> exit());
         
+        //add the buttons to the panel
         panel.add(startBtn);
         panel.add(loadBtn);
         panel.add(loadRecBtn);
@@ -57,7 +63,11 @@ public class MenuScreen extends JFrame {
         setVisible(true);
     }
     
-    
+    /**
+     * generate buttons that are more visually appealing
+     * @param text is what the button says
+     * @return
+     */
     private JButton createButton(String text) {
         JButton btn = new JButton(text);
         btn.setPreferredSize(buttonSize);
@@ -68,18 +78,22 @@ public class MenuScreen extends JFrame {
         btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         return btn;
     }
+    
+    //delete this window and start recorded level
     public void loadRecording() {
     	this.dispose();
     	levelHandler.startRecordedLevel();
     }
-
+    //delete this window and start level
     public void startLevel() {
     	levelHandler.startLevel();
     	this.dispose();
     }
+    //delete this window and start level
     public void loadGame() {
     	this.dispose();
     	levelHandler.loadGame();
     }
+    //quit the entire program
     public void exit() {LevelHandler.exit();}
 }
