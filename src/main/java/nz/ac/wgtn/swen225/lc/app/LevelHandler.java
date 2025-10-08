@@ -54,14 +54,14 @@ public class LevelHandler {
 	public void startRecordedLevel() {
 		isARecording = true;
 		Recording record = Recorder.loadRecordingFromFile();
-		int level = record.getLevel();
 		DataStorage d;
+		this.level = record.getLevel();
 		d = l.load("src/main/resources/levels/level" + (level) + ".json");
 		Recorder r = new Recorder();
 		r.setCurrent(record);
 		setGame(d.getGame());
 		attachSoundToGame(game());
-		new GameScreen(game(), this, isARecording, record);
+		GameScreen s = new GameScreen(game(), this, isARecording, record);
 		isARecording = false;
 	}
 	

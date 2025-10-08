@@ -15,6 +15,7 @@ public class TreasureTile extends Tile{
 		if(actor instanceof Chap chap) {
 			chap.getInventory().addChip();
 			SoundEventListener listener = chap.getMaze().getSoundEventListener();
+
 			if(listener != null) listener.playPickup();
 			maze.setTile(x, y, new FreeTile());
 		}

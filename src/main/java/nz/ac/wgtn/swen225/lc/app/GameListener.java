@@ -61,5 +61,11 @@ public class GameListener implements ActionListener {
             level.startRecordedLevel();
             screen.dispose();
         }
+        
+        else if (src == screen.menuButton) {
+        	new MenuScreen();
+        	gameTimer.stop();
+        	screen.dispose();
+        }
     }
 }

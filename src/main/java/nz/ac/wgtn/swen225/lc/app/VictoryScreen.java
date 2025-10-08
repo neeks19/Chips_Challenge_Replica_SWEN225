@@ -51,7 +51,7 @@ public class VictoryScreen extends JFrame {
     }
     
     public void menuScreen() {
-    	MenuScreen m = new MenuScreen();
+    	new MenuScreen();
     	this.dispose();
     }
     

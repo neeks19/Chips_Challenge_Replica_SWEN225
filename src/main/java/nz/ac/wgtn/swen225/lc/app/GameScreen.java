@@ -23,7 +23,7 @@ public class GameScreen extends JFrame {
 	private JPanel inventory;
 	private InventoryDisplay inventoryDisplay = new InventoryDisplay();
 	
-	private JPanel rightPanel;
+	private JPanel rightPanel, bottomPanel;
 	
 	//time items
 	private TimerLogic timerLogic;
@@ -33,7 +33,7 @@ public class GameScreen extends JFrame {
 	private RecordingPlayer rp;
 	private Recording recordingToPlay;
 	boolean isRecordedLevel;
-	public JButton saveRecordButton, loadRecordButton, recordPause, recordPlay, slowDown, speedUp;
+	public JButton saveRecordButton, loadRecordButton, recordPause, recordPlay, slowDown, speedUp, menuButton;
 	private JPanel speed;
 	
 	//save and load buttons
@@ -83,8 +83,10 @@ public class GameScreen extends JFrame {
 	 */
 	public void create() {
 		
+		getRecorder().clearCurrent(1);
+		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	    setSize(1500,1000);
+	    setSize(1200,800);
 	    setLayout(new BorderLayout());
 	    
 	    r.startRecording(level.getLevel());
@@ -123,12 +125,16 @@ public class GameScreen extends JFrame {
 	    if (!getIsRecordedLevel()) { playLevel();}
 	    else { recordedLevel(); }
 	    
+	    bottomPanel = new JPanel(new GridLayout(1,6,1,1));
+	    bottomPanel.setPreferredSize(new Dimension(0, 200));
+	    
 	    //create inventory
 	    inventory = createInventory();
-	    rightPanel.add(inventory);
+	    bottomPanel.add(inventory);
 	    
 	    //add rightPanel to screen
 	    add(rightPanel, BorderLayout.EAST);
+	    add(bottomPanel,BorderLayout.SOUTH);
 	}
 	
 	/**
@@ -160,10 +166,13 @@ public class GameScreen extends JFrame {
 	    saveGameButton = createButton("Save game");
 	    loadGameButton = createButton("Load game");
 	    
+	    menuButton = createButton("Menu");
+	    
 	    rightPanel.add(saveRecordButton);
 	    rightPanel.add(loadRecordButton);
 	    rightPanel.add(saveGameButton);
 	    rightPanel.add(loadGameButton);
+	    rightPanel.add(menuButton);
 	}
 	
 	/**
