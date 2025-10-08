@@ -1,5 +1,7 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
@@ -21,7 +23,7 @@ public class GameTest {
 		Maze m = new Maze(layout,1);
 		Inventory i = new Inventory();
 		Chap c = new Chap(1,1, m, i);
-		Game g = new Game(m, c);
+		Game g = new Game(m, c, List.of());
 		System.out.println(g);
 	}
 

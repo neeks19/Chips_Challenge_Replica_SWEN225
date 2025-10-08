@@ -14,11 +14,11 @@ public class Game {
     	this.enemies = List.of(new Enemy(5,7));
     }
     //Use this constructor
-    public Game(Maze maze, Chap chap) {
+    public Game(Maze maze, Chap chap, List<Actor> enemies) {
     	maze.checkBounds(chap.getX(), chap.getY());
     	this.maze = maze;
     	this.chap = chap;
-    	this.enemies = List.of(new Enemy(5,7));
+    	this.enemies = enemies;
     }
     
     public void setSoundEventListener(SoundEventListener listener) {
