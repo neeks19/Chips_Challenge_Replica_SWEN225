@@ -8,102 +8,123 @@ import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Set;
 
-public class Enemy extends Actor{
+/**
+ * Enemy actor that uses A* algorithm to follow player in game maze
+ */
+public class Enemy extends Actor {
 
-	public Enemy(int x, int y) {
-		super(x, y);
-	}
+  /**
+   * Generate enemy actor
+   * @param x specific x position in maze
+   * @param y specific y position in maze
+   */
+  public Enemy(int x, int y) {
+    super(x, y);
+  }
 
-	/**
-	 * Implements A* algorithm to follow/chase player in maze
-	 * @param chap
-	 * @param maze
-	 */
-	@Override
-	public void chasePlayer(Chap chap, Maze maze) {
-	    List<Node> path = findPathToPlayer(maze, chap);
-	    if (path != null && path.size() > 1) {
-	        Node nextStep = path.get(1);
+  /**
+   * Implements A* algorithm to follow/chase player in maze
+   * @param chap Player actor to target
+   * @param maze Specific game maze
+   */
+  @Override
+  public void chasePlayer(Chap chap, Maze maze) {
+    List<Node> path = findPathToPlayer(maze, chap);
+    if (path != null && path.size() > 1) {
+      Node nextStep = path.get(1);
 
-	        int dx = nextStep.x - getX();
-	        int dy = nextStep.y - getY();
+      int dx = nextStep.x - getX();
+      int dy = nextStep.y - getY();
 
-	        Direction dir = Direction.fromDelta(dx, dy);
-	        move(dir, maze);
-	    }
-	}
-	
-	private List<Node> findPathToPlayer(Maze maze, Chap chap) {
-	    int startX = getX();
-	    int startY = getY();
-	    int goalX = chap.getX();
-	    int goalY = chap.getY();
+      Direction dir = Direction.fromDelta(dx, dy);
+      move(dir, maze);
+    }
+  }
 
-	    PriorityQueue<Node> open = new PriorityQueue<>();
-	    Set<Node> closed = new HashSet<>();
+  //A* algorithm for enemy behavior 
+  private List<Node> findPathToPlayer(Maze maze, Chap chap) {
+    int startX = getX();
+    int startY = getY();
+    int goalX = chap.getX();
+    int goalY = chap.getY();
 
-	    open.add(new Node(startX, startY, null, 0, heuristic(startX, startY, goalX, goalY)));
+    PriorityQueue<Node> open = new PriorityQueue<>();
+    Set<Node> closed = new HashSet<>();
 
-	    while (!open.isEmpty()) {
-	        Node current = open.poll();
+    open.add(new Node(startX, startY, null, 0, heuristic(startX, startY, goalX, goalY)));
 
-	        if (current.x == goalX && current.y == goalY) {
-	            List<Node> path = new ArrayList<>();
-	            while (current != null) {
-	                path.add(current);
-	                current = current.parent;
-	            }
-	            Collections.reverse(path);
-	            return path;
-	        }
+    while (!open.isEmpty()) {
+      Node current = open.poll();
 
-	        closed.add(current);
+      if (current.x == goalX && current.y == goalY) {
+        List<Node> path = new ArrayList<>();
+        while (current != null) {
+          path.add(current);
+          current = current.parent;
+        }
+        Collections.reverse(path);
+        return path;
+      }
 
-	        for (int[] dir : new int[][] {{1,0},{-1,0},{0,1},{0,-1}}) {
-	            int nx = current.x + dir[0];
-	            int ny = current.y + dir[1];
+      closed.add(current);
 
-	            maze.checkBounds(nx, ny);
-	            if (!maze.getTile(nx, ny).isWalkable(this)) continue;
+      for (int[] dir : new int[][] { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) {
+        int nx = current.x + dir[0];
+        int ny = current.y + dir[1];
 
-	            Node neighbor = new Node(nx, ny, current, current.g + 1, heuristic(nx, ny, goalX, goalY));
-	            if (closed.contains(neighbor)) continue;
+        maze.checkBounds(nx, ny);
+        if (!maze.getTile(nx, ny).isWalkable(this))
+          continue;
 
-	            boolean better = true;
-	            for (Node n : open) {
-	                if (n.equals(neighbor) && n.f() <= neighbor.f()) {
-	                    better = false;
-	                    break;
-	                }
-	            }
-	            if (better) open.add(neighbor);
-	        }
-	    }
+        Node neighbor = new Node(nx, ny, current, current.g + 1, heuristic(nx, ny, goalX, goalY));
+        if (closed.contains(neighbor))
+          continue;
 
-	    return null; // no path found
-	}
+        boolean better = true;
+        for (Node n : open) {
+          if (n.equals(neighbor) && n.f() <= neighbor.f()) {
+            better = false;
+            break;
+          }
+        }
+        if (better)
+          open.add(neighbor);
+      }
+    }
 
-	private int heuristic(int x1, int y1, int x2, int y2) {
-	    return Math.abs(x1 - x2) + Math.abs(y1 - y2);
-	}
+    return null; // no path found
+  }
 
-	// Node class for A*
-	private static record Node(int x, int y, Node parent, int g, int h) implements Comparable<Node>{
-		int f() { return g + h; }
+  private int heuristic(int x1, int y1, int x2, int y2) {
+    return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+  }
 
-	    @Override
-	    public int compareTo(Node o) { return Integer.compare(this.f(), o.f()); }
+  // Node class for A*
+  private static record Node(int x, int y, Node parent, int g, int h) implements Comparable<Node> {
+    int f() {
+      return g + h;
+    }
 
-	    @Override
-	    public boolean equals(Object o) {
-	        if (!(o instanceof Node n)) return false;
-	        return this.x == n.x && this.y == n.y;
-	    }
+    @Override
+    public int compareTo(Node o) {
+      return Integer.compare(this.f(), o.f());
+    }
 
-	    @Override
-	    public int hashCode() { return Objects.hash(x, y); }
-	}
-	
-	public String toString() {return "Enemy[x="+getX()+",y="+getY()+"]";}
+    @Override
+    public boolean equals(Object o) {
+      if (!(o instanceof Node n))
+        return false;
+      return this.x == n.x && this.y == n.y;
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hash(x, y);
+    }
+  }
+
+  public String toString() {
+    return "Enemy[x=" + getX() + ",y=" + getY() + "]";
+  }
 
 }
