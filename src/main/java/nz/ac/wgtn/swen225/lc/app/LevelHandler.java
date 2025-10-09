@@ -132,7 +132,7 @@ public class LevelHandler {
   }
 
   public void save() {
-    s.save(g);
+    s.selectSave(g);
   }
 
   public Game game() {
