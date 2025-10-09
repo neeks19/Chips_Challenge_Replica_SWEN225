@@ -1,18 +1,23 @@
 package nz.ac.wgtn.swen225.lc.renderer;
 
-import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.image.BufferedImage;
+
+import javax.swing.JPanel;
+
+import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Game;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
-import javax.swing.*;
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
 public class MazeView extends JPanel {
  private static final int FOCUS_SIZE = 11;
