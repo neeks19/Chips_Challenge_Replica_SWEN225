@@ -217,4 +217,15 @@ public class TimerLogic {
     return (currentTime * 10) + tick;
   }
 
+  public void incrementTick() {
+    tick++;
+    if (tick >= (1000/timerSpeed)) {
+      updateTime();
+      tick = 0;
+	}
+  }
+  
+  public void setTick(int tick) {
+    this.tick = tick;
+  }
 }

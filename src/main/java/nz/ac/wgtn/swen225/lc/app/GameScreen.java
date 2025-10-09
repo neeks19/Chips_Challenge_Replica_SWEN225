@@ -75,13 +75,15 @@ public class GameScreen extends JFrame {
     this.g = g;
     this.level = level;
     this.isRecordedLevel = isRecordedLevel;
-    this.c = new Controller(this, mazeView, isRecordedLevel);
     this.recordingToPlay = record;
     this.timerLogic = new TimerLogic(this);
-    this.actions = new GameListener(this, r, level);
+    this.c = new Controller(this, mazeView, isRecordedLevel);
     this.rp = new RecordingPlayer(this);
-    this.rp.playRecording(record);
+    this.actions = new GameListener(this, r, level, rp);
+    
     create();
+   
+    this.rp.playRecording(record);
   }
 
   /**

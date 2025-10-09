@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.Timer;
 import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+import nz.ac.wgtn.swen225.lc.recorder.RecordingPlayer;
 import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 
 /**
@@ -13,6 +14,7 @@ public class GameListener implements ActionListener {
   private GameScreen screen;
   private Recorder recorder;
   private LevelHandler level;
+  private RecordingPlayer rp;
 
   /**
    * GameListener constructor.
@@ -26,6 +28,21 @@ public class GameListener implements ActionListener {
     this.recorder = recorder;
     this.level = level;
   }
+  
+  /**
+   * 
+   * @param screen, the GameScreen / visuals of game
+   * @param recorder, for recording buttons
+   * @param level, for save and load buttons
+   * @param rp, for playing recorder
+   */
+  public GameListener(GameScreen screen, Recorder recorder, LevelHandler level, RecordingPlayer rp) {
+    this.screen = screen;
+    this.recorder = recorder;
+    this.level = level;
+    this.rp = rp;
+  }
+
 
   @Override
   public void actionPerformed(ActionEvent e) {
@@ -58,12 +75,33 @@ public class GameListener implements ActionListener {
       // if loadRecording was pressed, stop timer, load recording, delete this screen
       gameTimer.stop();
       level.startRecordedLevel();
-      
+    
     } else if (src == screen.back) {
-      
+      //moves backwards in the recording
+      rp.stepBackward();
+    	
     } else if (src == screen.forward) {
+      //plays next action in recording
+      rp.stepForward();
+      
+    }else if (src == screen.recordPause) {
+      //if pause is pressed recording is paused
+      rp.pause();
+      
+    }else if (src == screen.recordPlay) {
+      //if play is pressed recording will play
+      rp.play();
+      
+    }else if (src == screen.slowDown) {
+      //if slowdown is pressed recording will slow down
+      rp.slowDown();
+      
+    }else if (src == screen.speedUp) {
+      //if speedup is press recording will speed up
+      rp.speedUp();
       
     }
+
     
     else if (src == screen.menuButton) {
       new MenuScreen();
