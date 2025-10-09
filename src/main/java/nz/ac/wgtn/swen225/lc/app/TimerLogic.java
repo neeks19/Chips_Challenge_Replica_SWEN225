@@ -4,6 +4,7 @@ import javax.swing.JOptionPane;
 import javax.swing.Timer;
 import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.SoundEventListener;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
 
 /**
@@ -124,6 +125,7 @@ public class TimerLogic {
       screen.dispose();
       level.stopAmbient();
     } else if (level.game().isLevelComplete()) {
+      level.getSound().playWin();
       level.stopAmbient();
       level.setLevel(level.getLevel() + 1);
       screen.newGame(level.changeLevel(level.getLevel()));
@@ -142,6 +144,7 @@ public class TimerLogic {
       enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
       if (enemy.getX() == screen.getGame().getChap().getX()
           && enemy.getY() == screen.getGame().getChap().getY()) {
+        level.getSound().playStung();
         int level = screen.getLevel().getLevel();
         screen.getRecorder().clearCurrent(level);
         onDeath("You Died");
