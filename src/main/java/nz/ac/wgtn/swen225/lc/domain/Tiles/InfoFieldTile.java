@@ -23,7 +23,7 @@ public class InfoFieldTile extends Tile {
   @Override
   public void interact(Actor actor, Maze maze, int x, int y) {
     if (actor instanceof Chap) {
-      System.out.println(info);
+      getInfo();
     }
   }
 

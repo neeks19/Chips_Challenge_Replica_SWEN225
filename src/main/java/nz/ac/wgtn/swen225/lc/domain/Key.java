@@ -3,27 +3,16 @@ package nz.ac.wgtn.swen225.lc.domain;
 /**
  * Key entity used for unlocking doors in game
  */
-public class Key extends Entity {
-  private Colour colour;
+public record Key(Colour colour) implements Entity {
+  private static final String NAME = "Key";
 
-  /**
-   * Create new key with specified colour
-   * @param colour Specific colour, Colour.red, green, blue, yellow
-   */
-  public Key(Colour colour) {
-    super("Key");
-    this.colour = colour;
+  @Override
+  public String getName() {
+      return NAME;
   }
 
-  /**
-   * Get colour of key
-   * @return Colour key colour
-   */
-  public Colour getColour() {
-    return colour;
-  }
-
+  @Override
   public String toString() {
-    return "Key[" + colour + "]";
+      return "Key[" + colour + "]";
   }
 }

@@ -16,7 +16,7 @@ public class Inventory {
    * @param key
    */
   public void addKey(Key key) {
-    keys.merge(key.getColour(), 1, Integer::sum);
+    keys.merge(key.colour(), 1, Integer::sum);
   }
 
   /**

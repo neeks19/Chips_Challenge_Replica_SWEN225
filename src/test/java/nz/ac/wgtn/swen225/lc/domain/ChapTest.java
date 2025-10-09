@@ -12,6 +12,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
+
 public class ChapTest {
 
   Tile[][] layout = { { new WallTile(), new TreasureTile(), new TreasureTile() },

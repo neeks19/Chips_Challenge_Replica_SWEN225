@@ -1,6 +1,7 @@
 package nz.ac.wgtn.swen225.lc.domain.Tiles;
 
 import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Maze;
 
 /**
@@ -11,15 +12,24 @@ public class ExitTile extends Tile {
   /**
    * Creates new exit tile, and is walkable by actors
    */
+  private boolean isLevelFinished;
+  
   public ExitTile() {
     super(true);
+    this.isLevelFinished = false;
   }
 
   @Override
   public void interact(Actor actor, Maze maze, int x, int y) {
-    System.out.println("Level Finished!");
+    if(actor instanceof Chap chap) {
+      isLevelFinished = true;
+    }
   }
 
+  public boolean isLevelFinished() {
+    return isLevelFinished;
+  }
+  
   @Override
   public boolean isExit() {
     return true;

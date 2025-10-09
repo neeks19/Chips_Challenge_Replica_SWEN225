@@ -107,11 +107,11 @@ public abstract class Actor {
     Tile tile = m.getTile(newX, newY);
 
     if (!tile.isWalkable(this)) {
-      System.out.printf("Move blocked: %s at (%d,%d)%n", tile.getClass().getSimpleName(), newX, newY);
+      //System.out.printf("Move blocked: %s at (%d,%d)%n", tile.getClass().getSimpleName(), newX, newY);
       return false;
     }
     setPos(newX, newY);
-    System.out.printf("%s moved to (%d,%d)%n", getClass().getSimpleName(), getX(), getY());
+    //System.out.printf("%s moved to (%d,%d)%n", getClass().getSimpleName(), getX(), getY());
     tile.interact(this, m, newX, newY);
     return true;
   }

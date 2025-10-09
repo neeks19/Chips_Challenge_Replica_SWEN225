@@ -8,6 +8,6 @@ public class KeyTest {
   void key() {
     Key k = new Key(Colour.red);
     System.out.println(k);
-    System.out.println(k.getColour());
+    System.out.println(k.colour());
   }
 }
