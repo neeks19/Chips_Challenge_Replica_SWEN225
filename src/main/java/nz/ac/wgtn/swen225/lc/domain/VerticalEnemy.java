@@ -5,6 +5,7 @@ package nz.ac.wgtn.swen225.lc.domain;
  */
 public class VerticalEnemy extends Actor {
 
+  private Maze maze;
   private boolean movingDown = true;
 
   /**
@@ -12,8 +13,10 @@ public class VerticalEnemy extends Actor {
    * @param x X position
    * @param y Y position
    */
-  public VerticalEnemy(int x, int y) {
+  public VerticalEnemy(int x, int y, Maze maze) {
     super(x, y);
+    maze.checkBounds(x, y);
+    this.maze=maze;
   }
 
   @Override

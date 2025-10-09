@@ -44,7 +44,7 @@ public class TilesTest {
   Maze m = new Maze(layout, 2);
   Inventory i = new Inventory();
   Chap c = new Chap(1, 1, m, i);
-  Enemy e = new Enemy(1,1);
+  Enemy e = new Enemy(1,1,m);
   ManualListener listener = new ManualListener(new ArrayList<>());
   SoundEventListener nullListener = null;
   @Test

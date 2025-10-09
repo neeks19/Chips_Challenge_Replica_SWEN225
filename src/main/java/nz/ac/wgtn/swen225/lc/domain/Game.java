@@ -9,7 +9,6 @@ public class Game {
   private Maze maze;
   private Chap chap;
   private List<Actor> enemies;
-  private SoundEventListener soundListener;
 
   /**
    * Creates default game with predefined maze layout, player position, enemies and enemy positions
@@ -17,7 +16,7 @@ public class Game {
   public Game() {
     this.maze = new Maze(9, 9, 10);
     this.chap = new Chap(2, 3, maze, new Inventory());
-    this.enemies = List.of(new Enemy(5, 7));
+    this.enemies = List.of(new Enemy(5, 7, maze));
   }
 
   /**
@@ -29,25 +28,10 @@ public class Game {
   // Use this constructor
   public Game(Maze maze, Chap chap, List<Actor> enemies) {
     maze.checkBounds(chap.getX(), chap.getY());
+    enemies.forEach(e->maze.checkBounds(e.getX(), e.getY()));
     this.maze = maze;
     this.chap = chap;
     this.enemies = enemies;
-  }
-
-  /**
-   * Used to attach specific sound event listener to game
-   * @param listener Sound event listener 
-   */
-  public void setSoundEventListener(SoundEventListener listener) {
-    this.soundListener = listener;
-  }
-
-  /**
-   * Retrieve sound listener to call specific sounds
-   * @return SoundEventListener Sound listener
-   */
-  public SoundEventListener getSoundListener() {
-    return soundListener;
   }
 
   /**

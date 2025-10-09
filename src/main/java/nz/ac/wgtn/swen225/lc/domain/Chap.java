@@ -16,6 +16,7 @@ public class Chap extends Actor {
    */
   public Chap(int x, int y, Maze maze, Inventory inventory) {
     super(x, y);
+    maze.checkBounds(x, y);
     this.maze = maze;
     this.inventory = inventory;
   }

@@ -24,5 +24,10 @@ public class GameTest {
     Game g = new Game(m, c, List.of());
     System.out.println(g);
   }
+  
+  @Test
+  void invalidGame() {
+    
+  }
 
 }

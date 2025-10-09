@@ -1,7 +1,5 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
-import java.util.List;
-
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -29,10 +27,8 @@ public class ChapTest {
   void createIllegalChapPosition() {
     Maze m = new Maze(layout, 2);
     Inventory i = new Inventory();
-    Chap c = new Chap(5, 5, m, i);
-    Assertions.assertThrows(IllegalArgumentException.class, () -> new Game(m, c, List.of()));
-    Chap c2 = new Chap(-1, -1, m, i);
-    Assertions.assertThrows(IllegalArgumentException.class, () -> new Game(m, c2, List.of()));
+    Assertions.assertThrows(IllegalArgumentException.class, () -> new Chap(5, 5, m, i));
+    Assertions.assertThrows(IllegalArgumentException.class, () -> new Chap(-1, -1, m, i));
   }
 
   @Test

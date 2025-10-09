@@ -23,4 +23,8 @@ public class HorizontalEnemy extends Actor {
       movingRight = !movingRight;
     }
   }
+  
+  public boolean isMovingRight() {
+    return movingRight;
+  }
 }
