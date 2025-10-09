@@ -2,25 +2,30 @@
   "game": {
     "maze": {
       "grid": [
-        [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ],
-        [ "WallTile", "TreasureTile", "TreasureTile", "TreasureTile", "TreasureTile", "TreasureTile", "TreasureTile", "FreeTile", "WallTile" ],
-        [ "WallTile", "FreeTile", "KeyTile[Key[red]]", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile" ],
-        [ "WallTile", "TreasureTile", "FreeTile", "LockedDoorTile[red]", "FreeTile", "TreasureTile", "TreasureTile", "FreeTile", "WallTile" ],
-        [ "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile" ],
-        [ "WallTile", "FreeTile", "FreeTile", "KeyTile[Key[blue]]", "TreasureTile", "TreasureTile", "FreeTile", "WallTile", "WallTile" ],
-        [ "WallTile", "FreeTile", "FreeTile", "TreasureTile", "FreeTile", "TreasureTile", "FreeTile", "ExitLockTile", "WallTile" ],
-        [ "WallTile", "FreeTile", "FreeTile", "FreeTile", "LockedDoorTile[blue]", "FreeTile", "WallTile", "ExitTile", "WallTile" ],
-        [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ]
+        [ "FreeTile", "FreeTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "FreeTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "FreeTile", "FreeTile" ],
+        [ "FreeTile", "FreeTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "WallTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "FreeTile" ],
+        [ "FreeTile", "FreeTile", "WallTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile", "ExitTile", "WallTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile", "FreeTile", "FreeTile" ],
+        [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "LockedDoorTile[green]", "WallTile", "ExitLockTile", "WallTile", "LockedDoorTile[green]", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ],
+        [ "WallTile", "FreeTile", "KeyTile[Key[yellow]]", "FreeTile", "LockedDoorTile[blue]", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile", "LockedDoorTile[red]", "FreeTile", "KeyTile[Key[yellow]]", "FreeTile", "WallTile" ],
+        [ "WallTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile", "KeyTile[Key[blue]]", "FreeTile", "InfoTile[Collect all cheese to open the exit door!]", "FreeTile", "KeyTile[Key[red]]", "WallTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile" ],
+        [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "TreasureTile", "FreeTile", "FreeTile", "FreeTile", "TreasureTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ],
+        [ "WallTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile", "KeyTile[Key[blue]]", "FreeTile", "FreeTile", "FreeTile", "KeyTile[Key[red]]", "WallTile", "FreeTile", "TreasureTile", "FreeTile", "WallTile" ],
+        [ "WallTile", "FreeTile", "FreeTile", "FreeTile", "LockedDoorTile[red]", "FreeTile", "FreeTile", "TreasureTile", "FreeTile", "FreeTile", "LockedDoorTile[blue]", "FreeTile", "FreeTile", "FreeTile", "WallTile" ],
+        [ "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "LockedDoorTile[yellow]", "WallTile", "LockedDoorTile[yellow]", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile" ],
+        [ "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile" ],
+        [ "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "TreasureTile", "WallTile", "TreasureTile", "FreeTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile" ],
+        [ "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "FreeTile", "KeyTile[Key[green]]", "WallTile", "KeyTile[Key[green]]", "FreeTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile" ],
+        [ "FreeTile", "FreeTile", "FreeTile", "FreeTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "WallTile", "FreeTile", "FreeTile", "FreeTile", "FreeTile" ]
       ],
-      "initialNumberOfChips": 14
+      "initialNumberOfChips": 11
     },
     "chap": {
       "inventory": {
         "keys": {},
         "chipCount": 0
       },
-      "x": 2,
-      "y": 3
+      "x": 7,
+      "y": 6
     },
 	"enemies": []
   }
