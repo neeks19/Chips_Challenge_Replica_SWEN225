@@ -27,4 +27,4 @@ pages:
     paths:
       - .public
   only:
-    - main
+    - domain/tests_and_javadoc
