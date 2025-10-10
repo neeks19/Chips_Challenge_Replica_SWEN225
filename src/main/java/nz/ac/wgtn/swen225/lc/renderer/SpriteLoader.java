@@ -10,8 +10,7 @@ import java.util.Map;
  * SpriteLoader is responsible for loading and caching sprite images used in the renderer.
  * Sprites are loaded from the resources directory and cached for efficient reuse.
  *
- * @author Ajay Kumar
- * @studentID 300661099
+ * @author Ajay Kumar 300661099
  */
 public class SpriteLoader {
     /** Path to the sprite resources directory. */
