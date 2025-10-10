@@ -4,9 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-
 import javax.swing.JPanel;
-
 import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Game;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
@@ -19,16 +17,36 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
+/**
+ * MazeView is responsible for rendering the visible portion of the maze,
+ * including tiles, the player, and enemies, using the appropriate sprites.
+ *
+ * @author Ajay Kumar
+ * @studentID 300661099
+ */
 public class MazeView extends JPanel {
+ /** Number of tiles to display in both width and height (focus area). */
  private static final int FOCUS_SIZE = 11;
+ /** Size of each tile in pixels. */
  private static final int TILE_SIZE = 50;
+ /** Reference to the current game instance. */
  private Game game;
 
+ /**
+  * Constructs a MazeView for the given game.
+  *
+  * @param game the game instance to render
+  */
  public MazeView(Game game) {
   this.game = game;
   setPreferredSize(new Dimension(FOCUS_SIZE * TILE_SIZE, FOCUS_SIZE * TILE_SIZE));
  }
 
+ /**
+  * Paints the maze, player, and enemies onto the panel.
+  *
+  * @param g the Graphics context to use for painting
+  */
  @Override
  protected void paintComponent(Graphics g) {
   super.paintComponent(g);
@@ -69,6 +87,14 @@ public class MazeView extends JPanel {
   g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
  }
 
+ /**
+  * Returns the sprite image for the specified tile.
+  *
+  * @param tiles the 2D array of tiles
+  * @param row the row index of the tile
+  * @param col the column index of the tile
+  * @return the BufferedImage representing the tile
+  */
  private BufferedImage getTileImage(Tile[][] tiles, int row, int col) {
   if (row < 0 || col < 0 || row >= tiles.length || col >= tiles[0].length)
    return SpriteLoader.getSprite("floor");
@@ -85,15 +111,20 @@ public class MazeView extends JPanel {
   if (t instanceof InfoFieldTile)
    return SpriteLoader.getSprite("info");
   if (t instanceof KeyTile keyTile)
-   return SpriteLoader.getSprite(keyTile.getKey().getColour()+"_key");
+   return SpriteLoader.getSprite(keyTile.getKey().getColour() + "_key");
   if (t instanceof LockedDoorTile doorTile)
-   return SpriteLoader.getSprite(doorTile.getDoorColour()+"_door");
+   return SpriteLoader.getSprite(doorTile.getDoorColour() + "_door");
   if (t instanceof FreeTile)
    return SpriteLoader.getSprite("floor");
 
   return SpriteLoader.getSprite("floor");
  }
 
+ /**
+  * Updates the game reference and repaints the view.
+  *
+  * @param game the new game instance
+  */
  public void updateGame(Game game) {
   this.game = game;
   repaint();
