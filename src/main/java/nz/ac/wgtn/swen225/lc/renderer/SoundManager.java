@@ -9,8 +9,7 @@ import java.util.Map;
 /**
  * Manages game audio playback, including sound effects and background music.
  *
- * @author Ajay Kumar
- * @studentID 300661099
+ * @author Ajay Kumar 300661099
  */
 public class SoundManager {
 

@@ -6,7 +6,6 @@ public class VerticalEnemy extends Actor{
 	public VerticalEnemy(int x, int y) {
 		super(x, y);
 	}
-	
 
 	@Override
 	public void chasePlayer(Chap chap, Maze maze) {

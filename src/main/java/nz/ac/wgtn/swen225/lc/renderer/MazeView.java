@@ -19,8 +19,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
  * including tiles, the player, and enemies, using the appropriate sprites.
  * The view centers on the player and displays a fixed-size area.
  *
- * @author Ajay Kumar
- * @studentID 300661099
+ * @author Ajay Kumar 300661099
  */
 public class MazeView extends JPanel {
  /** Number of tiles to display in both width and height (focus area). */
@@ -75,13 +74,26 @@ public class MazeView extends JPanel {
     int enemyScreenY = (enemy.getY() - startRow) * TILE_SIZE;
     if (enemyScreenX >= 0 && enemyScreenX < FOCUS_SIZE * TILE_SIZE &&
             enemyScreenY >= 0 && enemyScreenY < FOCUS_SIZE * TILE_SIZE) {
-     String enemySpriteKey = switch (enemy.getFacing()) {
-      case LEFT -> "enemy_left";
-      case RIGHT -> "enemy_right";
-      case UP -> "enemy_up";
-      case DOWN -> "enemy_down";
-      default -> "enemy";
-     };
+     String enemySpriteKey;
+     Direction facing = enemy.getFacing();
+     if (facing == null) {
+      enemySpriteKey = "enemy";
+     } else {
+      enemySpriteKey = switch (facing) {
+       case LEFT -> "enemy_left";
+       case RIGHT -> "enemy_right";
+       case UP -> "enemy_up";
+       case DOWN -> "enemy_down";
+      };
+     }
+////     Direction face = enemy.getFacing();
+////     String enemySpriteKey = switch (face) {
+////      case LEFT -> "enemy_left";
+////      case RIGHT -> "enemy_right";
+////      case UP -> "enemy_up";
+////      case DOWN -> "enemy_down";
+////      default -> "enemy";
+//     };
      BufferedImage enemyImg = SpriteLoader.getSprite(enemySpriteKey);
      g.drawImage(enemyImg, enemyScreenX, enemyScreenY, TILE_SIZE, TILE_SIZE, null);
     }
