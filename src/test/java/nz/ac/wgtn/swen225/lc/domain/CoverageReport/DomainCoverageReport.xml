@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="nz.ac.wgtn.swen225.lc.domain" project="lc" tests="40" started="40" failures="0" errors="0" ignored="0">
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.013" displayname="MazeTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]">
+    <testcase name="mazeBoundsNullCheck" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.0" displayname="mazeBoundsNullCheck()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:mazeBoundsNullCheck()]"/>
+    <testcase name="getTileTestInvalid" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.0" displayname="getTileTestInvalid()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:getTileTestInvalid()]"/>
+    <testcase name="mazeGridView" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.0" displayname="mazeGridView()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:mazeGridView()]"/>
+    <testcase name="invalidParams" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.0" displayname="invalidParams()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:invalidParams()]"/>
+    <testcase name="mazeConstructorTest" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.001" displayname="mazeConstructorTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:mazeConstructorTest()]"/>
+    <testcase name="setTileTest" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.004" displayname="setTileTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:setTileTest()]"/>
+    <testcase name="getTileTest" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.002" displayname="getTileTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:getTileTest()]"/>
+    <testcase name="countChipsTest" classname="nz.ac.wgtn.swen225.lc.domain.MazeTest" time="0.003" displayname="countChipsTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.MazeTest]/[method:countChipsTest()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.KeyTest" time="0.001" displayname="KeyTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.KeyTest]">
+    <testcase name="key" classname="nz.ac.wgtn.swen225.lc.domain.KeyTest" time="0.001" displayname="key()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.KeyTest]/[method:key()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.EnemyTest" time="0.012" displayname="EnemyTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.EnemyTest]">
+    <testcase name="invalidEnemy" classname="nz.ac.wgtn.swen225.lc.domain.EnemyTest" time="0.003" displayname="invalidEnemy()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.EnemyTest]/[method:invalidEnemy()]"/>
+    <testcase name="enemyMovement" classname="nz.ac.wgtn.swen225.lc.domain.EnemyTest" time="0.004" displayname="enemyMovement()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.EnemyTest]/[method:enemyMovement()]"/>
+    <testcase name="noPathFound" classname="nz.ac.wgtn.swen225.lc.domain.EnemyTest" time="0.002" displayname="noPathFound()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.EnemyTest]/[method:noPathFound()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.045" displayname="TilesTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]">
+    <testcase name="lockedDoorTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.006" displayname="lockedDoorTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:lockedDoorTile()]"/>
+    <testcase name="exitTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.001" displayname="exitTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:exitTile()]"/>
+    <testcase name="voidTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.001" displayname="voidTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:voidTile()]"/>
+    <testcase name="exitLockTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.001" displayname="exitLockTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:exitLockTile()]"/>
+    <testcase name="freeTileTest" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.002" displayname="freeTileTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:freeTileTest()]"/>
+    <testcase name="keyTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.022" displayname="keyTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:keyTile()]"/>
+    <testcase name="treasureTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.002" displayname="treasureTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:treasureTile()]"/>
+    <testcase name="infoTile" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.002" displayname="infoTile()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:infoTile()]"/>
+    <testcase name="wallTileTest" classname="nz.ac.wgtn.swen225.lc.domain.TilesTest" time="0.002" displayname="wallTileTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.TilesTest]/[method:wallTileTest()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.VerticalEnemyTest" time="0.003" displayname="VerticalEnemyTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.VerticalEnemyTest]">
+    <testcase name="moveVerticalEnemey" classname="nz.ac.wgtn.swen225.lc.domain.VerticalEnemyTest" time="0.001" displayname="moveVerticalEnemey()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.VerticalEnemyTest]/[method:moveVerticalEnemey()]"/>
+    <testcase name="invalidVerticalEnemy" classname="nz.ac.wgtn.swen225.lc.domain.VerticalEnemyTest" time="0.001" displayname="invalidVerticalEnemy()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.VerticalEnemyTest]/[method:invalidVerticalEnemy()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.021" displayname="GameTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]">
+    <testcase name="isLevelCompleteWithChipsOnExit" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="isLevelCompleteWithChipsOnExit()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:isLevelCompleteWithChipsOnExit()]"/>
+    <testcase name="collisionCheckFalse" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="collisionCheckFalse()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:collisionCheckFalse()]"/>
+    <testcase name="defaultGame" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="defaultGame()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:defaultGame()]"/>
+    <testcase name="collisionCheckTrue" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.0" displayname="collisionCheckTrue()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:collisionCheckTrue()]"/>
+    <testcase name="invalidGameParameters" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="invalidGameParameters()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:invalidGameParameters()]"/>
+    <testcase name="gameToStringTest" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.005" displayname="gameToStringTest()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:gameToStringTest()]"/>
+    <testcase name="isLevelCompleteWithChipsNotOnExit" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="isLevelCompleteWithChipsNotOnExit()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:isLevelCompleteWithChipsNotOnExit()]"/>
+    <testcase name="isLevelCompleteNoChipsOnExit" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.002" displayname="isLevelCompleteNoChipsOnExit()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:isLevelCompleteNoChipsOnExit()]"/>
+    <testcase name="setChap" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="setChap()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:setChap()]"/>
+    <testcase name="setGame" classname="nz.ac.wgtn.swen225.lc.domain.GameTest" time="0.001" displayname="setGame()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.GameTest]/[method:setGame()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.HorizontalEnemyTest" time="0.004" displayname="HorizontalEnemyTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.HorizontalEnemyTest]">
+    <testcase name="enemyMove" classname="nz.ac.wgtn.swen225.lc.domain.HorizontalEnemyTest" time="0.001" displayname="enemyMove()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.HorizontalEnemyTest]/[method:enemyMove()]"/>
+    <testcase name="invalidEnemy" classname="nz.ac.wgtn.swen225.lc.domain.HorizontalEnemyTest" time="0.002" displayname="invalidEnemy()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.HorizontalEnemyTest]/[method:invalidEnemy()]"/>
+  </testsuite>
+  <testsuite name="nz.ac.wgtn.swen225.lc.domain.ChapTest" time="0.011" displayname="ChapTest" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.ChapTest]">
+    <testcase name="createIllegalChapPosition" classname="nz.ac.wgtn.swen225.lc.domain.ChapTest" time="0.003" displayname="createIllegalChapPosition()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.ChapTest]/[method:createIllegalChapPosition()]"/>
+    <testcase name="testActorToString" classname="nz.ac.wgtn.swen225.lc.domain.ChapTest" time="0.001" displayname="testActorToString()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.ChapTest]/[method:testActorToString()]"/>
+    <testcase name="illegalMoveChap" classname="nz.ac.wgtn.swen225.lc.domain.ChapTest" time="0.002" displayname="illegalMoveChap()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.ChapTest]/[method:illegalMoveChap()]"/>
+    <testcase name="moveChap" classname="nz.ac.wgtn.swen225.lc.domain.ChapTest" time="0.001" displayname="moveChap()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.ChapTest]/[method:moveChap()]"/>
+    <testcase name="createLegalChapPosition" classname="nz.ac.wgtn.swen225.lc.domain.ChapTest" time="0.001" displayname="createLegalChapPosition()" uniqueid="[engine:junit-jupiter]/[class:nz.ac.wgtn.swen225.lc.domain.ChapTest]/[method:createLegalChapPosition()]"/>
+  </testsuite>
+</testrun>
