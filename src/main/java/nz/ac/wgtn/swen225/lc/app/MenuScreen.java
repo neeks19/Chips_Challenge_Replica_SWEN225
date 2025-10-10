@@ -105,7 +105,7 @@ public class MenuScreen extends JFrame {
     btn.setFocusPainted(false);
     btn.setFont(new Font("Arial", Font.BOLD, 50));
     btn.setBackground(new Color(250, 250, 0));
-    btn.setForeground(Color.WHITE);
+    btn.setForeground(Color.BLACK);
     btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
     return btn;
   }
@@ -132,7 +132,7 @@ public class MenuScreen extends JFrame {
    *  delete this window and start level.
    */
   public void loadGame() {
-    levelHandler.loadGame();
+    levelHandler.loadGame(null);
     if (levelHandler.getData() != null) {
       this.dispose();
     }

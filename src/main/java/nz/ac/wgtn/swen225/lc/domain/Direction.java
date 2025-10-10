@@ -2,6 +2,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 
 /**
  * Handles the actor direction used for player and enemy movement.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public enum Direction {
   /**

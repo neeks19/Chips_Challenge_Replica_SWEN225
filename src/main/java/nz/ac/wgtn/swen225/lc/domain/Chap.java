@@ -2,6 +2,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 
 /**
  * Chap the player controlled actor.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public class Chap extends Actor {
   private final Inventory inventory;

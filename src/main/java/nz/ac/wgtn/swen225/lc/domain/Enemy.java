@@ -10,6 +10,7 @@ import java.util.Set;
 
 /**
  * Enemy actor that uses A* algorithm to follow player in game maze.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public class Enemy extends Actor {
 

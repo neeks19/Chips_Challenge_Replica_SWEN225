@@ -3,7 +3,8 @@ package nz.ac.wgtn.swen225.lc.domain;
 import java.util.List;
 
 /**
- * Handles game creation, which encapsulates the player, enemies and game maze
+ * Handles game creation, which encapsulates the player, enemies and game maze.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public class Game {
   private Maze maze;
