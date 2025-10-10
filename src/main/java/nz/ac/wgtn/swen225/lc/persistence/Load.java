@@ -41,6 +41,7 @@ public class Load {
 			reader.close();
 
 			JsonObject gameObject = jsonObject.getAsJsonObject("game");
+			int currentLevel = jsonObject.getAsInt();
 			JsonObject mazeObject = gameObject.getAsJsonObject("maze");
 
 			JsonArray mazeGrid = mazeObject.getAsJsonArray("grid");
@@ -62,7 +63,7 @@ public class Load {
 			Game game = new Game(maze, chap, enemies);
 
 			DataStorage ds = new DataStorage();
-			ds.setGame(game);
+			ds.setGame(game, currentLevel);
 
 			return ds;
 

@@ -13,6 +13,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 // Saves the current game state into a .json file
 public class Save {
+	private static int currentLevel;
 	/*
 	 * Calls save method which allows user to select location for save file
 	 */
@@ -46,7 +47,7 @@ public class Save {
 			FileWriter writer = new FileWriter(file);
 			DataStorage ds = new DataStorage();
 
-			ds.setGame(game);
+			ds.setGame(game, currentLevel);
 			gson.toJson(ds, writer);
 			writer.close();
 
@@ -55,5 +56,9 @@ public class Save {
 		} catch (IOException e) {
 			System.out.println("Save Exception: " + e);
 		}
+	}
+	
+	public static void setLevel(int level) {
+		currentLevel = level;
 	}
 }

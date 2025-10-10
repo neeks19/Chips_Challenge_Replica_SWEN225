@@ -38,7 +38,7 @@ public class MenuScreen extends JFrame {
     
     JPanel bgPanel = new JPanel(new BorderLayout()) {
       private Image background = new ImageIcon(
-          getClass().getResource("/sprites/treasure.png")).getImage();
+          getClass().getResource("/sprites/background.png")).getImage();
 
       @Override
       protected void paintComponent(Graphics g) {
