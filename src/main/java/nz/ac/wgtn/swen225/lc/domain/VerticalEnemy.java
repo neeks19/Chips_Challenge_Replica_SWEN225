@@ -2,6 +2,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 
 /**
  * Enemy that move up and down in a column.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  * 
  */
 public class VerticalEnemy extends Actor {

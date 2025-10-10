@@ -2,6 +2,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 
 /**
  * Enemy that moves left to right in a row.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public class HorizontalEnemy extends Actor {
 

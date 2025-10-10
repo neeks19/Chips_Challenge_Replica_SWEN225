@@ -58,7 +58,7 @@ public class VictoryScreen extends JFrame {
 
     saveRecBtn.addActionListener(e -> screen.getRecorder().saveRecordingToFile());
     menuBtn.addActionListener(e -> menuScreen());
-
+    setLocationRelativeTo(null);
     add(panel, BorderLayout.CENTER);
     setVisible(true);
   }
@@ -76,13 +76,14 @@ public class VictoryScreen extends JFrame {
    * @return the styled JButton
    */
   private JButton createButton(String text) {
-    JButton btn = new JButton(text);
-    btn.setFocusPainted(false);
-    btn.setPreferredSize(buttonSize);
-    btn.setFont(new Font("Arial", Font.BOLD, 18));
-    btn.setBackground(new Color(150, 150, 150));
-    btn.setForeground(Color.WHITE);
-    btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
-    return btn;
-  }
+	    JButton btn = new JButton(text);
+	    btn.setPreferredSize(buttonSize);
+	    btn.setFocusPainted(false);
+	    btn.setFont(new Font("Arial", Font.BOLD, 50));
+	    btn.setBackground(new Color(250, 250, 0));
+	    btn.setForeground(Color.BLACK);
+	    btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+	    return btn;
+	  }
+
 }

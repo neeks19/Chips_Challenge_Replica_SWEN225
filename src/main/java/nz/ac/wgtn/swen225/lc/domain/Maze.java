@@ -11,7 +11,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
 /**
  * Sets up the physical layout of game.
- *  @author geigermate@myvuw.ac.nz Mate Geiger
+ *  @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public class Maze {
   private final Tile[][] grid;

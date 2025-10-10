@@ -64,7 +64,7 @@ public class GameListener implements ActionListener {
     } else if (src == screen.loadGameButton) { 
       // if loadGame was pressed, stop timer, load game, start timer
       gameTimer.stop();
-      level.loadGame();
+      level.loadGame(screen);
       mazeView.requestFocusInWindow();
       gameTimer.start();
       
@@ -77,8 +77,11 @@ public class GameListener implements ActionListener {
       
     } else if (src == screen.loadRecordButton) {
       // if loadRecording was pressed, stop timer, load recording, delete this screen
-      gameTimer.stop();
-      level.startRecordedLevel();
+      if (level.getData() != null) {
+          gameTimer.stop();
+          level.startRecordedLevel();
+          screen.dispose();
+      }
     
     } else if (src == screen.back) {
       //moves backwards in the recording
