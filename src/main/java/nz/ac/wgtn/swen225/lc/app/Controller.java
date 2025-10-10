@@ -2,20 +2,24 @@ package nz.ac.wgtn.swen225.lc.app;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-
 import javax.swing.JOptionPane;
-
 import nz.ac.wgtn.swen225.lc.domain.Direction;
 import nz.ac.wgtn.swen225.lc.recorder.Recorder;
 import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
 
+/**
+ * play actions or do operations based on what buttons were pressed.
+ * save those keys pressed so that recorder is able to replay the game.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
 public class Controller implements KeyListener { 
   boolean hasMoved = false;
-  SoundManager s = new SoundManager();
+  SoundManager sound = new SoundManager();
   private GameScreen screen;
-  private Recorder r;
-  private MazeView w;
+  private Recorder recorder;
+  private MazeView maze;
   private LevelHandler level;
   private TimerLogic timerLogic;
   private boolean isGamePaused = false;
@@ -32,8 +36,8 @@ public class Controller implements KeyListener {
    */
   public Controller(GameScreen screen, MazeView w, Boolean isRecordedLevel) {
     this.screen = screen;
-    this.w = w;
-    this.r = screen.getRecorder();
+    this.maze = w;
+    this.recorder = screen.getRecorder();
     System.out.println(isRecordedLevel);
     this.timerLogic = screen.getTimerLogic();
     if (isRecordedLevel) {
@@ -50,8 +54,8 @@ public class Controller implements KeyListener {
    */
   public Controller(GameScreen screen, MazeView w) {
     this.screen = screen;
-    this.w = w;
-    this.r = screen.getRecorder();
+    this.maze = w;
+    this.recorder = screen.getRecorder();
     this.level = screen.getLevel();
     this.timerLogic = screen.getTimerLogic();
   }
@@ -65,26 +69,26 @@ public class Controller implements KeyListener {
   public void playAction(int keyCode) {
     // move up
     if (keyCode == KeyEvent.VK_W) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.UP, screen.getGame().getGameMaze());
     }
     // move left
     if (keyCode == KeyEvent.VK_A) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.LEFT, screen.getGame().getGameMaze());
     }
     // move right
     if (keyCode == KeyEvent.VK_D) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.RIGHT, screen.getGame().getGameMaze());
     }
     // move down
     if (keyCode == KeyEvent.VK_S) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.DOWN, screen.getGame().getGameMaze());
     }
 
-    w.repaint();
+    maze.repaint();
   }
   
   /**
@@ -98,7 +102,7 @@ public class Controller implements KeyListener {
       if (!isGamePaused && !moved()) {
         // player has moved and record the action
         setMoved(true);
-        r.recordAction(keyCode, timerLogic.getTick());
+        recorder.recordAction(keyCode, timerLogic.getTick());
         i++;
 
         // movements, WASD keys for up, down, left, right
@@ -130,7 +134,7 @@ public class Controller implements KeyListener {
           time = false;
           JOptionPane.showMessageDialog(null, "Game Paused", "Press 'esc' to continue",
               JOptionPane.INFORMATION_MESSAGE);
-          r.stopRecording();
+          recorder.stopRecording();
         }
       }
       // unpause the game if its paused
@@ -138,12 +142,12 @@ public class Controller implements KeyListener {
         if (isGamePaused) {
           isGamePaused = false;
           time = true;
-          r.continueRecording();
+          recorder.continueRecording();
         }
       }
 
       // redraw the screen
-      w.repaint();
+      maze.repaint();
       // if control is down its not a movement action
       if (e.isControlDown()) {
         nonMovement(keyCode, e);
@@ -160,7 +164,7 @@ public class Controller implements KeyListener {
   public void nonMovement(int keyCode, KeyEvent e) {
     // quit game
     if (e.isControlDown() && keyCode == KeyEvent.VK_X) {
-      r.stopRecording();
+      recorder.stopRecording();
       exit();
     }
     // save game
@@ -210,6 +214,9 @@ public class Controller implements KeyListener {
   public void keyReleased(KeyEvent e) {
   }
 
+  /**
+   * close the entire game.
+   */
   public void exit() {
     System.exit(0);
   }
@@ -217,7 +224,12 @@ public class Controller implements KeyListener {
   public void setTime(boolean b) {
     this.time = b;
   }
-
+  
+  /**
+   * check if the player has moved.
+   *
+   * @return hasMoved
+   */
   public boolean moved() {
     return hasMoved;
   }

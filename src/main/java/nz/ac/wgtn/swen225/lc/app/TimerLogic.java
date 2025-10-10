@@ -1,15 +1,18 @@
 package nz.ac.wgtn.swen225.lc.app;
 
+import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
 import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Game;
-import nz.ac.wgtn.swen225.lc.domain.SoundEventListener;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
 
 /**
  * for creating the timer which displays how much time is left
  * and is needed so that the recorder knows what tick the movement was played.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class TimerLogic {
   private Timer gameTimer;
@@ -19,18 +22,21 @@ public class TimerLogic {
   private GameScreen screen;
   private LevelHandler level;
   private Game game;
-
+  private boolean hasInfo = false;
+  private Chap chap;
   /**
    * TimeLogic constructor.
    *
    * @param screen is the GameScreen for the level
    */
+  
   public TimerLogic(GameScreen screen) {
     this.screen = screen;
     game = screen.getGame();
     level = screen.getLevel();
     // updates the game every tick (125ms)
     this.gameTimer = new Timer(timerSpeed, e -> update());
+    chap = screen.getGame().getChap();
   }
 
   /**
@@ -48,18 +54,29 @@ public class TimerLogic {
     if (screen.getIsRecordedLevel() && screen.getRecordingToPlay() != null) {
       updateRecording();
     }
-
-    if (screen.getGame().getGameMaze().getTile(screen.getGame().getChap().getX(),
-        screen.getGame().getChap().getY()) instanceof InfoFieldTile) {
-      popup();
+    //if chap is on the same ti
+    if (screen.getGame().getGameMaze().getTile(chap.getX(), chap.getY()) instanceof InfoFieldTile) {
+      if (!hasInfo) {
+        popup();
+        hasInfo = true;
+      }
+    } else {
+      hasInfo = false;
     }
+    
     if (screen.getController().getTime()) { // check if the timer is running
       runTimer();
     }
   }
-
+  
+  /**
+   * show message for info tile.
+   */
   public void popup() {
-
+    JOptionPane pane = new JOptionPane("infotile");
+    JDialog dialog = pane.createDialog((java.awt.Component) null, "");
+    dialog.setVisible(true);
+    
   }
 
   /**
@@ -70,10 +87,10 @@ public class TimerLogic {
     screen.getRp().update();
     System.out.println(getTick());
     if (screen.getRecordingToPlay().getActions().getLast().getTick() < getTick()) {
-      gameTimer.stop();
       JOptionPane.showMessageDialog(screen, "Recording finished\nPress to return");
       new MenuScreen();
       screen.dispose();
+      gameTimer.stop();
     }
   }
 
@@ -141,9 +158,8 @@ public class TimerLogic {
    */
   private void updateEnemies() {
     for (Actor enemy : screen.getGame().getEnemies()) {
-      enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
-      if (enemy.getX() == screen.getGame().getChap().getX()
-          && enemy.getY() == screen.getGame().getChap().getY()) {
+      enemy.chasePlayer(chap, screen.getGame().getGameMaze());
+      if (game.checkCollision(enemy, chap)) {
         level.getSound().playStung();
         int level = screen.getLevel().getLevel();
         screen.getRecorder().clearCurrent(level);
@@ -154,9 +170,9 @@ public class TimerLogic {
 
   /**
    * create a popup showing that player lost on yes then the level restarts on no
-   * then it disposes the current level and returns to menu
+   * then it disposes the current level and returns to menu.
    *
-   * @param reason, message on how the player lost
+   * @param reason message on how the player lost
    */
   private void onDeath(String reason) {
     int choice = JOptionPane.showConfirmDialog(null, "Restart Level?", reason,
@@ -195,34 +211,44 @@ public class TimerLogic {
   public Timer getGameTimer() {
     return gameTimer;
   }
-
+  
+  /**
+   * reset the ticks (10 ticks per second)
+   * update the current time (second).
+   */
   public void updateTimer() {
     tick = 0;
     currentTime++;
   }
 
+  /**
+   * reset the whole time.
+   */
   public void resetTimer() {
     currentTime = 0;
     tick = 0;
   }
 
-  public void changeTimer(int num) {
-    timerSpeed += num;
-  }
-
+  /**
+   * return the current tick,
+   * if its on level 2, add 6000 to the tick so that they dont get played on level 1.
+   *
+   * @return tick current game tick
+   */
   public int getTick() {
-    if (screen.getLevel().getLevel() == 2) {
-      return 6000 + (currentTime * 10) + tick;
-    }
-    return (currentTime * 10) + tick;
+    return (screen.getLevel().getLevel() * 6000 + (currentTime * 10) + tick) - 6000;
+
   }
 
+  /**
+   * for recorder use.
+   */
   public void incrementTick() {
     tick++;
-    if (tick >= (1000/timerSpeed)) {
+    if (tick >= (1000 / timerSpeed)) {
       updateTime();
       tick = 0;
-	}
+    }
   }
   
   public void setTick(int tick) {

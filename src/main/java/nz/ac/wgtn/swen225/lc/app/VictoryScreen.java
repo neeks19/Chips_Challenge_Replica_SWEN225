@@ -17,6 +17,8 @@ import nz.ac.wgtn.swen225.lc.recorder.Recorder;
 
 /**
  * Represents the victory screen displayed when the player wins a level.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class VictoryScreen extends JFrame {
 

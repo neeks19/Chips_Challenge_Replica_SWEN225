@@ -5,18 +5,28 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.util.Map;
-
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import nz.ac.wgtn.swen225.lc.domain.Colour;
 import nz.ac.wgtn.swen225.lc.domain.Game;
 import nz.ac.wgtn.swen225.lc.renderer.SpriteLoader;
 
+/**
+ * used to display the inventory,
+ * it is a 2x4 grid and holds the images of what the player has.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
 public class InventoryDisplay {
 
-  public void updateInventory(JPanel inventory, Game g) {
+  /**
+   * construct the inventor.
+   *
+   * @param inventory has whats in the players inventory
+   * @param game      has the state of the game
+   */
+  public void updateInventory(JPanel inventory, Game game) {
     // clear everything from inventory
     for (int i = 0; i < inventory.getComponentCount(); i++) {
       JLabel square = (JLabel) inventory.getComponent(i);
@@ -27,11 +37,12 @@ public class InventoryDisplay {
     int index = 0;
 
     // keys
-    Map<Colour, Integer> keys = g.getChap().getInventory().getKeys();
+    Map<Colour, Integer> keys = game.getChap().getInventory().getKeys();
     for (Map.Entry<Colour, Integer> key : keys.entrySet()) {
 
-      if (index >= inventory.getComponentCount())
-        break;
+      if (index >= inventory.getComponentCount()) {
+        break; 
+      }
 
       Colour c = key.getKey();
       int count = key.getValue();
@@ -47,7 +58,7 @@ public class InventoryDisplay {
         square.setText("x" + count);
         square.setHorizontalTextPosition(JLabel.CENTER);
         square.setVerticalTextPosition(JLabel.BOTTOM);
-        square.setForeground(Color.BLACK);
+        square.setForeground(Color.WHITE);
         square.setFont(new Font("Arial", Font.BOLD, 12));
       }
 
@@ -55,7 +66,7 @@ public class InventoryDisplay {
     }
 
     // add treasure to the inventory
-    int treasure = g.getChap().getInventory().collectedChipCount();
+    int treasure = game.getChap().getInventory().collectedChipCount();
 
     if (treasure > 0 && index < inventory.getComponentCount()) {
       // add the image and scale it to fit in the border
@@ -67,10 +78,11 @@ public class InventoryDisplay {
 
       // if theres more than one treasure, print out how many there are
       if (treasure > 1) {
+        
         square.setText("x" + treasure);
         square.setHorizontalTextPosition(JLabel.CENTER);
         square.setVerticalTextPosition(JLabel.BOTTOM);
-        square.setForeground(Color.BLACK);
+        square.setForeground(Color.WHITE);
         square.setFont(new Font("Arial", Font.BOLD, 12));
       }
     }
