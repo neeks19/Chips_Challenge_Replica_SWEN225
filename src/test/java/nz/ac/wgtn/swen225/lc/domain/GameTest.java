@@ -35,14 +35,14 @@ public class GameTest {
   @Test
   void isLevelCompleteNoChipsOnExit() {
     //On exit but no chips
-    c.move(Direction.RIGHT, m);
+    c.move(Direction.right, m);
     Assertions.assertFalse(g.isLevelComplete());
   }
   
   @Test
   void isLevelCompleteWithChipsOnExit() {
     c.getInventory().addChip();
-    c.move(Direction.RIGHT, m);
+    c.move(Direction.right, m);
     Assertions.assertFalse(g.isLevelComplete());
     c.getInventory().addChip();
     Assertions.assertTrue(g.isLevelComplete());

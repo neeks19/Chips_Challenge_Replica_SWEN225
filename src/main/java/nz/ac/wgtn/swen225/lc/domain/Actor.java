@@ -9,7 +9,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 public abstract class Actor {
   private int x;
   private int y;
-  private Direction facing = Direction.UP;
+  private Direction facing = Direction.up;
 
   /**
    * Creates new Actor instance.

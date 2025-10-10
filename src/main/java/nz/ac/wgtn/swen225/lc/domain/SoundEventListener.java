@@ -39,4 +39,6 @@ public interface SoundEventListener {
    * Plays when player reaches the end of the game
    */
   void playWin();
+  
+  void playAmbient();
 }

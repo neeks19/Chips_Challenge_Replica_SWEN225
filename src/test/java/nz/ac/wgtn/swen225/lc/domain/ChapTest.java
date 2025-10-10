@@ -39,7 +39,7 @@ public class ChapTest {
     Chap c = new Chap(1, 1, m, i);
     Assertions.assertEquals(c.getX(), 1);
     Assertions.assertEquals(c.getY(), 1);
-    Assertions.assertEquals(c.getFacing(), Direction.UP);
+    Assertions.assertEquals(c.getFacing(), Direction.up);
     c.getInventory().addKey(new Key(Colour.red));
     Assertions.assertEquals(c.getInventory().getKeys(), Map.of(Colour.red, 1));
   }
@@ -66,11 +66,11 @@ public class ChapTest {
     System.out.println(m);
     System.out.println(c);
     // Attempt to move out of bounds check
-    Assertions.assertEquals(false, c.move(Direction.DOWN, m));
+    Assertions.assertEquals(false, c.move(Direction.down, m));
     // Hits wall
-    Assertions.assertEquals(false, c.move(Direction.UP, m));
+    Assertions.assertEquals(false, c.move(Direction.up, m));
     // Moves to (1,2) Key Tile, and picks up key
-    Assertions.assertEquals(true, c.move(Direction.RIGHT, m));
+    Assertions.assertEquals(true, c.move(Direction.right, m));
     // Check for player position, and key
     Assertions.assertEquals("Chap[x=1,y=2,Inventory[keys={red=1}, chips=0]]", c.toString());
     // Check that freetile was placed after picked up key
@@ -80,9 +80,9 @@ public class ChapTest {
         ---
         """, m.toString());
     // Move to freetile at (1,1)
-    Assertions.assertEquals(true, c.move(Direction.UP, m));
+    Assertions.assertEquals(true, c.move(Direction.up, m));
     // Move to treasuretile, player chips incremented by 1
-    Assertions.assertEquals(true, c.move(Direction.UP, m));
+    Assertions.assertEquals(true, c.move(Direction.up, m));
     // Check correct chip count amount
     Assertions.assertEquals("Chap[x=1,y=0,Inventory[keys={red=1}, chips=1]]", c.toString());
     // Check that treasuretile was replaced with freetile
@@ -91,9 +91,9 @@ public class ChapTest {
         W-X
         ---
         """, m.toString());
-    Assertions.assertEquals(true, c.move(Direction.DOWN, m));
+    Assertions.assertEquals(true, c.move(Direction.down, m));
     // Check tile at (1,0) is freetile
-    Assertions.assertEquals(true, c.move(Direction.UP, m));
+    Assertions.assertEquals(true, c.move(Direction.up, m));
     Assertions.assertEquals("Chap[x=1,y=0,Inventory[keys={red=1}, chips=1]]", c.toString());
     System.out.println(c);
   }

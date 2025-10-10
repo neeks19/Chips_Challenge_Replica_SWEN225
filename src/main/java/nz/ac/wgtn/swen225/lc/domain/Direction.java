@@ -7,20 +7,20 @@ public enum Direction {
   /**
    * Up by one tile.
    */
-  UP(0, -1),
+  up(0, -1),
   
   /**
    * Down by one tile.
    */
-  DOWN(0, 1),
+  down(0, 1),
   /**
    * Left by one tile.
    */
-  LEFT(-1, 0), 
+  left(-1, 0), 
   /**
    * Right by one tile.
    */
-  RIGHT(1, 0);
+  right(1, 0);
 
   private final int dx;
   private final int dy;
