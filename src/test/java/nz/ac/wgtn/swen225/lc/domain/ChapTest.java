@@ -1,5 +1,7 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
+import java.util.Map;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -23,21 +25,29 @@ public class ChapTest {
       ---
       """;
 
+  Maze m = new Maze(layout, 2);
+  Inventory i = new Inventory();
+  
   @Test
   void createIllegalChapPosition() {
-    Maze m = new Maze(layout, 2);
-    Inventory i = new Inventory();
     Assertions.assertThrows(IllegalArgumentException.class, () -> new Chap(5, 5, m, i));
     Assertions.assertThrows(IllegalArgumentException.class, () -> new Chap(-1, -1, m, i));
   }
 
   @Test
   void createLegalChapPosition() {
-    Maze m = new Maze(layout, 2);
-    Inventory i = new Inventory();
     Chap c = new Chap(1, 1, m, i);
     Assertions.assertEquals(c.getX(), 1);
     Assertions.assertEquals(c.getY(), 1);
+    Assertions.assertEquals(c.getFacing(), Direction.UP);
+    c.getInventory().addKey(new Key(Colour.red));
+    Assertions.assertEquals(c.getInventory().getKeys(), Map.of(Colour.red, 1));
+  }
+  
+  @Test
+  void testActorToString() {
+    Actor c = new Chap(1,1, m, i);
+    Assertions.assertEquals(c.toString(), "Chap[x=1,y=1,Inventory[keys={}, chips=0]]");
   }
 
   @Test

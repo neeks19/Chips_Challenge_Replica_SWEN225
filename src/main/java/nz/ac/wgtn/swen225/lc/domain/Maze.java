@@ -10,7 +10,8 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
 /**
- * Sets up the physical layout of game
+ * Sets up the physical layout of game.
+ *  @author geigermate@myvuw.ac.nz Mate Geiger
  */
 public class Maze {
   private final Tile[][] grid;
@@ -18,12 +19,13 @@ public class Maze {
   private SoundEventListener soundEventListener;
 
   /**
-   * Generates generic maze with specified number of rows, cols and starting treasure(chip) amount
+   * Generates generic maze with specified number of rows, cols and starting treasure(chip) amount.
+   *
    * @param cols Number of columns
    * @param rows Number of rows
    * @param initialNumberOfChips Starting treasure(chip) amount
    * @throws IllegalArgumentException if rows, cols are less than or equal to 0,
-   * or initialNumberOfChips is less than 0 
+   *      or initialNumberOfChips is less than 0 
    */
   public Maze(int cols, int rows, int initialNumberOfChips) {
     checkMazeBounds(cols, rows, initialNumberOfChips);
@@ -59,8 +61,8 @@ public class Maze {
   }
 
   /**
-   * Constructor for custom grid array
-   * 
+   * Constructor for custom grid array.
+   *
    * @param grid 2d array of tiles
    * @param initialNumberOfChips starting treasure(chip) amount
    */
@@ -74,7 +76,8 @@ public class Maze {
   }
 
   /**
-   * Attach sound listener to maze
+   * Attach sound listener to maze.
+   *
    * @param listener Sound listener for different tile interactions
    */
   public void setSoundEventListener(SoundEventListener listener) {
@@ -82,7 +85,8 @@ public class Maze {
   }
 
   /**
-   * Retrieve sound listener to maze, to run certain sounds specific to the maze
+   * Retrieve sound listener to maze, to run certain sounds specific to the maze.
+   *
    * @return SoundEventListener Sound listener
    */
   public SoundEventListener getSoundEventListener() {
@@ -90,7 +94,8 @@ public class Maze {
   }
 
   /**
-   * Retrieve the shallow copy of 2d grid array of maze
+   * Retrieve the shallow copy of 2d grid array of maze.
+   *
    * @return Tile[][] 2d array of tiles
    */
   public Tile[][] getTiles() {
@@ -98,11 +103,13 @@ public class Maze {
   }
 
   /**
-   * Retrieve specific tile from maze
+   * Retrieve specific tile from maze.
+   *
    * @param col Specific column(x position)
    * @param row Specific row(y position)
-   * @throws IllegalArgumentException if col, row, are less than 0, or greater than the confines of the specific maze
    * @return Tile Tile object
+   * @throws IllegalArgumentException if col, row, are less than 0,
+   *      or greater than the confines of the specific maze
    */
   public Tile getTile(int col, int row) {
     checkBounds(col, row);
@@ -110,11 +117,13 @@ public class Maze {
   }
 
   /**
-   * Set specific tile in maze
+   * Set specific tile in maze.
+   *
    * @param col Specific column
    * @param row Specific 
    * @param tile the type of tile to be set at specific location in 2d grid array
-   * @throws IllegalArgumentException if col, row, are less than 0, or greater than the confines of the specific maze
+   * @throws IllegalArgumentException if col, row, are less than 0, 
+   *      or greater than the confines of the specific maze
    */
   public void setTile(int col, int row, Tile tile) {
     checkBounds(col, row);
@@ -122,7 +131,8 @@ public class Maze {
   }
 
   /**
-   * Get number of columns in maze 2d array
+   * Get number of columns in maze 2d array.
+   *
    * @return Integer Number of columns
    */
   public int getCols() {
@@ -130,7 +140,8 @@ public class Maze {
   }
 
   /**
-   * Get number of rows in maze 2d array
+   * Get number of rows in maze 2d array.
+   *
    * @return Integer Number of rows
    */
   public int getRows() {
@@ -138,7 +149,8 @@ public class Maze {
   }
 
   /**
-   * Starting amount of treasures(chips) in maze
+   * Starting amount of treasures(chips) in maze.
+   *
    * @return Integer Number of treasures(chips)
    */
   public int initialNumberOfChips() {
@@ -146,13 +158,18 @@ public class Maze {
   }
 
   /**
-   * Counts amount of chips on board at the time
+   * Counts amount of chips on board at the time.
+   *
    * @return Integer number of chips on board
    */
   public int countCurrentChips() {
-    return (int) Arrays.stream(grid).flatMap(Arrays::stream).filter(t -> t instanceof TreasureTile).count();
+    return (int) Arrays.stream(grid).flatMap(Arrays::stream)
+        .filter(t -> t instanceof TreasureTile).count();
   }
 
+  /**
+   * Maze string view.
+   */
   public String toString() {
     StringBuilder sb = new StringBuilder();
     for (Tile[] row : grid) {
@@ -165,7 +182,8 @@ public class Maze {
   }
 
   /**
-   * Calculate the number of collected treasures(chips)
+   * Calculate the number of collected treasures(chips).
+   *
    * @return Integer Number of treasures(chips) picked up
    */
   public int getCollectedChips() {
@@ -173,10 +191,13 @@ public class Maze {
   }
 
   /**
-   * Check for invoking illegal tile position in maze or actor attempting to move outside of maze bounds
+   * Check for invoking illegal tile position in maze or 
+   * actor attempting to move outside of maze bounds.
+   *
    * @param col Specified column
    * @param row Specified row
-   * @throws IllegalArgumentException if col, row, are less than 0, or greater than the confines of the specific maze
+   * @throws IllegalArgumentException if col, row, are less than 0, 
+   *      or greater than the confines of the specific maze
    */
   public void checkBounds(int col, int row) {
     if (col < 0 || col >= getCols() || row < 0 || row >= getRows()) {

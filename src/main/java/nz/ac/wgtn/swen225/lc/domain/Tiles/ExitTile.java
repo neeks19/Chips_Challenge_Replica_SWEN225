@@ -5,15 +5,19 @@ import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Maze;
 
 /**
- * A tile that is used to transition player to next level
+ * A tile that is used to transition player to next level.
+ * @author geigermate@myvuw.ac.nz Mate Geiger
  */
 public class ExitTile extends Tile {
 
   /**
-   * Creates new exit tile, and is walkable by actors
+   * Creates new exit tile, and is walkable by actors.
    */
   private boolean isLevelFinished;
   
+  /**
+   * Create new exitTile.
+   */
   public ExitTile() {
     super(true);
     this.isLevelFinished = false;
@@ -26,6 +30,11 @@ public class ExitTile extends Tile {
     }
   }
 
+  /**
+   * Check level finished.
+   *
+   * @return boolean True, level finished, otherwise false
+   */
   public boolean isLevelFinished() {
     return isLevelFinished;
   }
@@ -40,6 +49,9 @@ public class ExitTile extends Tile {
     return 'X';
   }
 
+  /**
+   * ToString to return tile.
+   */
   public String toString() {
     return "ExitTile";
   }

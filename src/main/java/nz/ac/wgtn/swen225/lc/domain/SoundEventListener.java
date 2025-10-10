@@ -2,6 +2,7 @@ package nz.ac.wgtn.swen225.lc.domain;
 
 /**
  * Defines specific sound for tile, game, actor interaction
+ * @author geigermate@myvuw.ac.nz Mate Geiger
  */
 public interface SoundEventListener {
   /**

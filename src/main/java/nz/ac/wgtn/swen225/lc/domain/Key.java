@@ -1,18 +1,21 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
 /**
- * Key entity used for unlocking doors in game
+ * Create new immutable key.
+ *
+ * @param colour colour of key
+ * @author geigermate@myvuw.ac.nz Mate Geiger
  */
 public record Key(Colour colour) implements Entity {
   private static final String NAME = "Key";
 
   @Override
   public String getName() {
-      return NAME;
+    return NAME;
   }
 
   @Override
   public String toString() {
-      return "Key[" + colour + "]";
+    return "Key[" + colour + "]";
   }
 }

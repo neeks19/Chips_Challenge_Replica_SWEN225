@@ -1,14 +1,15 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
 /**
- * Enemy that moves left to right in a row
+ * Enemy that moves left to right in a row.
  */
 public class HorizontalEnemy extends Actor {
 
   private boolean movingRight = true;
 
   /**
-   * Creates new enemy that moves left to right in a row
+   * Creates new enemy that moves left to right in a row.
+   *
    * @param x X position
    * @param y Y position
    */
@@ -24,7 +25,15 @@ public class HorizontalEnemy extends Actor {
     }
   }
   
+  /**
+   * Check enemy is moving right.
+   *
+   * @return boolean true if moving right otherwise false
+   */
   public boolean isMovingRight() {
     return movingRight;
   }
+
+  @Override
+  public String toString() {return "HorizontalEnemy["+getX()+","+getY()+"]";}
 }

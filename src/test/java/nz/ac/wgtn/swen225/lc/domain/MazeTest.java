@@ -20,7 +20,6 @@ public class MazeTest {
     Assertions.assertEquals(goodMaze.getRows(), 5);
     Assertions.assertEquals(goodMaze.getCols(), 5);
     Assertions.assertEquals(goodMaze.initialNumberOfChips(), 3);
-    System.out.println(goodMaze);
   }
 
   @Test
@@ -39,6 +38,7 @@ public class MazeTest {
     Assertions.assertEquals("Invalid parameters!", ex2.getMessage());
     IllegalArgumentException ex3 = assertThrows(IllegalArgumentException.class, () -> new Maze(5, 5, -2));
     Assertions.assertEquals("Invalid parameters!", ex3.getMessage());
+    Assertions.assertThrows(IllegalArgumentException.class, ()-> new Maze(3,3, 10));
   }
 
   @Test
@@ -48,13 +48,7 @@ public class MazeTest {
         { new FreeTile(), new KeyTile(new Key(Colour.red)), new FreeTile() } };
     // Creates empty maze, with no tiles
     Maze m = new Maze(20, 20, 5);
-    /*
-     * Useful for maze with tile objects in 2d array, but when 2d array is
-     * unintialised there is no
-     */
-    System.out.println(m.getTile(15, 6));
     Maze m2 = new Maze(layout, 1);
-    System.out.println(m2.getTile(0, 0));
   }
 
   @Test

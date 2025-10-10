@@ -1,7 +1,8 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
 /**
- * Enemy that move up and down in a column
+ * Enemy that move up and down in a column.
+ * 
  */
 public class VerticalEnemy extends Actor {
 
@@ -9,14 +10,16 @@ public class VerticalEnemy extends Actor {
   private boolean movingDown = true;
 
   /**
-   * Creates new enemy that moves up and down in a column
-   * @param x X position
-   * @param y Y position
+   * Creates new enemy that moves up and down in a column.
+   *
+   * @param x    X position
+   * @param y    Y position
+   * @param maze Vertical enemy maze
    */
   public VerticalEnemy(int x, int y, Maze maze) {
     super(x, y);
     maze.checkBounds(x, y);
-    this.maze=maze;
+    this.maze = maze;
   }
 
   @Override
@@ -25,6 +28,11 @@ public class VerticalEnemy extends Actor {
     if (!move(dir, maze)) { // reverse direction if blocked
       movingDown = !movingDown;
     }
+  }
+
+  @Override
+  public String toString() {
+    return "VerticalEnemy[" + getX() + "," + getY() + "]";
   }
 
 }

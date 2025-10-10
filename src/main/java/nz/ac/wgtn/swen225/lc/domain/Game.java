@@ -85,8 +85,8 @@ public class Game {
   }
 
   /**
-   * Return game maze layout
-   * @return Maze 2d array of game maze
+   * Return game maze object which stores layout
+   * @return Maze Maze object that stores 2d array
    */
   public Maze getGameMaze() {
     return maze;
@@ -99,7 +99,9 @@ public class Game {
   public void setGameMaze(Maze maze) {
     this.maze = maze;
   }
-
+  /**
+   * 
+   */
   public String toString() {
     return "Game[\n" + maze + "," + chap + "]";
   }

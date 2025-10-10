@@ -9,24 +9,28 @@ import java.util.PriorityQueue;
 import java.util.Set;
 
 /**
- * Enemy actor that uses A* algorithm to follow player in game maze
+ * Enemy actor that uses A* algorithm to follow player in game maze.
  */
 public class Enemy extends Actor {
-  
+
   private Maze maze;
+
   /**
-   * Generate enemy actor
-   * @param x specific x position in maze
-   * @param y specific y position in maze
+   * Generate enemy actor.
+   *
+   * @param x    specific x position in maze
+   * @param y    specific y position in maze
+   * @param maze Enemy maze
    */
   public Enemy(int x, int y, Maze maze) {
     super(x, y);
     maze.checkBounds(x, y);
-    this.maze=maze;
+    this.maze = maze;
   }
 
   /**
-   * Implements A* algorithm to follow/chase player in maze
+   * Implements A* algorithm to follow/chase player in maze.
+   *
    * @param chap Player actor to target
    * @param maze Specific game maze
    */
@@ -44,7 +48,7 @@ public class Enemy extends Actor {
     }
   }
 
-  //A* algorithm for enemy behavior 
+  // A* algorithm for enemy behavior
   private List<Node> findPathToPlayer(Maze maze, Chap chap) {
     int startX = getX();
     int startY = getY();
@@ -74,7 +78,7 @@ public class Enemy extends Actor {
       for (int[] dir : new int[][] { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) {
         int nx = current.x + dir[0];
         int ny = current.y + dir[1];
-        
+
         if (nx < 0 || ny < 0 || nx >= maze.getCols() || ny >= maze.getRows())
           continue;
 
@@ -129,6 +133,9 @@ public class Enemy extends Actor {
     }
   }
 
+  /**
+   * Enemy toString.
+   */
   public String toString() {
     return "Enemy[x=" + getX() + ",y=" + getY() + "]";
   }

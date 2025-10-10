@@ -1,23 +1,23 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
 /**
- * Enumeration for different colours which is used to specify key and door colours
+ * Enumeration for different colours which is used to specify key and door colours.
  */
 public enum Colour {
   /**
-   * Colour red
+   * Colour red.
    */
   red, 
   /**
-   * Colour green
+   * Colour green.
    */
   green, 
   /**
-   * Colour blue
+   * Colour blue.
    */
   blue, 
   /**
-   * Colour yellow
+   * Colour yellow.
    */
   yellow
 }
