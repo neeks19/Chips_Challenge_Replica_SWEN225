@@ -14,40 +14,45 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 // Saves the current game state into a .json file
 public class Save {
 	/*
+	 * Calls save method which allows user to select location for save file
+	 */
+	public static void selectSave(Game game) {
+		JFileChooser fileChooser = new JFileChooser();
+		fileChooser.setDialogTitle("Specify location to save file:");
+		int userSelection = fileChooser.showSaveDialog(null);
+
+		if (userSelection == JFileChooser.APPROVE_OPTION) {
+			String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+
+			if (!filePath.toLowerCase().endsWith(".json")) {
+				filePath += ".json";
+			}
+
+			save(game, filePath);
+
+		} else {
+			System.out.println("Game not saved. ");
+		}
+	}
+
+	/*
 	 * Saves the current game state
 	 */
-	public static void save(Game game) {
+	public static void save(Game game, String file) {
 		try {
-			JFileChooser fileChooser = new JFileChooser();
-			fileChooser.setDialogTitle("Specify location to save file:");
-			int userSelection = fileChooser.showSaveDialog(null);
-			
-			if (userSelection == JFileChooser.APPROVE_OPTION) {
-				String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();
+			Gson gson = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(Tile.class, new TileTypeAdapter())
+					.create();
 
-				if (!filePath.toLowerCase().endsWith(".json")) {
-		            filePath += ".json";
-		        }
-				
-				Gson gson = new GsonBuilder()
-						.setPrettyPrinting()
-						.registerTypeAdapter(Tile.class, new TileTypeAdapter())
-						.create();
-				
-				FileWriter writer = new FileWriter(filePath);
-				DataStorage ds = new DataStorage();
-				
-				ds.setGame(game);
-				gson.toJson(ds, writer);
-				writer.close();
-				
-				System.out.println(filePath);
-				
-			} else {
-				System.out.println("Game not saved. ");
-			}
-			
-		} catch(IOException e) {
+			FileWriter writer = new FileWriter(file);
+			DataStorage ds = new DataStorage();
+
+			ds.setGame(game);
+			gson.toJson(ds, writer);
+			writer.close();
+
+			System.out.println(file);
+
+		} catch (IOException e) {
 			System.out.println("Save Exception: " + e);
 		}
 	}
