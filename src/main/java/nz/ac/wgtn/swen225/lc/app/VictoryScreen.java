@@ -1,68 +1,88 @@
 package nz.ac.wgtn.swen225.lc.app;
 
-import java.awt.*;
-import java.io.*;
-import javax.swing.*;
-
-import nz.ac.wgtn.swen225.lc.domain.Chap;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import nz.ac.wgtn.swen225.lc.domain.Game;
 import nz.ac.wgtn.swen225.lc.persistence.Save;
-import nz.ac.wgtn.swen225.lc.recorder.*;
+import nz.ac.wgtn.swen225.lc.recorder.Recorder;
 
+/**
+ * Represents the victory screen displayed when the player wins a level.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
 public class VictoryScreen extends JFrame {
-	LevelHandler levelHandler;
-    Dimension buttonSize = new Dimension(200, 50);
-    Game g;
-    Recorder r;
-    Save s = new Save();
 
-    public VictoryScreen(Game g, Recorder r, GameScreen s) {
-    	this.r = r;
-    	this.g = g; 
-    	setFocusable(true);
-    	requestFocusInWindow();
+  /** Handles level transitions. */
+  private LevelHandler levelHandler;
 
-    	//Generate application window
-        setTitle("Chip's Challenge");
-        setSize(800, 600);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+  /** Standard button size. */
+  private final Dimension buttonSize = new Dimension(200, 50);
 
-        //Create panel 1 column 20 px apart
-        JPanel panel = new JPanel(new GridLayout(0,1,0,20));
 
-        //Add game title to panel
-        JLabel title = new JLabel("VICTORY", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 100));
-        panel.add(title);
+  /**
+   * Constructs a new victory screen.
+   *
+   * @param g the game instance
+   * @param r the recorder instance
+   * @param screen the game screen
+   */
+  public VictoryScreen(Game g, Recorder r, GameScreen screen) {
+    setFocusable(true);
+    requestFocusInWindow();
 
-        //Add record button
-        JButton menuBtn = createButton("Menu");
-        panel.add(menuBtn);
-        
-        JButton saveRecBtn = createButton("Save Recording");
-        panel.add(saveRecBtn);
-        
-        saveRecBtn.addActionListener(e -> s.getRecorder().saveRecordingToFile());
-        menuBtn.addActionListener(e -> menuScreen());
-        
-        //Add panel to window
-        add(panel, BorderLayout.CENTER);
-        setVisible(true);
-    }
-    
-    public void menuScreen() {
-    	new MenuScreen();
-    	this.dispose();
-    }
-    
-    private JButton createButton(String text) {
-        JButton btn = new JButton(text);
-        btn.setFocusPainted(false);
-        btn.setPreferredSize(new Dimension(200,100));
-        btn.setFont(new Font("Arial", Font.BOLD, 18));
-        btn.setBackground(new Color(150, 150, 150));
-        btn.setForeground(Color.WHITE);
-        btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
-        return btn;
-    }
+    setTitle("Chip's Challenge");
+    setSize(800, 600);
+    setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+    JPanel panel = new JPanel(new GridLayout(0, 1, 0, 20));
+
+    JLabel title = new JLabel("VICTORY", SwingConstants.CENTER);
+    title.setFont(new Font("Arial", Font.BOLD, 100));
+    panel.add(title);
+
+    JButton menuBtn = createButton("Menu");
+    JButton saveRecBtn = createButton("Save Recording");
+
+    panel.add(menuBtn);
+    panel.add(saveRecBtn);
+
+    saveRecBtn.addActionListener(e -> screen.getRecorder().saveRecordingToFile());
+    menuBtn.addActionListener(e -> menuScreen());
+
+    add(panel, BorderLayout.CENTER);
+    setVisible(true);
+  }
+
+  /** Opens the menu screen and disposes of the current window. */
+  private void menuScreen() {
+    new MenuScreen();
+    dispose();
+  }
+
+  /**
+   * Creates a styled button with consistent formatting.
+   *
+   * @param text the button label
+   * @return the styled JButton
+   */
+  private JButton createButton(String text) {
+    JButton btn = new JButton(text);
+    btn.setFocusPainted(false);
+    btn.setPreferredSize(buttonSize);
+    btn.setFont(new Font("Arial", Font.BOLD, 18));
+    btn.setBackground(new Color(150, 150, 150));
+    btn.setForeground(Color.WHITE);
+    btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+    return btn;
+  }
 }
