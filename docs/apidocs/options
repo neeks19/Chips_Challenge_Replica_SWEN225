@@ -1,0 +1,29 @@
+--no-fonts
+-classpath
+'C:/Users/gemmi/.m2/repository/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar;C:/Users/gemmi/.m2/repository/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.jar'
+-doclet
+'nl.talsmasoftware.umldoclet.UMLDoclet'
+-docletpath
+'C:/Users/gemmi/.m2/repository/nl/talsmasoftware/umldoclet/2.2.2/umldoclet-2.2.2.jar'
+-encoding
+'UTF-8'
+-protected
+-source
+'24'
+-sourcepath
+'C:/Users/gemmi/Desktop/COMP261_SWEN221_SWEN225_Eclipse_2025/Team1ChapsChallenge/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2025. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/gemmi/Desktop/COMP261_SWEN221_SWEN225_Eclipse_2025/Team1ChapsChallenge/docs/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'lc 1.0 API'
+-use
+-version
+-windowtitle
+'lc 1.0 API'
