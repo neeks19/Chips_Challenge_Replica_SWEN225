@@ -69,23 +69,23 @@ public class Controller implements KeyListener {
   public void playAction(int keyCode) {
     // move up
     if (keyCode == KeyEvent.VK_W) {
-      sound.playMove();
-      screen.getGame().getChap().move(Direction.UP, screen.getGame().getGameMaze());
+      s.playMove();
+      screen.getGame().getChap().move(Direction.up, screen.getGame().getGameMaze());
     }
     // move left
     if (keyCode == KeyEvent.VK_A) {
-      sound.playMove();
-      screen.getGame().getChap().move(Direction.LEFT, screen.getGame().getGameMaze());
+      s.playMove();
+      screen.getGame().getChap().move(Direction.left, screen.getGame().getGameMaze());
     }
     // move right
     if (keyCode == KeyEvent.VK_D) {
-      sound.playMove();
-      screen.getGame().getChap().move(Direction.RIGHT, screen.getGame().getGameMaze());
+      s.playMove();
+      screen.getGame().getChap().move(Direction.right, screen.getGame().getGameMaze());
     }
     // move down
     if (keyCode == KeyEvent.VK_S) {
-      sound.playMove();
-      screen.getGame().getChap().move(Direction.DOWN, screen.getGame().getGameMaze());
+      s.playMove();
+      screen.getGame().getChap().move(Direction.down, screen.getGame().getGameMaze());
     }
 
     maze.repaint();
@@ -108,22 +108,22 @@ public class Controller implements KeyListener {
         // movements, WASD keys for up, down, left, right
         if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
           level.getSound().playMove();
-          screen.getGame().getChap().move(Direction.UP, screen.getGame().getGameMaze());
+          screen.getGame().getChap().move(Direction.up, screen.getGame().getGameMaze());
         }
 
         if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
           level.getSound().playMove();
-          screen.getGame().getChap().move(Direction.LEFT, screen.getGame().getGameMaze());
+          screen.getGame().getChap().move(Direction.left, screen.getGame().getGameMaze());
         }
 
         if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
           level.getSound().playMove();
-          screen.getGame().getChap().move(Direction.RIGHT, screen.getGame().getGameMaze());
+          screen.getGame().getChap().move(Direction.right, screen.getGame().getGameMaze());
         }
 
         if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
           level.getSound().playMove();
-          screen.getGame().getChap().move(Direction.DOWN, screen.getGame().getGameMaze());
+          screen.getGame().getChap().move(Direction.down, screen.getGame().getGameMaze());
         }
       }
 
