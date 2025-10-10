@@ -239,7 +239,7 @@ public class GameScreen extends JFrame {
     btn.setFocusPainted(false);
     btn.setFont(new Font("Arial", Font.BOLD, 18));
     btn.setBackground(new Color(255, 250, 0));
-    btn.setForeground(Color.WHITE);
+    btn.setForeground(Color.BLACK);
     btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
     return btn;
   }

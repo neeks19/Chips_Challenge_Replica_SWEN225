@@ -132,7 +132,7 @@ public class LevelHandler {
   /**
    * load a saved level from persistence.
    */
-  public void loadGame() {
+  public void loadGame(GameScreen screen) {
     data = load.loadSave();
     System.out.println(data.getGame());
     if (data != null) {
@@ -142,6 +142,7 @@ public class LevelHandler {
       sound.playAmbient();
       new GameScreen(game(), this);
       isaRecording = false;
+      screen.dispose();
     }
     
     

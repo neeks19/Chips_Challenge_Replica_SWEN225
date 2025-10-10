@@ -173,7 +173,7 @@ public class Controller implements KeyListener {
     }
     // load game
     if (e.isControlDown() && keyCode == KeyEvent.VK_R) {
-      level.loadGame();
+      level.loadGame(screen);
     }
     // start level 1
     if (e.isControlDown() && keyCode == KeyEvent.VK_1) {

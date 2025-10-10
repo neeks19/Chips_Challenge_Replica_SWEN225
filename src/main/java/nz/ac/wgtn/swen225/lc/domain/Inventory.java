@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * Used to store items and treasures(chips).
- * @author geigermate@myvuw.ac.nz Mate Geiger
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public class Inventory {
   private final Map<Colour, Integer> keys = new HashMap<>();

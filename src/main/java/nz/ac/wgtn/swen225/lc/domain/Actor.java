@@ -5,6 +5,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
 
 /**
  * Superclass to generate player actor and enemy actor(s).
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
  */
 public abstract class Actor {
   private int x;
