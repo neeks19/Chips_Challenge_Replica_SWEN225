@@ -1,25 +1,23 @@
 package nz.ac.wgtn.swen225.lc.renderer;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-import javax.swing.JPanel;
-import nz.ac.wgtn.swen225.lc.domain.Actor;
-import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import nz.ac.wgtn.swen225.lc.domain.*;
 import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
 
 /**
  * MazeView is responsible for rendering the visible portion of the maze,
  * including tiles, the player, and enemies, using the appropriate sprites.
+ * The view centers on the player and displays a fixed-size area.
  *
  * @author Ajay Kumar
  * @studentID 300661099
@@ -60,6 +58,7 @@ public class MazeView extends JPanel {
   int startRow = player.getY() - FOCUS_SIZE / 2;
   int startCol = player.getX() - FOCUS_SIZE / 2;
 
+  // Draw visible tiles
   for (int y = 0; y < FOCUS_SIZE; y++) {
    for (int x = 0; x < FOCUS_SIZE; x++) {
     int tileRow = startRow + y;
@@ -69,21 +68,35 @@ public class MazeView extends JPanel {
    }
   }
 
-  // Draw enemies
+  // Draw enemies with facing direction
   if (game.getEnemies() != null) {
    for (Actor enemy : game.getEnemies()) {
     int enemyScreenX = (enemy.getX() - startCol) * TILE_SIZE;
     int enemyScreenY = (enemy.getY() - startRow) * TILE_SIZE;
     if (enemyScreenX >= 0 && enemyScreenX < FOCUS_SIZE * TILE_SIZE &&
             enemyScreenY >= 0 && enemyScreenY < FOCUS_SIZE * TILE_SIZE) {
-     BufferedImage enemyImg = SpriteLoader.getSprite("enemy");
+     String enemySpriteKey = switch (enemy.getFacing()) {
+      case LEFT -> "enemy_left";
+      case RIGHT -> "enemy_right";
+      case UP -> "enemy_up";
+      case DOWN -> "enemy_down";
+      default -> "enemy";
+     };
+     BufferedImage enemyImg = SpriteLoader.getSprite(enemySpriteKey);
      g.drawImage(enemyImg, enemyScreenX, enemyScreenY, TILE_SIZE, TILE_SIZE, null);
     }
    }
   }
 
-  // Draw player at center
-  BufferedImage playerImg = SpriteLoader.getSprite("player");
+  // Draw player at center, facing correct direction
+  String spriteKey = switch (player.getFacing()) {
+   case LEFT -> "player_left";
+   case RIGHT -> "player_right";
+   case UP -> "player_up";
+   case DOWN -> "player_down";
+   default -> "player";
+  };
+  BufferedImage playerImg = SpriteLoader.getSprite(spriteKey);
   g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
  }
 
