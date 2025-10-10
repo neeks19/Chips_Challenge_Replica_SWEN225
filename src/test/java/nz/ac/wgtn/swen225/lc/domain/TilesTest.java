@@ -34,6 +34,8 @@ public class TilesTest {
     public void playStung() {}
     @Override
     public void playWin() {}
+	@Override
+	public void playAmbient() {}
     
   }
   

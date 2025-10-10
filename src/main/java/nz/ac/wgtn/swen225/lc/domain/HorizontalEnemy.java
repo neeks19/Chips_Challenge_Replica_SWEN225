@@ -19,7 +19,7 @@ public class HorizontalEnemy extends Actor {
 
   @Override
   public void chasePlayer(Chap chap, Maze maze) {
-    Direction dir = movingRight ? Direction.RIGHT : Direction.LEFT;
+    Direction dir = movingRight ? Direction.right : Direction.left;
     if (!move(dir, maze)) { // reverse direction if blocked
       movingRight = !movingRight;
     }

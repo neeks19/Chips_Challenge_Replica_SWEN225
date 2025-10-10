@@ -24,7 +24,7 @@ public class VerticalEnemy extends Actor {
 
   @Override
   public void chasePlayer(Chap chap, Maze maze) {
-    Direction dir = movingDown ? Direction.DOWN : Direction.UP;
+    Direction dir = movingDown ? Direction.down : Direction.up;
     if (!move(dir, maze)) { // reverse direction if blocked
       movingDown = !movingDown;
     }

@@ -80,10 +80,10 @@ public class MazeView extends JPanel {
       enemySpriteKey = "enemy";
      } else {
       enemySpriteKey = switch (facing) {
-       case LEFT -> "enemy_left";
-       case RIGHT -> "enemy_right";
-       case UP -> "enemy_up";
-       case DOWN -> "enemy_down";
+       case left -> "enemy_left";
+       case right -> "enemy_right";
+       case up -> "enemy_up";
+       case down -> "enemy_down";
       };
      }
 ////     Direction face = enemy.getFacing();
@@ -102,10 +102,10 @@ public class MazeView extends JPanel {
 
   // Draw player at center, facing correct direction
   String spriteKey = switch (player.getFacing()) {
-   case LEFT -> "player_left";
-   case RIGHT -> "player_right";
-   case UP -> "player_up";
-   case DOWN -> "player_down";
+   case left -> "player_left";
+   case right -> "player_right";
+   case up -> "player_up";
+   case down -> "player_down";
    default -> "player";
   };
   BufferedImage playerImg = SpriteLoader.getSprite(spriteKey);
@@ -136,7 +136,7 @@ public class MazeView extends JPanel {
   if (t instanceof InfoFieldTile)
    return SpriteLoader.getSprite("info");
   if (t instanceof KeyTile keyTile)
-   return SpriteLoader.getSprite(keyTile.getKey().getColour() + "_key");
+   return SpriteLoader.getSprite(keyTile.getKey().colour() + "_key");
   if (t instanceof LockedDoorTile doorTile)
    return SpriteLoader.getSprite(doorTile.getDoorColour() + "_door");
   if (t instanceof FreeTile)
