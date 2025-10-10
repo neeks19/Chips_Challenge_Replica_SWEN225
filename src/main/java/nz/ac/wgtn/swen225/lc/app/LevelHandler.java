@@ -105,12 +105,11 @@ public class LevelHandler {
   public void startRecordedLevel() {
     isaRecording = true;
     Recording record = Recorder.loadRecordingFromFile();
-    DataStorage d;
     this.level = record.getLevel();
-    d = load.load("src/main/resources/levels/level" + (level) + ".json");
+    data = load.load("src/main/resources/levels/level" + (level) + ".json");
     Recorder r = new Recorder();
     r.setCurrent(record);
-    setGame(d.getGame());
+    setGame(data.getGame());
     attachSoundToGame(game());
     GameScreen s = new GameScreen(game(), this, isaRecording, record);
     isaRecording = false;
@@ -137,7 +136,7 @@ public class LevelHandler {
     data = load.loadSave();
     System.out.println(data.getGame());
     if (data != null) {
-      level = getLevel() ;
+      level = data.getLevel() ;
       setGame(data.getGame());
       attachSoundToGame(data.getGame());
       sound.playAmbient();
@@ -167,6 +166,7 @@ public class LevelHandler {
    * use persistence to save the game.
    */
   public void save() {
+    save.setLevel(getLevel());
     save.selectSave(game);
   }
 
@@ -203,7 +203,11 @@ public class LevelHandler {
   }
   
   public DataStorage getData() {
-    return data;
+    DataStorage s = new DataStorage();
+    s = data;
+    data = null;
+    return s;
+    
   }
 
 }

@@ -69,22 +69,22 @@ public class Controller implements KeyListener {
   public void playAction(int keyCode) {
     // move up
     if (keyCode == KeyEvent.VK_W) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.up, screen.getGame().getGameMaze());
     }
     // move left
     if (keyCode == KeyEvent.VK_A) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.left, screen.getGame().getGameMaze());
     }
     // move right
     if (keyCode == KeyEvent.VK_D) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.right, screen.getGame().getGameMaze());
     }
     // move down
     if (keyCode == KeyEvent.VK_S) {
-      s.playMove();
+      sound.playMove();
       screen.getGame().getChap().move(Direction.down, screen.getGame().getGameMaze());
     }
 

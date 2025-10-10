@@ -9,7 +9,7 @@ import nz.ac.wgtn.swen225.lc.renderer.MazeView;
 
 /**
  * add actions to pressed buttons during game.
- * @author Tomuri Keane, 300662230
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class GameListener implements ActionListener {
   private GameScreen screen;

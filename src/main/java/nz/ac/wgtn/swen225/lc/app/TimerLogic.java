@@ -6,7 +6,7 @@ import javax.swing.Timer;
 import nz.ac.wgtn.swen225.lc.domain.Actor;
 import nz.ac.wgtn.swen225.lc.domain.Chap;
 import nz.ac.wgtn.swen225.lc.domain.Game;
-import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
 
 /**
  * for creating the timer which displays how much time is left
@@ -15,6 +15,7 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
  * @author Tomuri Keane, Student ID: 300662230
  */
 public class TimerLogic {
+  private static final Object InfoFieldTile = null;
   private Timer gameTimer;
   private int tick = 0;
   private int currentTime = 0;
@@ -31,6 +32,7 @@ public class TimerLogic {
    */
   
   public TimerLogic(GameScreen screen) {
+    hasInfo = false;
     this.screen = screen;
     game = screen.getGame();
     level = screen.getLevel();
@@ -51,32 +53,40 @@ public class TimerLogic {
    * start of each tick allow the player to move
    */
   private void update() {
+    System.out.println(level.getLevel());
+    // recorded level stuff
     if (screen.getIsRecordedLevel() && screen.getRecordingToPlay() != null) {
       updateRecording();
     }
-    //if chap is on the same ti
-    if (screen.getGame().getGameMaze().getTile(chap.getX(), chap.getY()) instanceof InfoFieldTile) {
+
+    // get the tile under chap
+    int x = screen.getGame().getChap().getX();
+    int y = screen.getGame().getChap().getY();
+    var tile = screen.getGame().getGameMaze().getTile(x, y);
+
+    if (tile instanceof InfoFieldTile infoTile) { // safe cast
       if (!hasInfo) {
-        popup();
+        popup(infoTile);
         hasInfo = true;
       }
     } else {
       hasInfo = false;
     }
-    
-    if (screen.getController().getTime()) { // check if the timer is running
+
+    if (screen.getController().getTime()) {
       runTimer();
     }
   }
   
   /**
-   * show message for info tile.
+   * print what the info tile holds.
+   *
+   * @param tile level instructions
    */
-  public void popup() {
-    JOptionPane pane = new JOptionPane("infotile");
+  public void popup(InfoFieldTile tile) {
+    JOptionPane pane = new JOptionPane(tile.getInfo());
     JDialog dialog = pane.createDialog((java.awt.Component) null, "");
     dialog.setVisible(true);
-    
   }
 
   /**
@@ -158,8 +168,8 @@ public class TimerLogic {
    */
   private void updateEnemies() {
     for (Actor enemy : screen.getGame().getEnemies()) {
-      enemy.chasePlayer(chap, screen.getGame().getGameMaze());
-      if (game.checkCollision(enemy, chap)) {
+      enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());
+      if (game.checkCollision(enemy, screen.getGame().getChap())) {
         level.getSound().playStung();
         int level = screen.getLevel().getLevel();
         screen.getRecorder().clearCurrent(level);
@@ -245,7 +255,7 @@ public class TimerLogic {
    */
   public void incrementTick() {
     tick++;
-    if (tick >= (1000 / timerSpeed)) {
+    if (tick >= (5000 / timerSpeed)) {
       updateTime();
       tick = 0;
     }

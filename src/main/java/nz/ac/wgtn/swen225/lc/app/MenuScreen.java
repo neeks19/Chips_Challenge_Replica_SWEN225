@@ -115,6 +115,9 @@ public class MenuScreen extends JFrame {
    */
   public void loadRecording() {
     levelHandler.startRecordedLevel();
+    if (levelHandler.getData() != null) {
+      this.dispose();
+    }
   }
 
   /**
