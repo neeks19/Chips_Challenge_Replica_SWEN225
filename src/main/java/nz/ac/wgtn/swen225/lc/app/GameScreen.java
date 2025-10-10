@@ -95,7 +95,6 @@ public class GameScreen extends JFrame {
    */
   public void create() {
 
-    getRecorder().clearCurrent(1);
 
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setSize(765, 785);
