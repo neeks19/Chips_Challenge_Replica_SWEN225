@@ -1,26 +1,65 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
+/**
+ * Handles the actor direction used for player and enemy movement.
+ */
 public enum Direction {
-	up(0,-1), 
-	down(0,1), 
-	left(-1,0), 
-	right(1,0);
-	
-	private final int dx;
-	private final int dy;
-	
-	Direction(int dx, int dy){
-		this.dx = dx;
-		this.dy = dy;
-	}
-	
-	public int dx() {return dx;}
-	public int dy() {return dy;}
-	
-	public static Direction fromDelta(int dx, int dy) {
-        for (Direction d : values()) {
-            if (d.dx == dx && d.dy == dy) return d;
-        }
-        return null; // invalid delta
+  /**
+   * Up by one tile.
+   */
+  UP(0, -1),
+  
+  /**
+   * Down by one tile.
+   */
+  DOWN(0, 1),
+  /**
+   * Left by one tile.
+   */
+  LEFT(-1, 0), 
+  /**
+   * Right by one tile.
+   */
+  RIGHT(1, 0);
+
+  private final int dx;
+  private final int dy;
+
+  Direction(int dx, int dy) {
+    this.dx = dx;
+    this.dy = dy;
+  }
+
+  /**
+   * Get relative x position.
+   * 
+   * @return Integer how far left or right on the screen
+   */
+  public int dx() {
+    return dx;
+  }
+
+  /**
+   * Get relative y position.
+   * 
+   * @return Integer how far up or down on the screen
+   */
+  public int dy() {
+    return dy;
+  }
+
+  /**
+   * Return nearest direction to relative x and y positions.
+   * 
+   * @param dx relative x
+   * @param dy relative y
+   * @return Direction nearest direction(UP, DOWN, LEFT, RIGHT) to given x and y positions
+   */
+  public static Direction fromDelta(int dx, int dy) {
+    for (Direction d : values()) {
+      if (d.dx == dx && d.dy == dy)
+        return d;
     }
+    return null; // invalid delta
+  }
 }

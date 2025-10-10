@@ -1,14 +1,21 @@
 package nz.ac.wgtn.swen225.lc.domain;
 
-public class Key extends Entity{
-	private Colour colour;
-	
-	public Key(Colour colour){
-		super("Key");
-		this.colour = colour;
-	}
+/**
+ * Create new immutable key.
+ *
+ * @param colour colour of key
+ * @author geigermate@myvuw.ac.nz Mate Geiger
+ */
+public record Key(Colour colour) implements Entity {
+  private static final String NAME = "Key";
 
-	public Colour getColour() {return colour;}
-	
-	public String toString() {return "Key["+colour+"]";}
+  @Override
+  public String getName() {
+    return NAME;
+  }
+
+  @Override
+  public String toString() {
+    return "Key[" + colour + "]";
+  }
 }
