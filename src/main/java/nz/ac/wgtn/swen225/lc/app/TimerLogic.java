@@ -11,6 +11,8 @@ import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
 /**
  * for creating the timer which displays how much time is left
  * and is needed so that the recorder knows what tick the movement was played.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class TimerLogic {
   private Timer gameTimer;

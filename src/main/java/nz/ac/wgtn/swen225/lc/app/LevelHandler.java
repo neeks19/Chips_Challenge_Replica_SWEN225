@@ -15,6 +15,8 @@ import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
 /**
  * holds the levels and is used to save, load, record and play recorded levels
  * holds the sounds to play.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class LevelHandler {
   private Load load = new Load();

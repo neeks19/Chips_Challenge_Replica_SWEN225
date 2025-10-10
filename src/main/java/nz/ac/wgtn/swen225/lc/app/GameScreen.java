@@ -18,6 +18,8 @@ import nz.ac.wgtn.swen225.lc.renderer.MazeView;
  *
  * this creates a window for the game to be played includes game panel and side.
  * panel (timer, inventory and buttons)
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class GameScreen extends JFrame {
   private Game game;

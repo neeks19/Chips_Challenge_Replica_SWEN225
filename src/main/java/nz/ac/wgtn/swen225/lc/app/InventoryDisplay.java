@@ -15,6 +15,8 @@ import nz.ac.wgtn.swen225.lc.renderer.SpriteLoader;
 /**
  * used to display the inventory,
  * it is a 2x4 grid and holds the images of what the player has.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class InventoryDisplay {
 

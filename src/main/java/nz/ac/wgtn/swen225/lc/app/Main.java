@@ -4,6 +4,8 @@ import javax.swing.SwingUtilities;
 
 /**
  * start the program.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class Main {
 

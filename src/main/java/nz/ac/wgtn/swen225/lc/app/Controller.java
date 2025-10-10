@@ -11,6 +11,8 @@ import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
 /**
  * play actions or do operations based on what buttons were pressed.
  * save those keys pressed so that recorder is able to replay the game.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class Controller implements KeyListener { 
   boolean hasMoved = false;

@@ -17,6 +17,8 @@ import javax.swing.SwingConstants;
 
 /**
  * starting screen with buttons to start, load, play recording, exit game.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
  */
 public class MenuScreen extends JFrame {
   LevelHandler levelHandler = new LevelHandler();
