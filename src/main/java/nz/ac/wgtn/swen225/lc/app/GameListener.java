@@ -30,13 +30,16 @@ public class GameListener implements ActionListener {
   }
   
   /**
-   * 
-   * @param screen, the GameScreen / visuals of game
-   * @param recorder, for recording buttons
-   * @param level, for save and load buttons
-   * @param rp, for playing recorder
+   * gameListener constructor.
+   *
+   * @param screen the GameScreen / visuals of game
+   * @param recorder for recording buttons
+   * @param level for save and load buttons
+   * @param rp for playing recorder
    */
-  public GameListener(GameScreen screen, Recorder recorder, LevelHandler level, RecordingPlayer rp) {
+  public GameListener(GameScreen screen,
+      Recorder recorder, LevelHandler level, RecordingPlayer rp) {
+    
     this.screen = screen;
     this.recorder = recorder;
     this.level = level;
@@ -84,30 +87,29 @@ public class GameListener implements ActionListener {
       //plays next action in recording
       rp.stepForward();
       
-    }else if (src == screen.recordPause) {
+    } else if (src == screen.recordPause) {
       //if pause is pressed recording is paused
       rp.pause();
       
-    }else if (src == screen.recordPlay) {
+    } else if (src == screen.recordPlay) {
       //if play is pressed recording will play
       rp.play();
       
-    }else if (src == screen.slowDown) {
+    } else if (src == screen.slowDown) {
       //if slowdown is pressed recording will slow down
       rp.slowDown();
       
-    }else if (src == screen.speedUp) {
+    } else if (src == screen.speedUp) {
       //if speedup is press recording will speed up
       rp.speedUp();
       
-    }
-
-    
-    else if (src == screen.menuButton) {
+    } else if (src == screen.menuButton) {
+      //go back to menu
       new MenuScreen();
       level.stopAmbient();
       gameTimer.stop();
       screen.dispose();
+      
     }
   }
 }
