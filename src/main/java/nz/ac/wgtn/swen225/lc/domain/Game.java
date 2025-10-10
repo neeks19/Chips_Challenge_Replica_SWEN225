@@ -9,6 +9,7 @@ public class Game {
   private Maze maze;
   private Chap chap;
   private List<Actor> enemies;
+  private SoundEventListener soundEventListener;
 
   /**
    * Creates default game with predefined maze layout, player position, enemies and enemy positions
@@ -34,6 +35,24 @@ public class Game {
     this.enemies = enemies;
   }
 
+  /**
+   * Attach sound listener to maze.
+   *
+   * @param listener Sound listener for different tile interactions
+   */
+  public void setSoundEventListener(SoundEventListener listener) {
+    this.soundEventListener = listener;
+  }
+
+  /**
+   * Retrieve sound listener to maze, to run certain sounds specific to the maze.
+   *
+   * @return SoundEventListener Sound listener
+   */
+  public SoundEventListener getSoundEventListener() {
+    return soundEventListener;
+  }
+  
   /**
    * Check player has collected all treasure in maze and player is on the exit tile
    * @return boolean true, if both conditions are met, otherwise false
