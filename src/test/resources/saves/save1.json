@@ -77,8 +77,9 @@
       },
       "x": 5,
       "y": 5,
-      "facing": "UP"
+      "facing": "up"
     },
     "enemies": []
-  }
+  },
+  "level": 1
 }
