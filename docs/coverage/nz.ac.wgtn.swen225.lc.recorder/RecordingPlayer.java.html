@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecordingPlayer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.recorder</a> &gt; <span class="el_source">RecordingPlayer.java</span></div><h1>RecordingPlayer.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.recorder;
+
+import javax.swing.Timer;
+
+import nz.ac.wgtn.swen225.lc.app.Controller;
+import nz.ac.wgtn.swen225.lc.app.TimerLogic;
+import nz.ac.wgtn.swen225.lc.app.GameScreen;
+import nz.ac.wgtn.swen225.lc.app.LevelHandler;
+
+/**
+ * Controls playback of recordings of player actions.
+ * Provides methods to play, pause, step forward/backward, and adjust playback speed.
+ * author Nikko Aragona, Student ID: 300665363
+ */
+public class RecordingPlayer {
+  private boolean isPlaying;
+  private int currentIndex;
+  private Recording currentRecording;
+  private Controller c;
+  private GameScreen gs;
+  private TimerLogic timerLogic;
+
+  /**
+   * Creates a RecordingPlayer for the specified GameScreen.
+   *
+   * @param gs the GameScreen from which to get the controller and timer logic
+   */
+<span class="nc" id="L28">  public RecordingPlayer(GameScreen gs) {</span>
+<span class="nc" id="L29">    isPlaying = false;</span>
+<span class="nc" id="L30">    this.gs = gs;</span>
+<span class="nc" id="L31">    this.c = gs.getController();</span>
+<span class="nc" id="L32">    this.timerLogic = gs.getTimerLogic();</span>
+<span class="nc" id="L33">  }</span>
+
+  /** Constructs a RecordingPlayer with no GameScreen. */
+<span class="fc" id="L36">  public RecordingPlayer() {</span>
+<span class="fc" id="L37">    isPlaying = false;</span>
+<span class="fc" id="L38">  }</span>
+
+  /**
+   * Plays the specified recording from the beginning.
+   *
+   * @param record the recording to play
+   */
+  public void playRecording(Recording record) {
+<span class="fc" id="L46">    isPlaying = true;</span>
+<span class="fc" id="L47">    currentRecording = record;</span>
+<span class="fc" id="L48">    currentIndex = 0;</span>
+<span class="fc" id="L49">  }</span>
+
+  /** Updates playback, executing actions at the correct tick. */
+  public void update() {
+<span class="nc bnc" id="L53" title="All 4 branches missed.">    if (!isPlaying || currentRecording == null) {</span>
+<span class="nc" id="L54">      return;</span>
+    }
+
+<span class="nc bnc" id="L57" title="All 2 branches missed.">    if (currentIndex &gt;= currentRecording.getActions().size()) {</span>
+<span class="nc" id="L58">      isPlaying = false;</span>
+<span class="nc" id="L59">      return;</span>
+    }
+
+<span class="nc" id="L62">    int currentGameTick = timerLogic.getTick();</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">    if (currentIndex &lt; currentRecording.getActions().size()</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        &amp;&amp; currentRecording.getActions().get(currentIndex).getTick() &lt;= currentGameTick) {</span>
+<span class="nc" id="L65">      int action = currentRecording.getActions().get(currentIndex).getType();</span>
+<span class="nc" id="L66">      c.playAction(action);</span>
+<span class="nc" id="L67">      currentIndex++;</span>
+    }
+<span class="nc" id="L69">  }</span>
+
+  /** Speeds up playback by reducing the timer delay by half. */
+  public void speedUp() {
+<span class="nc" id="L73">    Timer timer = timerLogic.getGameTimer();</span>
+<span class="nc" id="L74">    int currentDelay = timer.getDelay();</span>
+<span class="nc" id="L75">    int newDelay = Math.max(30, currentDelay / 2);</span>
+<span class="nc" id="L76">    timer.setDelay(newDelay);</span>
+<span class="nc" id="L77">  }</span>
+
+  /** Slows down playback by doubling the timer delay. */
+  public void slowDown() {
+<span class="nc" id="L81">    Timer timer = timerLogic.getGameTimer();</span>
+<span class="nc" id="L82">    int currentDelay = timer.getDelay();</span>
+<span class="nc" id="L83">    int newDelay = Math.min(1000, currentDelay * 2);</span>
+<span class="nc" id="L84">    timer.setDelay(newDelay);</span>
+<span class="nc" id="L85">  }</span>
+
+  /** Plays the next action in the recording. */
+  public void stepForward() {
+<span class="nc bnc" id="L89" title="All 4 branches missed.">    if (currentRecording == null || currentIndex &gt;= currentRecording.getActions().size()) {</span>
+<span class="nc" id="L90">      return;</span>
+    }
+
+<span class="nc" id="L93">    gs.getTimer().stop();</span>
+<span class="nc" id="L94">    boolean wasPlaying = isPlaying;</span>
+<span class="nc" id="L95">    isPlaying = false;</span>
+
+<span class="nc" id="L97">    int nextActionTick = currentRecording.getActions().get(currentIndex).getTick();</span>
+<span class="nc" id="L98">    TimerLogic timerLogic = gs.getTimerLogic();</span>
+<span class="nc" id="L99">    int currentGameTick = timerLogic.getTick();</span>
+<span class="nc" id="L100">    int ticksPerSecond = 1000 / timerLogic.getTimer();</span>
+    
+    //Simulates all the ticks between the actions
+<span class="nc bnc" id="L103" title="All 2 branches missed.">    while (currentGameTick &lt; nextActionTick) {</span>
+<span class="nc" id="L104">      int tickInSecond = currentGameTick % ticksPerSecond;</span>
+
+<span class="nc bnc" id="L106" title="All 4 branches missed.">      if (tickInSecond == 2 || tickInSecond == 6) {</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">        for (var enemy : gs.getGame().getEnemies()) {</span>
+<span class="nc" id="L108">          enemy.chasePlayer(gs.getGame().getChap(), gs.getGame().getGameMaze());</span>
+<span class="nc" id="L109">        }</span>
+      }
+
+<span class="nc" id="L112">      timerLogic.incrementTick();</span>
+<span class="nc" id="L113">      currentGameTick = timerLogic.getTick();</span>
+<span class="nc" id="L114">    }</span>
+
+<span class="nc" id="L116">    int action = currentRecording.getActions().get(currentIndex).getType();</span>
+<span class="nc" id="L117">    c.playAction(action);</span>
+<span class="nc" id="L118">    currentIndex++;</span>
+    
+    //Update visuals
+<span class="nc" id="L121">    gs.getTimerLabel().setText(</span>
+<span class="nc" id="L122">        &quot;Level: &quot; + gs.getLevel().getLevel() + &quot; Time: &quot; + (60 - timerLogic.getCurrent()) + &quot;s&quot;);</span>
+<span class="nc" id="L123">    gs.getInventoryDisplay().updateInventory(gs.getInventory(), gs.getGame());</span>
+<span class="nc" id="L124">    gs.getMazeView().repaint();</span>
+
+<span class="nc bnc" id="L126" title="All 2 branches missed.">    if (wasPlaying) {</span>
+<span class="nc" id="L127">      play();</span>
+    }
+<span class="nc" id="L129">  }</span>
+
+  /** Plays the previous action in the recording. */
+  public void stepBackward() {
+<span class="nc bnc" id="L133" title="All 2 branches missed.">    if (currentIndex &lt;= 0) {</span>
+<span class="nc" id="L134">      return;</span>
+    }
+
+<span class="nc" id="L137">    gs.getTimer().stop();</span>
+<span class="nc" id="L138">    boolean wasPlaying = isPlaying;</span>
+<span class="nc" id="L139">    isPlaying = false;</span>
+    
+    //Create new game
+<span class="nc" id="L142">    LevelHandler levelHandler = gs.getLevel();</span>
+<span class="nc" id="L143">    int currentLevel = currentRecording.getLevel();</span>
+    
+<span class="nc" id="L145">    gs.newGame(levelHandler.changeLevel(currentLevel));</span>
+<span class="nc" id="L146">    gs.getMazeView().updateGame(gs.getGame());</span>
+
+<span class="nc" id="L148">    currentIndex--;</span>
+
+<span class="nc" id="L150">    int targetIndex = currentIndex;</span>
+<span class="nc" id="L151">    currentIndex = 0;</span>
+
+<span class="nc" id="L153">    int simulatedTick = 0;</span>
+<span class="nc" id="L154">    TimerLogic simTimerLogic = gs.getTimerLogic();</span>
+<span class="nc" id="L155">    int ticksPerSecond = 1000 / simTimerLogic.getTimer();</span>
+    
+    //Play all actions until one before current
+<span class="nc bnc" id="L158" title="All 2 branches missed.">    for (int i = 0; i &lt; targetIndex; i++) {</span>
+<span class="nc" id="L159">      int actionTick = currentRecording.getActions().get(i).getTick();</span>
+<span class="nc" id="L160">      int adjustedActionTick = actionTick;</span>
+
+<span class="nc bnc" id="L162" title="All 4 branches missed.">      if (levelHandler.getLevel() == 2 &amp;&amp; actionTick &gt;= 6000) {</span>
+<span class="nc" id="L163">        adjustedActionTick = actionTick - 6000;</span>
+      }
+      
+      //Moves the enemies
+<span class="nc bnc" id="L167" title="All 2 branches missed.">      while (simulatedTick &lt; adjustedActionTick) {</span>
+<span class="nc" id="L168">        int tickInSecond = simulatedTick % ticksPerSecond;</span>
+
+<span class="nc bnc" id="L170" title="All 4 branches missed.">        if (tickInSecond == 2 || tickInSecond == 6) {</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">          for (var enemy : gs.getGame().getEnemies()) {</span>
+<span class="nc" id="L172">            enemy.chasePlayer(gs.getGame().getChap(), gs.getGame().getGameMaze());</span>
+<span class="nc" id="L173">          }</span>
+        }
+
+<span class="nc" id="L176">        simulatedTick++;</span>
+<span class="nc" id="L177">      }</span>
+
+<span class="nc" id="L179">      int action = currentRecording.getActions().get(i).getType();</span>
+<span class="nc" id="L180">      c.playAction(action);</span>
+<span class="nc" id="L181">      currentIndex++;</span>
+    }
+    
+    //Updates timer
+<span class="nc" id="L185">    TimerLogic timerLogic = gs.getTimerLogic();</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">    if (currentIndex &gt; 0) {</span>
+<span class="nc" id="L187">      int timeAtStep = currentRecording.getActions().get(currentIndex).getTick();</span>
+<span class="nc" id="L188">      int adjustedTick = timeAtStep;</span>
+
+<span class="nc bnc" id="L190" title="All 4 branches missed.">      if (levelHandler.getLevel() == 2 &amp;&amp; timeAtStep &gt;= 6000) {</span>
+<span class="nc" id="L191">        adjustedTick = timeAtStep - 6000;</span>
+      }
+
+<span class="nc" id="L194">      int seconds = adjustedTick / ticksPerSecond;</span>
+<span class="nc" id="L195">      int remainderTicks = adjustedTick % ticksPerSecond;</span>
+
+<span class="nc" id="L197">      timerLogic.setCurrent(seconds);</span>
+<span class="nc" id="L198">      timerLogic.setTick(remainderTicks);</span>
+<span class="nc" id="L199">    } else {</span>
+<span class="nc" id="L200">      timerLogic.setCurrent(0);</span>
+<span class="nc" id="L201">      timerLogic.resetTimer();</span>
+    }
+    
+    //Update visuals
+<span class="nc" id="L205">    gs.getTimerLabel().setText(</span>
+<span class="nc" id="L206">        &quot;Level: &quot; + levelHandler.getLevel() + &quot; Time: &quot; + (60 - timerLogic.getCurrent()) + &quot;s&quot;);</span>
+<span class="nc" id="L207">    gs.getInventoryDisplay().updateInventory(gs.getInventory(), gs.getGame());</span>
+<span class="nc" id="L208">    gs.getMazeView().repaint();</span>
+
+<span class="nc bnc" id="L210" title="All 2 branches missed.">    if (wasPlaying) {</span>
+<span class="nc" id="L211">      play();</span>
+    }
+<span class="nc" id="L213">  }</span>
+
+  /** Pauses playback of the recording. */
+  public void pause() {
+<span class="nc" id="L217">    Timer timer = timerLogic.getGameTimer();</span>
+<span class="nc" id="L218">    timer.stop();</span>
+<span class="nc" id="L219">    isPlaying = false;</span>
+<span class="nc" id="L220">  }</span>
+
+  /** Resumes playback of the recording. */
+  public void play() {
+<span class="nc" id="L224">    Timer timer = timerLogic.getGameTimer();</span>
+<span class="nc" id="L225">    timer.start();</span>
+<span class="nc" id="L226">    isPlaying = true;</span>
+<span class="nc" id="L227">  }</span>
+
+  /** Returns whether a recording is currently playing. */
+  public boolean isPlaying() {
+<span class="fc" id="L231">    return isPlaying;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

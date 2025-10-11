@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Recording.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.recorder</a> &gt; <span class="el_source">Recording.java</span></div><h1>Recording.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.recorder;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Represents a recording of player actions in a game.
+ * Stores the list of actions performed and the level in which the recording was made.
+ * author Nikko Aragona, Student ID: 300665363
+ */
+public class Recording {
+  private List&lt;Action&gt; actions;
+  private int level;
+
+  /**
+   * Creates a Recording for a specific level.
+   *
+   * @param level the level number associated with this recording
+   */
+<span class="fc" id="L20">  public Recording(int level) {</span>
+<span class="fc" id="L21">    this.actions = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L22">    this.level = level;</span>
+<span class="fc" id="L23">  }</span>
+
+  /**
+   * Creates empty Recording if no level is assigned.
+   */
+<span class="fc" id="L28">  public Recording() {</span>
+<span class="fc" id="L29">    this.actions = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L30">  }</span>
+
+  /**
+   * Adds an action to the recording.
+   *
+   * @param action the action to add to the recording
+   */
+  public void addAction(Action action) {
+<span class="fc" id="L38">    actions.add(action);</span>
+<span class="fc" id="L39">  }</span>
+
+  /**
+   * Returns the level associated with this recording.
+   *
+   * @return the level number
+   */
+  public int getLevel() {
+<span class="fc" id="L47">    return level;</span>
+  }
+
+  /**
+   * Sets the level for this recording.
+   *
+   * @param level the level number to set
+   */
+  public void setLevel(int level) {
+<span class="fc" id="L56">    this.level = level;</span>
+<span class="fc" id="L57">  }</span>
+
+  /**
+   * Returns the list of actions in this recording.
+   *
+   * @return a list of action objects
+   */
+  public List&lt;Action&gt; getActions() {
+<span class="fc" id="L65">    return actions;</span>
+  }
+
+  /**
+   * Sets the actions for this recording, replacing any existing actions.
+   *
+   * @param actions the list of action objects to set
+   */
+  public void setActions(List&lt;Action&gt; actions) {
+<span class="fc" id="L74">    this.actions = new ArrayList&lt;&gt;(actions);</span>
+<span class="fc" id="L75">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

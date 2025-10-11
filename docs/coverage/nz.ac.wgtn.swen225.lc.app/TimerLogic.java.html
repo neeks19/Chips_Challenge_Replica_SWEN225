@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TimerLogic.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.app</a> &gt; <span class="el_source">TimerLogic.java</span></div><h1>TimerLogic.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.app;
+
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
+import javax.swing.Timer;
+import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.*;
+
+/**
+ * for creating the timer which displays how much time is left
+ * and is needed so that the recorder knows what tick the movement was played.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
+public class TimerLogic {
+<span class="nc" id="L18">  private static final Object InfoFieldTile = null;</span>
+  private Timer gameTimer;
+<span class="nc" id="L20">  private int tick = 0;</span>
+<span class="nc" id="L21">  private int currentTime = 0;</span>
+<span class="nc" id="L22">  private int timerSpeed = 125;</span>
+  private GameScreen screen;
+  private LevelHandler level;
+  private Game game;
+<span class="nc" id="L26">  private boolean hasInfo = false;</span>
+  private Chap chap;
+  /**
+   * TimeLogic constructor.
+   *
+   * @param screen is the GameScreen for the level
+   */
+  
+<span class="nc" id="L34">  public TimerLogic(GameScreen screen) {</span>
+<span class="nc" id="L35">    hasInfo = false;</span>
+<span class="nc" id="L36">    this.screen = screen;</span>
+<span class="nc" id="L37">    game = screen.getGame();</span>
+<span class="nc" id="L38">    level = screen.getLevel();</span>
+    // updates the game every tick (125ms)
+<span class="nc" id="L40">    this.gameTimer = new Timer(timerSpeed, e -&gt; update());</span>
+<span class="nc" id="L41">    chap = screen.getGame().getChap();</span>
+<span class="nc" id="L42">  }</span>
+
+  /**
+   * start the ticks.
+   */
+  public void startTimer() {
+<span class="nc" id="L48">    gameTimer.start();</span>
+<span class="nc" id="L49">  }</span>
+
+  /*
+   * plays the recording if its a recorded level updates the screen visuals at the
+   * start of each tick allow the player to move
+   */
+  private void update() {
+<span class="nc" id="L56">    System.out.println(level.getLevel());</span>
+    // recorded level stuff
+<span class="nc bnc" id="L58" title="All 4 branches missed.">    if (screen.getIsRecordedLevel() &amp;&amp; screen.getRecordingToPlay() != null) {</span>
+<span class="nc" id="L59">      updateRecording();</span>
+    }
+
+    // get the tile under chap
+<span class="nc" id="L63">    int x = screen.getGame().getChap().getX();</span>
+<span class="nc" id="L64">    int y = screen.getGame().getChap().getY();</span>
+<span class="nc" id="L65">    var tile = screen.getGame().getGameMaze().getTile(x, y);</span>
+
+<span class="nc bnc" id="L67" title="All 2 branches missed.">    if (tile instanceof InfoFieldTile infoTile) { // safe cast</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">      if (!hasInfo) {</span>
+<span class="nc" id="L69">        popup(infoTile);</span>
+<span class="nc" id="L70">        hasInfo = true;</span>
+      }
+    } else {
+<span class="nc" id="L73">      hasInfo = false;</span>
+    }
+
+<span class="nc bnc" id="L76" title="All 2 branches missed.">    if (screen.getController().getTime()) {</span>
+<span class="nc" id="L77">      runTimer();</span>
+    }
+<span class="nc" id="L79">  }</span>
+  
+  /**
+   * print what the info tile holds.
+   *
+   * @param tile level instructions
+   */
+  public void popup(InfoFieldTile tile) {
+<span class="nc" id="L87">    JOptionPane pane = new JOptionPane(tile.getInfo());</span>
+<span class="nc" id="L88">    JDialog dialog = pane.createDialog((java.awt.Component) null, &quot;&quot;);</span>
+<span class="nc" id="L89">    dialog.setVisible(true);</span>
+<span class="nc" id="L90">  }</span>
+
+  /**
+   *
+   * play the recording, if its finished add a popup then return to menu.
+   */
+  public void updateRecording() {
+<span class="nc" id="L97">    screen.getRp().update();</span>
+<span class="nc" id="L98">    System.out.println(getTick());</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">    if (screen.getRecordingToPlay().getActions().getLast().getTick() &lt; getTick()) {</span>
+<span class="nc" id="L100">      JOptionPane.showMessageDialog(screen, &quot;Recording finished\nPress to return&quot;);</span>
+<span class="nc" id="L101">      new MenuScreen();</span>
+<span class="nc" id="L102">      screen.dispose();</span>
+<span class="nc" id="L103">      gameTimer.stop();</span>
+    }
+<span class="nc" id="L105">  }</span>
+
+  /**
+   *
+   * update this every tick to update the game states.
+   */
+  public void runTimer() {
+
+<span class="nc" id="L113">    screen.getInventoryDisplay().updateInventory(screen.getInventory(), screen.getGame());</span>
+
+<span class="nc" id="L115">    tick++;</span>
+<span class="nc" id="L116">    screen.getMazeView().updateGame(screen.getGame());</span>
+<span class="nc" id="L117">    screen.getMazeView().repaint();</span>
+<span class="nc" id="L118">    screen.getController().setMoved(false);</span>
+
+    // on the second and sixth tick move enemies
+<span class="nc bnc" id="L121" title="All 4 branches missed.">    if (tick == 2 || tick == 6) {</span>
+<span class="nc" id="L122">      updateEnemies();</span>
+    }
+    // after 1 second worth of ticks reset tick to 0 and call updateTime()
+<span class="nc bnc" id="L125" title="All 2 branches missed.">    if (tick &gt;= (1000 / timerSpeed)) {</span>
+<span class="nc" id="L126">      updateTime();</span>
+<span class="nc" id="L127">      tick = 0;</span>
+    }
+<span class="nc" id="L129">  }</span>
+
+  /**
+   *
+   * currentTime is how many seconds have passed update screen visuals if game has
+   * been going for a minute then run onDeath popup with reason if the level is
+   * completed and its the final level then show victory screen otherwise go to
+   * the next level.
+   */
+  public void updateTime() {
+<span class="nc" id="L139">    currentTime++;</span>
+<span class="nc" id="L140">    screen.getTimerLabel()</span>
+<span class="nc" id="L141">        .setText(&quot;Level: &quot; + level.getLevel() + &quot; &quot; + &quot;Time: &quot; + (60 - currentTime) + &quot;s&quot;);</span>
+
+<span class="nc bnc" id="L143" title="All 2 branches missed.">    if (currentTime &gt;= 60) {</span>
+<span class="nc" id="L144">      gameTimer.stop();</span>
+<span class="nc" id="L145">      resetTimer();</span>
+<span class="nc" id="L146">      onDeath(&quot;Your time ran out&quot;);</span>
+    }
+
+<span class="nc bnc" id="L149" title="All 4 branches missed.">    if (level.game().isLevelComplete() &amp;&amp; level.getLevel() == 2) {</span>
+<span class="nc" id="L150">      VictoryScreen s = new VictoryScreen(game, screen.getRecorder(), screen);</span>
+<span class="nc" id="L151">      gameTimer.stop();</span>
+<span class="nc" id="L152">      screen.dispose();</span>
+<span class="nc" id="L153">      level.stopAmbient();</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">    } else if (level.game().isLevelComplete()) {</span>
+<span class="nc" id="L155">      level.getSound().playWin();</span>
+<span class="nc" id="L156">      level.stopAmbient();</span>
+<span class="nc" id="L157">      level.setLevel(level.getLevel() + 1);</span>
+<span class="nc" id="L158">      screen.newGame(level.changeLevel(level.getLevel()));</span>
+<span class="nc" id="L159">      gameTimer.restart();</span>
+
+<span class="nc" id="L161">      currentTime = 0;</span>
+    }
+<span class="nc" id="L163">  }</span>
+
+  /*
+   * make the enemy chase the player, if the enemy location == player location
+   * then make the onDeath popup window show up
+   */
+  private void updateEnemies() {
+<span class="nc bnc" id="L170" title="All 2 branches missed.">    for (Actor enemy : screen.getGame().getEnemies()) {</span>
+<span class="nc" id="L171">      enemy.chasePlayer(screen.getGame().getChap(), screen.getGame().getGameMaze());</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">      if (game.checkCollision(enemy, screen.getGame().getChap())) {</span>
+<span class="nc" id="L173">        level.getSound().playStung();</span>
+<span class="nc" id="L174">        int level = screen.getLevel().getLevel();</span>
+<span class="nc" id="L175">        screen.getRecorder().clearCurrent(level);</span>
+<span class="nc" id="L176">        onDeath(&quot;You Died&quot;);</span>
+      }
+<span class="nc" id="L178">    }</span>
+<span class="nc" id="L179">  }</span>
+
+  /**
+   * create a popup showing that player lost on yes then the level restarts on no
+   * then it disposes the current level and returns to menu.
+   *
+   * @param reason message on how the player lost
+   */
+  private void onDeath(String reason) {
+<span class="nc" id="L188">    int choice = JOptionPane.showConfirmDialog(null, &quot;Restart Level?&quot;, reason,</span>
+        JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+<span class="nc bnc" id="L190" title="All 2 branches missed.">    if (choice == JOptionPane.NO_OPTION) {</span>
+<span class="nc" id="L191">      level.stopAmbient();</span>
+<span class="nc" id="L192">      new MenuScreen();</span>
+<span class="nc" id="L193">      screen.dispose();</span>
+<span class="nc" id="L194">      gameTimer.stop();</span>
+<span class="nc" id="L195">      currentTime = 0;</span>
+    }
+<span class="nc bnc" id="L197" title="All 2 branches missed.">    if (choice == JOptionPane.YES_OPTION) {</span>
+<span class="nc" id="L198">      gameTimer.restart();</span>
+<span class="nc" id="L199">      currentTime = 0;</span>
+<span class="nc" id="L200">      screen.newGame(level.changeLevel(level.getLevel()));</span>
+    }
+<span class="nc" id="L202">  }</span>
+
+  // timer getters and setters
+  public void setTimer(Timer t) {
+<span class="nc" id="L206">    this.gameTimer = t;</span>
+<span class="nc" id="L207">  }</span>
+
+  public int getCurrent() {
+<span class="nc" id="L210">    return currentTime;</span>
+  }
+
+  public void setCurrent(int num) {
+<span class="nc" id="L214">    currentTime = num;</span>
+<span class="nc" id="L215">  }</span>
+
+  public int getTimer() {
+<span class="nc" id="L218">    return timerSpeed;</span>
+  }
+
+  public Timer getGameTimer() {
+<span class="nc" id="L222">    return gameTimer;</span>
+  }
+  
+  /**
+   * reset the ticks (10 ticks per second)
+   * update the current time (second).
+   */
+  public void updateTimer() {
+<span class="nc" id="L230">    tick = 0;</span>
+<span class="nc" id="L231">    currentTime++;</span>
+<span class="nc" id="L232">  }</span>
+
+  /**
+   * reset the whole time.
+   */
+  public void resetTimer() {
+<span class="nc" id="L238">    currentTime = 0;</span>
+<span class="nc" id="L239">    tick = 0;</span>
+<span class="nc" id="L240">  }</span>
+
+  /**
+   * return the current tick,
+   * if its on level 2, add 6000 to the tick so that they dont get played on level 1.
+   *
+   * @return tick current game tick
+   */
+  public int getTick() {
+<span class="nc" id="L249">    return (screen.getLevel().getLevel() * 6000 + (currentTime * 10) + tick) - 6000;</span>
+
+  }
+
+  /**
+   * for recorder use.
+   */
+  public void incrementTick() {
+<span class="nc" id="L257">    tick++;</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">    if (tick &gt;= (5000 / timerSpeed)) {</span>
+<span class="nc" id="L259">      updateTime();</span>
+<span class="nc" id="L260">      tick = 0;</span>
+    }
+<span class="nc" id="L262">  }</span>
+  
+  public void setTick(int tick) {
+<span class="nc" id="L265">    this.tick = tick;</span>
+<span class="nc" id="L266">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

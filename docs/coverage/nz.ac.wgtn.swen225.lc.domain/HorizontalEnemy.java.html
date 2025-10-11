@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HorizontalEnemy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">HorizontalEnemy.java</span></div><h1>HorizontalEnemy.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+/**
+ * Enemy that moves left to right in a row.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ */
+public class HorizontalEnemy extends Actor {
+
+<span class="fc" id="L9">  private boolean movingRight = true;</span>
+
+  /**
+   * Creates new enemy that moves left to right in a row.
+   *
+   * @param x X position
+   * @param y Y position
+   */
+  public HorizontalEnemy(int x, int y) {
+<span class="fc" id="L18">    super(x, y);</span>
+<span class="fc" id="L19">  }</span>
+
+  @Override
+  public void chasePlayer(Chap chap, Maze maze) {
+<span class="fc bfc" id="L23" title="All 2 branches covered.">    Direction dir = movingRight ? Direction.right : Direction.left;</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">    if (!move(dir, maze)) { // reverse direction if blocked</span>
+<span class="pc bpc" id="L25" title="1 of 2 branches missed.">      movingRight = !movingRight;</span>
+    }
+<span class="fc" id="L27">  }</span>
+  
+  /**
+   * Check enemy is moving right.
+   *
+   * @return boolean true if moving right otherwise false
+   */
+  public boolean isMovingRight() {
+<span class="fc" id="L35">    return movingRight;</span>
+  }
+
+  @Override
+<span class="fc" id="L39">  public String toString() {return &quot;HorizontalEnemy[&quot;+getX()+&quot;,&quot;+getY()+&quot;]&quot;;}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

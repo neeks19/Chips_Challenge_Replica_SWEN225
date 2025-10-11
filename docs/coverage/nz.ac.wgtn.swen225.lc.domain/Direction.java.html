@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Direction.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">Direction.java</span></div><h1>Direction.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+/**
+ * Handles the actor direction used for player and enemy movement.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ */
+<span class="fc" id="L7">public enum Direction {</span>
+  /**
+   * Up by one tile.
+   */
+<span class="fc" id="L11">  up(0, -1),</span>
+  
+  /**
+   * Down by one tile.
+   */
+<span class="fc" id="L16">  down(0, 1),</span>
+  /**
+   * Left by one tile.
+   */
+<span class="fc" id="L20">  left(-1, 0), </span>
+  /**
+   * Right by one tile.
+   */
+<span class="fc" id="L24">  right(1, 0);</span>
+
+  private final int dx;
+  private final int dy;
+
+<span class="fc" id="L29">  Direction(int dx, int dy) {</span>
+<span class="fc" id="L30">    this.dx = dx;</span>
+<span class="fc" id="L31">    this.dy = dy;</span>
+<span class="fc" id="L32">  }</span>
+
+  /**
+   * Get relative x position.
+   * 
+   * @return Integer how far left or right on the screen
+   */
+  public int dx() {
+<span class="fc" id="L40">    return dx;</span>
+  }
+
+  /**
+   * Get relative y position.
+   * 
+   * @return Integer how far up or down on the screen
+   */
+  public int dy() {
+<span class="fc" id="L49">    return dy;</span>
+  }
+
+  /**
+   * Return nearest direction to relative x and y positions.
+   * 
+   * @param dx relative x
+   * @param dy relative y
+   * @return Direction nearest direction(UP, DOWN, LEFT, RIGHT) to given x and y positions
+   */
+  public static Direction fromDelta(int dx, int dy) {
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">    for (Direction d : values()) {</span>
+<span class="fc bfc" id="L61" title="All 4 branches covered.">      if (d.dx == dx &amp;&amp; d.dy == dy)</span>
+<span class="fc" id="L62">        return d;</span>
+    }
+<span class="nc" id="L64">    return null; // invalid delta</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

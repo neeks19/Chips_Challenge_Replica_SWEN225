@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Maze.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">Maze.java</span></div><h1>Maze.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.Random;
+
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+
+/**
+ * Sets up the physical layout of game.
+ *  @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ */
+public class Maze {
+  private final Tile[][] grid;
+  private final int initialNumberOfChips;
+  private SoundEventListener soundEventListener;
+
+  /**
+   * Generates generic maze with specified number of rows, cols and starting treasure(chip) amount.
+   *
+   * @param cols Number of columns
+   * @param rows Number of rows
+   * @param initialNumberOfChips Starting treasure(chip) amount
+   * @throws IllegalArgumentException if rows, cols are less than or equal to 0,
+   *      or initialNumberOfChips is less than 0 
+   */
+<span class="fc" id="L30">  public Maze(int cols, int rows, int initialNumberOfChips) {</span>
+<span class="fc" id="L31">    checkMazeBounds(cols, rows, initialNumberOfChips);</span>
+<span class="fc" id="L32">    this.grid = new Tile[rows][cols];</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">    for (int r = 0; r &lt; rows; r++) {</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">      for (int c = 0; c &lt; cols; c++) {</span>
+<span class="fc bfc" id="L35" title="All 8 branches covered.">        if (r == 0 || r == rows - 1 || c == 0 || c == cols - 1) {</span>
+<span class="fc" id="L36">          grid[r][c] = new WallTile(); // border tiles</span>
+        } else {
+<span class="fc" id="L38">          grid[r][c] = new FreeTile(); // inside tiles</span>
+        }
+      }
+    }
+<span class="fc" id="L42">    this.initialNumberOfChips = initialNumberOfChips;</span>
+
+<span class="fc" id="L44">    int availableTiles = (rows - 2) * (cols - 2) - 1;</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">    if (initialNumberOfChips &gt; availableTiles) {</span>
+<span class="fc" id="L46">      throw new IllegalArgumentException(&quot;Not enough space in maze to place all treasure tiles!&quot;);</span>
+    }
+
+<span class="fc" id="L49">    Random rand = new Random();</span>
+<span class="fc" id="L50">    int placed = 0;</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">    while (placed &lt; initialNumberOfChips) {</span>
+<span class="fc" id="L52">      int r = rand.nextInt(rows - 2) + 1;</span>
+<span class="fc" id="L53">      int c = rand.nextInt(cols - 2) + 1;</span>
+
+      // Only place treasure on FreeTile
+<span class="pc bpc" id="L56" title="1 of 6 branches missed.">      if (grid[r][c] instanceof FreeTile &amp;&amp; !(r == 2 &amp;&amp; c == 3)) {</span>
+<span class="fc" id="L57">        grid[r][c] = new TreasureTile();</span>
+<span class="fc" id="L58">        placed++;</span>
+      }
+<span class="fc" id="L60">    }</span>
+<span class="fc" id="L61">  }</span>
+
+  /**
+   * Constructor for custom grid array.
+   *
+   * @param grid 2d array of tiles
+   * @param initialNumberOfChips starting treasure(chip) amount
+   */
+<span class="fc" id="L69">  public Maze(Tile[][] grid, int initialNumberOfChips) {</span>
+<span class="fc" id="L70">    checkMazeBounds(grid);</span>
+    // Shallow copy of grid
+<span class="fc" id="L72">    this.grid = Arrays.stream(grid).map(Tile[]::clone).toArray(Tile[][]::new);</span>
+
+    // Count TreasureTiles using streams
+<span class="fc" id="L75">    this.initialNumberOfChips = initialNumberOfChips;</span>
+<span class="fc" id="L76">  }</span>
+
+  /**
+   * Attach sound listener to maze.
+   *
+   * @param listener Sound listener for different tile interactions
+   */
+  public void setSoundEventListener(SoundEventListener listener) {
+<span class="fc" id="L84">    this.soundEventListener = listener;</span>
+<span class="fc" id="L85">  }</span>
+
+  /**
+   * Retrieve sound listener to maze, to run certain sounds specific to the maze.
+   *
+   * @return SoundEventListener Sound listener
+   */
+  public SoundEventListener getSoundEventListener() {
+<span class="fc" id="L93">    return soundEventListener;</span>
+  }
+
+  /**
+   * Retrieve the shallow copy of 2d grid array of maze.
+   *
+   * @return Tile[][] 2d array of tiles
+   */
+  public Tile[][] getTiles() {
+<span class="fc" id="L102">    return Arrays.stream(grid).map(Tile[]::clone).toArray(Tile[][]::new);</span>
+  }
+
+  /**
+   * Retrieve specific tile from maze.
+   *
+   * @param col Specific column(x position)
+   * @param row Specific row(y position)
+   * @return Tile Tile object
+   * @throws IllegalArgumentException if col, row, are less than 0,
+   *      or greater than the confines of the specific maze
+   */
+  public Tile getTile(int col, int row) {
+<span class="fc" id="L115">    checkBounds(col, row);</span>
+<span class="fc" id="L116">    return grid[row][col];</span>
+  }
+
+  /**
+   * Set specific tile in maze.
+   *
+   * @param col Specific column
+   * @param row Specific 
+   * @param tile the type of tile to be set at specific location in 2d grid array
+   * @throws IllegalArgumentException if col, row, are less than 0, 
+   *      or greater than the confines of the specific maze
+   */
+  public void setTile(int col, int row, Tile tile) {
+<span class="fc" id="L129">    checkBounds(col, row);</span>
+<span class="fc" id="L130">    grid[row][col] = tile;</span>
+<span class="fc" id="L131">  }</span>
+
+  /**
+   * Get number of columns in maze 2d array.
+   *
+   * @return Integer Number of columns
+   */
+  public int getCols() {
+<span class="fc" id="L139">    return grid[0].length;</span>
+  }
+
+  /**
+   * Get number of rows in maze 2d array.
+   *
+   * @return Integer Number of rows
+   */
+  public int getRows() {
+<span class="fc" id="L148">    return grid.length;</span>
+  }
+
+  /**
+   * Starting amount of treasures(chips) in maze.
+   *
+   * @return Integer Number of treasures(chips)
+   */
+  public int initialNumberOfChips() {
+<span class="fc" id="L157">    return initialNumberOfChips;</span>
+  }
+
+  /**
+   * Counts amount of chips on board at the time.
+   *
+   * @return Integer number of chips on board
+   */
+  public int countCurrentChips() {
+<span class="fc" id="L166">    return (int) Arrays.stream(grid).flatMap(Arrays::stream)</span>
+<span class="fc" id="L167">        .filter(t -&gt; t instanceof TreasureTile).count();</span>
+  }
+
+  /**
+   * Maze string view.
+   */
+  public String toString() {
+<span class="fc" id="L174">    StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">    for (Tile[] row : grid) {</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">      for (Tile t : row) {</span>
+<span class="pc bpc" id="L177" title="1 of 2 branches missed.">        sb.append(t == null ? '.' : t.symbol());</span>
+      }
+<span class="fc" id="L179">      sb.append(&quot;\n&quot;);</span>
+    }
+<span class="fc" id="L181">    return sb.toString();</span>
+  }
+
+  /**
+   * Calculate the number of collected treasures(chips).
+   *
+   * @return Integer Number of treasures(chips) picked up
+   */
+  public int getCollectedChips() {
+<span class="fc" id="L190">    return initialNumberOfChips - countCurrentChips();</span>
+  }
+
+  /**
+   * Check for invoking illegal tile position in maze or 
+   * actor attempting to move outside of maze bounds.
+   *
+   * @param col Specified column
+   * @param row Specified row
+   * @throws IllegalArgumentException if col, row, are less than 0, 
+   *      or greater than the confines of the specific maze
+   */
+  public void checkBounds(int col, int row) {
+<span class="fc bfc" id="L203" title="All 8 branches covered.">    if (col &lt; 0 || col &gt;= getCols() || row &lt; 0 || row &gt;= getRows()) {</span>
+<span class="fc" id="L204">      throw new IllegalArgumentException(&quot;Invalid position: (&quot; + col + &quot;,&quot; + row + &quot;)&quot;);</span>
+    }
+<span class="fc" id="L206">  }</span>
+
+  private void checkMazeBounds(int cols, int rows, int numberOfChips) {
+<span class="fc bfc" id="L209" title="All 6 branches covered.">    if (cols &lt;= 0 || rows &lt;= 0 || numberOfChips &lt; 0) {</span>
+<span class="fc" id="L210">      throw new IllegalArgumentException(&quot;Invalid parameters!&quot;);</span>
+    }
+<span class="fc" id="L212">  }</span>
+
+  private void checkMazeBounds(Tile[][] grid) {
+<span class="fc bfc" id="L215" title="All 6 branches covered.">    if (grid == null || grid.length == 0 || grid[0].length == 0</span>
+<span class="pc bpc" id="L216" title="2 of 4 branches missed.">        || !Arrays.stream(grid).allMatch(r -&gt; r.length == grid[0].length)) {</span>
+<span class="fc" id="L217">      throw new IllegalArgumentException(&quot;Invalid grid dimensions!&quot;);</span>
+    }
+
+<span class="fc" id="L220">    boolean hasNull = Arrays.stream(grid).flatMap(Arrays::stream).anyMatch(Objects::isNull);</span>
+
+<span class="fc bfc" id="L222" title="All 2 branches covered.">    if (hasNull) {</span>
+<span class="fc" id="L223">      throw new IllegalArgumentException(&quot;Grid contains uninitialised (null) tiles!&quot;);</span>
+    }
+<span class="fc" id="L225">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VerticalEnemy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">VerticalEnemy.java</span></div><h1>VerticalEnemy.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+/**
+ * Enemy that move up and down in a column.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ * 
+ */
+public class VerticalEnemy extends Actor {
+
+  private Maze maze;
+<span class="fc" id="L11">  private boolean movingDown = true;</span>
+
+  /**
+   * Creates new enemy that moves up and down in a column.
+   *
+   * @param x    X position
+   * @param y    Y position
+   * @param maze Vertical enemy maze
+   */
+  public VerticalEnemy(int x, int y, Maze maze) {
+<span class="fc" id="L21">    super(x, y);</span>
+<span class="fc" id="L22">    maze.checkBounds(x, y);</span>
+<span class="fc" id="L23">    this.maze = maze;</span>
+<span class="fc" id="L24">  }</span>
+
+  @Override
+  public void chasePlayer(Chap chap, Maze maze) {
+<span class="fc bfc" id="L28" title="All 2 branches covered.">    Direction dir = movingDown ? Direction.down : Direction.up;</span>
+<span class="fc bfc" id="L29" title="All 2 branches covered.">    if (!move(dir, maze)) { // reverse direction if blocked</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">      movingDown = !movingDown;</span>
+    }
+<span class="fc" id="L32">  }</span>
+
+  @Override
+  public String toString() {
+<span class="fc" id="L36">    return &quot;VerticalEnemy[&quot; + getX() + &quot;,&quot; + getY() + &quot;]&quot;;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SoundManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.renderer</a> &gt; <span class="el_source">SoundManager.java</span></div><h1>SoundManager.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.renderer;
+
+import javax.sound.sampled.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Manages game audio playback, including sound effects and background music.
+ *
+ * @author Ajay Kumar 300661099
+ */
+<span class="nc" id="L14">public class SoundManager {</span>
+
+    /** Stores loaded sound clips for reuse. */
+<span class="nc" id="L17">    private final Map&lt;String, Clip&gt; soundClips = new HashMap&lt;&gt;();</span>
+    /** The currently playing background music clip. */
+    private Clip backgroundClip;
+
+    // Sound file paths (relative to resources/audio/)
+    private static final String AMBIENT = &quot;audio/background3.wav&quot;;
+    private static final String MOVE = &quot;audio/soundMove.wav&quot;;
+    private static final String LOCKED_DOOR = &quot;audio/soundLocked.wav&quot;;
+    private static final String OPEN_DOOR = &quot;audio/soundOpen.wav&quot;;
+    private static final String KEY_PICKUP = &quot;audio/soundKeyPickup.wav&quot;;
+    private static final String PICKUP = &quot;audio/soundPickup.wav&quot;;
+    private static final String CHAP_STUNG = &quot;audio/soundStung.wav&quot;;
+    private static final String WIN = &quot;audio/soundWin.wav&quot;;
+
+    /**
+     * Loads a sound clip from the given resource path.
+     *
+     * @param resourcePath the path to the audio resource
+     * @return the loaded Clip
+     * @throws IOException if the resource cannot be loaded
+     * @throws UnsupportedAudioFileException if the audio format is not supported
+     * @throws LineUnavailableException if a line cannot be opened
+     */
+    private Clip loadClip(String resourcePath) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+<span class="nc bnc" id="L41" title="All 2 branches missed.">        if (soundClips.containsKey(resourcePath)) {</span>
+<span class="nc" id="L42">            return soundClips.get(resourcePath);</span>
+        }
+<span class="nc" id="L44">        try (InputStream stream = getClass().getClassLoader().getResourceAsStream(resourcePath)) {</span>
+<span class="nc bnc" id="L45" title="All 2 branches missed.">            if (stream == null) throw new IOException(&quot;Resource not found: &quot; + resourcePath);</span>
+<span class="nc" id="L46">            AudioInputStream audioStream = AudioSystem.getAudioInputStream(stream);</span>
+<span class="nc" id="L47">            Clip clip = AudioSystem.getClip();</span>
+<span class="nc" id="L48">            clip.open(audioStream);</span>
+<span class="nc" id="L49">            soundClips.put(resourcePath, clip);</span>
+<span class="nc" id="L50">            return clip;</span>
+        }
+    }
+
+    /**
+     * Plays a sound effect from the specified resource path.
+     *
+     * @param resourcePath the path to the audio resource
+     */
+    private void playSound(String resourcePath) {
+        try {
+<span class="nc" id="L61">            Clip clip = loadClip(resourcePath);</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">            if (clip.isRunning()) clip.stop();</span>
+<span class="nc" id="L63">            clip.setFramePosition(0);</span>
+<span class="nc" id="L64">            clip.start();</span>
+<span class="nc" id="L65">        } catch (Exception e) {</span>
+<span class="nc" id="L66">            e.printStackTrace();</span>
+<span class="nc" id="L67">        }</span>
+<span class="nc" id="L68">    }</span>
+
+    /**
+     * Plays the ambient background music in a loop.
+     */
+    public void playAmbient() {
+        try {
+<span class="nc bnc" id="L75" title="All 4 branches missed.">            if (backgroundClip != null &amp;&amp; backgroundClip.isRunning()) backgroundClip.stop();</span>
+<span class="nc" id="L76">            backgroundClip = loadClip(AMBIENT);</span>
+<span class="nc" id="L77">            backgroundClip.setFramePosition(0);</span>
+<span class="nc" id="L78">            FloatControl volume = (FloatControl) backgroundClip.getControl(FloatControl.Type.MASTER_GAIN);</span>
+<span class="nc" id="L79">            volume.setValue(-10.0f);</span>
+<span class="nc" id="L80">            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);</span>
+<span class="nc" id="L81">        } catch (Exception e) {</span>
+<span class="nc" id="L82">            e.printStackTrace();</span>
+<span class="nc" id="L83">        }</span>
+<span class="nc" id="L84">    }</span>
+
+    /**
+     * Stops the ambient background music if it is playing.
+     */
+    public void stopAmbient() {
+<span class="nc bnc" id="L90" title="All 4 branches missed.">        if (backgroundClip != null &amp;&amp; backgroundClip.isRunning()) backgroundClip.stop();</span>
+<span class="nc" id="L91">    }</span>
+
+    /** Plays the move sound effect. */
+<span class="nc" id="L94">    public void playMove() { playSound(MOVE); }</span>
+
+    /** Plays the locked door sound effect. */
+<span class="nc" id="L97">    public void playLockedDoor() { playSound(LOCKED_DOOR); }</span>
+
+    /** Plays the open door sound effect. */
+<span class="nc" id="L100">    public void playOpenDoor() { playSound(OPEN_DOOR); }</span>
+
+    /** Plays the key pickup sound effect. */
+<span class="nc" id="L103">    public void playKeyPickup() { playSound(KEY_PICKUP); }</span>
+
+    /** Plays the generic pickup sound effect. */
+<span class="nc" id="L106">    public void playPickup() { playSound(PICKUP); }</span>
+
+    /** Plays the sound effect when Chap is stung. */
+<span class="nc" id="L109">    public void playStung() { playSound(CHAP_STUNG); }</span>
+
+    /** Plays the win sound effect. */
+<span class="nc" id="L112">    public void playWin() { playSound(WIN); }</span>
+
+    /**
+     * Checks if any sound is currently playing.
+     *
+     * @return true if any sound clip is running, false otherwise
+     */
+    public boolean isAnySoundRunning() {
+<span class="nc" id="L120">        return soundClips.values().stream().anyMatch(Clip::isRunning);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

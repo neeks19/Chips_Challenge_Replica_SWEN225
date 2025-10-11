@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Inventory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">Inventory.java</span></div><h1>Inventory.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Used to store items and treasures(chips).
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ */
+<span class="fc" id="L10">public class Inventory {</span>
+<span class="fc" id="L11">  private final Map&lt;Colour, Integer&gt; keys = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L12">  private int chipCount = 0;</span>
+
+  /**
+   * Adds key to inventory, if there is an existing key of the same colour it increments by 1.
+   * else the key is mapped as a new key pair, with value 1
+   *
+   * @param key Key object
+   */
+  public void addKey(Key key) {
+<span class="fc" id="L21">    keys.merge(key.colour(), 1, Integer::sum);</span>
+<span class="fc" id="L22">  }</span>
+
+  /**
+   * Removes key of specified colour, or decrements number of keys of specified colour by 1.
+   *
+   * @param colour Colour of key
+   */
+  public void removeKey(Colour colour) {
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">    keys.computeIfPresent(colour, (c, count) -&gt; (count &gt; 1) ? count - 1 : null);</span>
+<span class="fc" id="L31">  }</span>
+
+  /**
+   * Inventory contains key of specific colour.
+   *
+   * @param colour Specific colour of key
+   * @return boolean true, if there is 1 or more of specified coloured keys, otherwise false
+   */
+  public boolean hasKey(Colour colour) {
+<span class="fc bfc" id="L40" title="All 2 branches covered.">    return keys.getOrDefault(colour, 0) &gt; 0;</span>
+  }
+
+  /**
+   * Increment the number of treasures(chips) by 1.
+   */
+  public void addChip() {
+<span class="fc" id="L47">    chipCount++;</span>
+<span class="fc" id="L48">  }</span>
+
+  /**
+   * Returns the number of treasures(chips) currently stored by specific inventory.
+   *
+   * @return Integer number of chips currently in inventory
+   */
+  public int collectedChipCount() {
+<span class="fc" id="L56">    return chipCount;</span>
+  }
+
+  /**
+   * Checks whether the inventory has the required amount of treasures(chips), 
+   * used for unlocking exit tile lock.
+   *
+   * @param required number of treasures(chips) required to be stored in inventory
+   *
+   * @return boolean true, if the number of chips are equivalent to the required amount,
+   *      otherwise false
+   */
+  public boolean hasAllChips(int required) {
+<span class="fc bfc" id="L69" title="All 2 branches covered.">    return chipCount == required;</span>
+  }
+
+  /**
+   * Returns stored keys.
+   *
+   * @return Map Stored keys
+   */
+  public Map&lt;Colour, Integer&gt; getKeys() {
+<span class="fc" id="L78">    return keys;</span>
+  }
+
+  /**
+   * Returns inventory as a string.
+   */
+  public String toString() {
+<span class="fc" id="L85">    return &quot;Inventory[keys=&quot; + keys + &quot;, chips=&quot; + chipCount + &quot;]&quot;;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

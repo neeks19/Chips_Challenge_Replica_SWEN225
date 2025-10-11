@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tile.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain.Tiles</a> &gt; <span class="el_source">Tile.java</span></div><h1>Tile.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain.Tiles;
+
+import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+
+/**
+ * Superclass for all tiles defined in game
+ */
+public abstract class Tile {
+  private boolean walkable;
+
+  /**
+   * Creates a new tile, specifying whether the tile can be moved on top of by an actor
+   * @param walkable Actor can move on this tile or cannot
+   */
+<span class="fc" id="L16">  public Tile(boolean walkable) {</span>
+<span class="fc" id="L17">    this.walkable = walkable;</span>
+<span class="fc" id="L18">  }</span>
+
+  /**
+   * Checks whether actor can or cannot move on this tile
+   * @param actor Player or Enemy
+   * @return boolean true, if tile is walkable, otherwise false
+   */
+  public boolean isWalkable(Actor actor) {
+<span class="fc" id="L26">    return walkable;</span>
+  }
+
+  /**
+   * Specific symbol for tile, used for J Unit testing
+   * @return char Singular character that represents tile
+   */
+  public abstract char symbol();
+
+  /**
+   * Define player or actor interaction with tile
+   * @param actor Player or enemy
+   * @param maze Specific game maze
+   * @param x Specific x position
+   * @param y Specific y position
+   */
+  public abstract void interact(Actor actor, Maze maze, int x, int y);
+
+  /**
+   * Define whether tile is exit tile or not
+   * @return boolean true, if tile is exit tile, otherwise false
+   */
+  public boolean isExit() {
+<span class="fc" id="L49">    return false;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

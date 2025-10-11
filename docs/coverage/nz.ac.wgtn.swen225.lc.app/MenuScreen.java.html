@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MenuScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.app</a> &gt; <span class="el_source">MenuScreen.java</span></div><h1>MenuScreen.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.app;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.GridLayout;
+import java.awt.Image;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+
+/**
+ * starting screen with buttons to start, load, play recording, exit game.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
+public class MenuScreen extends JFrame {
+<span class="nc" id="L24">  LevelHandler levelHandler = new LevelHandler();</span>
+<span class="nc" id="L25">  Dimension buttonSize = new Dimension(200, 50);</span>
+
+  /**
+   * create window for the menu window contains game name, start, load,
+   * loadRecording and quit buttons.
+   */
+<span class="nc" id="L31">  public MenuScreen() {</span>
+
+<span class="nc" id="L33">    setFocusable(true);</span>
+<span class="nc" id="L34">    requestFocusInWindow();</span>
+
+    // Generate application window
+<span class="nc" id="L37">    setTitle(&quot;CHIP'S CHALLENGE&quot;);</span>
+<span class="nc" id="L38">    setSize(1000, 800);</span>
+<span class="nc" id="L39">    setDefaultCloseOperation(EXIT_ON_CLOSE);</span>
+    
+<span class="nc" id="L41">    JPanel bgPanel = new JPanel(new BorderLayout()) {</span>
+<span class="nc" id="L42">      private Image background = new ImageIcon(</span>
+<span class="nc" id="L43">          getClass().getResource(&quot;/sprites/background.png&quot;)).getImage();</span>
+
+      @Override
+      protected void paintComponent(Graphics g) {
+<span class="nc" id="L47">        super.paintComponent(g);</span>
+<span class="nc" id="L48">        g.drawImage(background, 0, 0, getWidth(), getHeight(), this);</span>
+<span class="nc" id="L49">      }</span>
+    };
+    
+<span class="nc" id="L52">    setLocationRelativeTo(null);</span>
+
+    // Create panel 1 column 20 px apart
+<span class="nc" id="L55">    JPanel panel = new JPanel(new GridLayout(0, 1, 0, 20));</span>
+<span class="nc" id="L56">    panel.setBorder(BorderFactory.createEmptyBorder(50, 200, 50, 200));</span>
+
+    // Add game title to panel
+<span class="nc" id="L59">    JLabel title = new JLabel(&quot;CHIP'S CHALLENGE&quot;, SwingConstants.CENTER);</span>
+<span class="nc" id="L60">    title.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 36));</span>
+<span class="nc" id="L61">    title.setForeground(Color.WHITE);</span>
+<span class="nc" id="L62">    panel.add(title);</span>
+
+    // Add start button to panel
+<span class="nc" id="L65">    JButton startBtn = createButton(&quot;Start&quot;);</span>
+
+    // Add load game button to panel
+<span class="nc" id="L68">    JButton loadBtn = createButton(&quot;Load Game&quot;);</span>
+
+    // Add record button
+<span class="nc" id="L71">    JButton loadRecBtn = createButton(&quot;Load Recording&quot;);</span>
+
+    // Add quit button
+<span class="nc" id="L74">    JButton quitBtn = createButton(&quot;Quit&quot;);</span>
+    
+    // when button is pressed do the buttons method
+<span class="nc" id="L77">    startBtn.addActionListener(e -&gt; startLevel());</span>
+<span class="nc" id="L78">    loadBtn.addActionListener(e -&gt; loadGame());</span>
+<span class="nc" id="L79">    loadRecBtn.addActionListener(e -&gt; loadRecording());</span>
+<span class="nc" id="L80">    quitBtn.addActionListener(e -&gt; exit());</span>
+
+    // add the buttons to the panel
+<span class="nc" id="L83">    panel.add(startBtn);</span>
+<span class="nc" id="L84">    panel.add(loadBtn);</span>
+<span class="nc" id="L85">    panel.add(loadRecBtn);</span>
+<span class="nc" id="L86">    panel.add(quitBtn);</span>
+
+    // Add panel to window
+<span class="nc" id="L89">    panel.setOpaque(false);</span>
+<span class="nc" id="L90">    bgPanel.add(panel, BorderLayout.CENTER);</span>
+<span class="nc" id="L91">    add(bgPanel);</span>
+<span class="nc" id="L92">    setVisible(true);</span>
+<span class="nc" id="L93">  }</span>
+
+  /**
+   * generate buttons that are more visually appealing.
+   *
+   * @param text is what the button says
+   * @return a new button
+   * 
+   */
+  private JButton createButton(String text) {
+<span class="nc" id="L103">    JButton btn = new JButton(text);</span>
+<span class="nc" id="L104">    btn.setPreferredSize(buttonSize);</span>
+<span class="nc" id="L105">    btn.setFocusPainted(false);</span>
+<span class="nc" id="L106">    btn.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 50));</span>
+<span class="nc" id="L107">    btn.setBackground(new Color(250, 250, 0));</span>
+<span class="nc" id="L108">    btn.setForeground(Color.BLACK);</span>
+<span class="nc" id="L109">    btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));</span>
+<span class="nc" id="L110">    return btn;</span>
+  }
+
+  /**
+   *  delete this window and start recorded level.
+   */
+  public void loadRecording() {
+<span class="nc" id="L117">    levelHandler.startRecordedLevel();</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">    if (levelHandler.getData() != null) {</span>
+<span class="nc" id="L119">      this.dispose();</span>
+    }
+<span class="nc" id="L121">  }</span>
+
+  /**
+   *  delete this window and start level.
+   */
+  public void startLevel() {
+<span class="nc" id="L127">    levelHandler.startLevel();</span>
+<span class="nc" id="L128">    this.dispose();</span>
+<span class="nc" id="L129">  }</span>
+
+  /**
+   *  delete this window and start level.
+   */
+  public void loadGame() {
+<span class="nc" id="L135">    levelHandler.loadGame(null);</span>
+<span class="nc bnc" id="L136" title="All 2 branches missed.">    if (levelHandler.getData() != null) {</span>
+<span class="nc" id="L137">      this.dispose();</span>
+    }
+<span class="nc" id="L139">  }</span>
+
+  /**
+   *  quit the entire program.
+   */
+  public void exit() {
+<span class="nc" id="L145">    LevelHandler.exit();</span>
+<span class="nc" id="L146">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

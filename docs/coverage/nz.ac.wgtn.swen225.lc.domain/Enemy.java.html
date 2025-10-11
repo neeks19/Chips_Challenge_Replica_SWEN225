@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Enemy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">Enemy.java</span></div><h1>Enemy.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.PriorityQueue;
+import java.util.Set;
+
+/**
+ * Enemy actor that uses A* algorithm to follow player in game maze.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ */
+public class Enemy extends Actor {
+
+  private Maze maze;
+
+  /**
+   * Generate enemy actor.
+   *
+   * @param x    specific x position in maze
+   * @param y    specific y position in maze
+   * @param maze Enemy maze
+   */
+  public Enemy(int x, int y, Maze maze) {
+<span class="fc" id="L27">    super(x, y);</span>
+<span class="fc" id="L28">    maze.checkBounds(x, y);</span>
+<span class="fc" id="L29">    this.maze = maze;</span>
+<span class="fc" id="L30">  }</span>
+
+  /**
+   * Implements A* algorithm to follow/chase player in maze.
+   *
+   * @param chap Player actor to target
+   * @param maze Specific game maze
+   */
+  @Override
+  public void chasePlayer(Chap chap, Maze maze) {
+<span class="fc" id="L40">    List&lt;Node&gt; path = findPathToPlayer(maze, chap);</span>
+<span class="pc bpc" id="L41" title="1 of 4 branches missed.">    if (path != null &amp;&amp; path.size() &gt; 1) {</span>
+<span class="fc" id="L42">      Node nextStep = path.get(1);</span>
+
+<span class="fc" id="L44">      int dx = nextStep.x - getX();</span>
+<span class="fc" id="L45">      int dy = nextStep.y - getY();</span>
+
+<span class="fc" id="L47">      Direction dir = Direction.fromDelta(dx, dy);</span>
+<span class="fc" id="L48">      move(dir, maze);</span>
+    }
+<span class="fc" id="L50">  }</span>
+
+  // A* algorithm for enemy behavior
+  private List&lt;Node&gt; findPathToPlayer(Maze maze, Chap chap) {
+<span class="fc" id="L54">    int startX = getX();</span>
+<span class="fc" id="L55">    int startY = getY();</span>
+<span class="fc" id="L56">    int goalX = chap.getX();</span>
+<span class="fc" id="L57">    int goalY = chap.getY();</span>
+
+<span class="fc" id="L59">    PriorityQueue&lt;Node&gt; open = new PriorityQueue&lt;&gt;();</span>
+<span class="fc" id="L60">    Set&lt;Node&gt; closed = new HashSet&lt;&gt;();</span>
+
+<span class="fc" id="L62">    open.add(new Node(startX, startY, null, 0, heuristic(startX, startY, goalX, goalY)));</span>
+
+<span class="fc bfc" id="L64" title="All 2 branches covered.">    while (!open.isEmpty()) {</span>
+<span class="fc" id="L65">      Node current = open.poll();</span>
+
+<span class="fc bfc" id="L67" title="All 4 branches covered.">      if (current.x == goalX &amp;&amp; current.y == goalY) {</span>
+<span class="fc" id="L68">        List&lt;Node&gt; path = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        while (current != null) {</span>
+<span class="fc" id="L70">          path.add(current);</span>
+<span class="fc" id="L71">          current = current.parent;</span>
+        }
+<span class="fc" id="L73">        Collections.reverse(path);</span>
+<span class="fc" id="L74">        return path;</span>
+      }
+
+<span class="fc" id="L77">      closed.add(current);</span>
+
+<span class="fc bfc" id="L79" title="All 2 branches covered.">      for (int[] dir : new int[][] { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) {</span>
+<span class="fc" id="L80">        int nx = current.x + dir[0];</span>
+<span class="fc" id="L81">        int ny = current.y + dir[1];</span>
+
+<span class="pc bpc" id="L83" title="2 of 8 branches missed.">        if (nx &lt; 0 || ny &lt; 0 || nx &gt;= maze.getCols() || ny &gt;= maze.getRows())</span>
+<span class="fc" id="L84">          continue;</span>
+
+<span class="fc" id="L86">        maze.checkBounds(nx, ny);</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (!maze.getTile(nx, ny).isWalkable(this))</span>
+<span class="fc" id="L88">          continue;</span>
+
+<span class="fc" id="L90">        Node neighbor = new Node(nx, ny, current, current.g + 1, heuristic(nx, ny, goalX, goalY));</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (closed.contains(neighbor))</span>
+<span class="fc" id="L92">          continue;</span>
+
+<span class="fc" id="L94">        boolean better = true;</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        for (Node n : open) {</span>
+<span class="pc bpc" id="L96" title="1 of 4 branches missed.">          if (n.equals(neighbor) &amp;&amp; n.f() &lt;= neighbor.f()) {</span>
+<span class="fc" id="L97">            better = false;</span>
+<span class="fc" id="L98">            break;</span>
+          }
+<span class="fc" id="L100">        }</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        if (better)</span>
+<span class="fc" id="L102">          open.add(neighbor);</span>
+      }
+<span class="fc" id="L104">    }</span>
+
+<span class="fc" id="L106">    return null; // no path found</span>
+  }
+
+  private int heuristic(int x1, int y1, int x2, int y2) {
+<span class="fc" id="L110">    return Math.abs(x1 - x2) + Math.abs(y1 - y2);</span>
+  }
+
+  // Node class for A*
+<span class="fc" id="L114">  private static record Node(int x, int y, Node parent, int g, int h) implements Comparable&lt;Node&gt; {</span>
+    int f() {
+<span class="fc" id="L116">      return g + h;</span>
+    }
+
+    @Override
+    public int compareTo(Node o) {
+<span class="fc" id="L121">      return Integer.compare(this.f(), o.f());</span>
+    }
+
+    @Override
+    public boolean equals(Object o) {
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">      if (!(o instanceof Node n))</span>
+<span class="nc" id="L127">        return false;</span>
+<span class="fc bfc" id="L128" title="All 4 branches covered.">      return this.x == n.x &amp;&amp; this.y == n.y;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="fc" id="L133">      return Objects.hash(x, y);</span>
+    }
+  }
+
+  /**
+   * Enemy toString.
+   */
+  public String toString() {
+<span class="fc" id="L141">    return &quot;Enemy[x=&quot; + getX() + &quot;,y=&quot; + getY() + &quot;]&quot;;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
