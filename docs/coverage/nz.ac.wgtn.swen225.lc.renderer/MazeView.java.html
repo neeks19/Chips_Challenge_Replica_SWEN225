@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MazeView.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.renderer</a> &gt; <span class="el_source">MazeView.java</span></div><h1>MazeView.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.renderer;
+
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import nz.ac.wgtn.swen225.lc.domain.*;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
+
+/**
+ * MazeView is responsible for rendering the visible portion of the maze,
+ * including tiles, the player, and enemies, using the appropriate sprites.
+ * The view centers on the player and displays a fixed-size area.
+ *
+ * @author Ajay Kumar 300661099
+ */
+public class MazeView extends JPanel {
+ /** Number of tiles to display in both width and height (focus area). */
+ private static final int FOCUS_SIZE = 11;
+ /** Size of each tile in pixels. */
+ private static final int TILE_SIZE = 50;
+ /** Reference to the current game instance. */
+ private Game game;
+
+ /**
+  * Constructs a MazeView for the given game.
+  *
+  * @param game the game instance to render
+  */
+<span class="nc" id="L37"> public MazeView(Game game) {</span>
+<span class="nc" id="L38">  this.game = game;</span>
+<span class="nc" id="L39">  setPreferredSize(new Dimension(FOCUS_SIZE * TILE_SIZE, FOCUS_SIZE * TILE_SIZE));</span>
+<span class="nc" id="L40"> }</span>
+
+ /**
+  * Paints the maze, player, and enemies onto the panel.
+  *
+  * @param g the Graphics context to use for painting
+  */
+ @Override
+ protected void paintComponent(Graphics g) {
+<span class="nc" id="L49">  super.paintComponent(g);</span>
+<span class="nc" id="L50">  g.setColor(new Color(46, 39, 82));</span>
+<span class="nc" id="L51">  g.fillRect(0, 0, getWidth(), getHeight());</span>
+
+<span class="nc bnc" id="L53" title="All 2 branches missed.">  if (game == null) return;</span>
+
+<span class="nc" id="L55">  Actor player = game.getChap();</span>
+<span class="nc" id="L56">  Tile[][] tiles = game.getGameMaze().getTiles();</span>
+<span class="nc" id="L57">  int startRow = player.getY() - FOCUS_SIZE / 2;</span>
+<span class="nc" id="L58">  int startCol = player.getX() - FOCUS_SIZE / 2;</span>
+
+  // Draw visible tiles
+<span class="nc bnc" id="L61" title="All 2 branches missed.">  for (int y = 0; y &lt; FOCUS_SIZE; y++) {</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">   for (int x = 0; x &lt; FOCUS_SIZE; x++) {</span>
+<span class="nc" id="L63">    int tileRow = startRow + y;</span>
+<span class="nc" id="L64">    int tileCol = startCol + x;</span>
+<span class="nc" id="L65">    BufferedImage img = getTileImage(tiles, tileRow, tileCol);</span>
+<span class="nc" id="L66">    g.drawImage(img, x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);</span>
+   }
+  }
+
+  // Draw enemies with facing direction
+<span class="nc bnc" id="L71" title="All 2 branches missed.">  if (game.getEnemies() != null) {</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">   for (Actor enemy : game.getEnemies()) {</span>
+<span class="nc" id="L73">    int enemyScreenX = (enemy.getX() - startCol) * TILE_SIZE;</span>
+<span class="nc" id="L74">    int enemyScreenY = (enemy.getY() - startRow) * TILE_SIZE;</span>
+<span class="nc bnc" id="L75" title="All 8 branches missed.">    if (enemyScreenX &gt;= 0 &amp;&amp; enemyScreenX &lt; FOCUS_SIZE * TILE_SIZE &amp;&amp;</span>
+            enemyScreenY &gt;= 0 &amp;&amp; enemyScreenY &lt; FOCUS_SIZE * TILE_SIZE) {
+     String enemySpriteKey;
+<span class="nc" id="L78">     Direction facing = enemy.getFacing();</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">     if (facing == null) {</span>
+<span class="nc" id="L80">      enemySpriteKey = &quot;enemy&quot;;</span>
+     } else {
+<span class="nc bnc" id="L82" title="All 4 branches missed.">      enemySpriteKey = switch (facing) {</span>
+<span class="nc" id="L83">       case left -&gt; &quot;enemy_left&quot;;</span>
+<span class="nc" id="L84">       case right -&gt; &quot;enemy_right&quot;;</span>
+<span class="nc" id="L85">       case up -&gt; &quot;enemy_up&quot;;</span>
+<span class="nc" id="L86">       case down -&gt; &quot;enemy_down&quot;;</span>
+      };
+     }
+////     Direction face = enemy.getFacing();
+////     String enemySpriteKey = switch (face) {
+////      case LEFT -&gt; &quot;enemy_left&quot;;
+////      case RIGHT -&gt; &quot;enemy_right&quot;;
+////      case UP -&gt; &quot;enemy_up&quot;;
+////      case DOWN -&gt; &quot;enemy_down&quot;;
+////      default -&gt; &quot;enemy&quot;;
+//     };
+<span class="nc" id="L97">     BufferedImage enemyImg = SpriteLoader.getSprite(enemySpriteKey);</span>
+<span class="nc" id="L98">     g.drawImage(enemyImg, enemyScreenX, enemyScreenY, TILE_SIZE, TILE_SIZE, null);</span>
+    }
+<span class="nc" id="L100">   }</span>
+  }
+
+  // Draw player at center, facing correct direction
+<span class="nc bnc" id="L104" title="All 5 branches missed.">  String spriteKey = switch (player.getFacing()) {</span>
+<span class="nc" id="L105">   case left -&gt; &quot;player_left&quot;;</span>
+<span class="nc" id="L106">   case right -&gt; &quot;player_right&quot;;</span>
+<span class="nc" id="L107">   case up -&gt; &quot;player_up&quot;;</span>
+<span class="nc" id="L108">   case down -&gt; &quot;player_down&quot;;</span>
+<span class="nc" id="L109">   default -&gt; &quot;player&quot;;</span>
+  };
+<span class="nc" id="L111">  BufferedImage playerImg = SpriteLoader.getSprite(spriteKey);</span>
+<span class="nc" id="L112">  g.drawImage(playerImg, (FOCUS_SIZE / 2) * TILE_SIZE, (FOCUS_SIZE / 2) * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);</span>
+<span class="nc" id="L113"> }</span>
+
+ /**
+  * Returns the sprite image for the specified tile.
+  *
+  * @param tiles the 2D array of tiles
+  * @param row the row index of the tile
+  * @param col the column index of the tile
+  * @return the BufferedImage representing the tile
+  */
+ private BufferedImage getTileImage(Tile[][] tiles, int row, int col) {
+<span class="nc bnc" id="L124" title="All 8 branches missed.">  if (row &lt; 0 || col &lt; 0 || row &gt;= tiles.length || col &gt;= tiles[0].length)</span>
+<span class="nc" id="L125">   return SpriteLoader.getSprite(&quot;floor&quot;);</span>
+<span class="nc" id="L126">  Tile t = tiles[row][col];</span>
+
+<span class="nc bnc" id="L128" title="All 2 branches missed.">  if (t instanceof WallTile)</span>
+<span class="nc" id="L129">   return SpriteLoader.getSprite(&quot;wall&quot;);</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">  if (t instanceof TreasureTile)</span>
+<span class="nc" id="L131">   return SpriteLoader.getSprite(&quot;treasure&quot;);</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">  if (t instanceof ExitLockTile)</span>
+<span class="nc" id="L133">   return SpriteLoader.getSprite(&quot;exitLock&quot;);</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">  if (t instanceof ExitTile)</span>
+<span class="nc" id="L135">   return SpriteLoader.getSprite(&quot;exit&quot;);</span>
+<span class="nc bnc" id="L136" title="All 2 branches missed.">  if (t instanceof InfoFieldTile)</span>
+<span class="nc" id="L137">   return SpriteLoader.getSprite(&quot;info&quot;);</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">  if (t instanceof KeyTile keyTile)</span>
+<span class="nc" id="L139">   return SpriteLoader.getSprite(keyTile.getKey().colour() + &quot;_key&quot;);</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">  if (t instanceof LockedDoorTile doorTile)</span>
+<span class="nc" id="L141">   return SpriteLoader.getSprite(doorTile.getDoorColour() + &quot;_door&quot;);</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">  if (t instanceof FreeTile)</span>
+<span class="nc" id="L143">   return SpriteLoader.getSprite(&quot;floor&quot;);</span>
+
+<span class="nc" id="L145">  return SpriteLoader.getSprite(&quot;floor&quot;);</span>
+ }
+
+ /**
+  * Updates the game reference and repaints the view.
+  *
+  * @param game the new game instance
+  */
+ public void updateGame(Game game) {
+<span class="nc" id="L154">  this.game = game;</span>
+<span class="nc" id="L155">  repaint();</span>
+<span class="nc" id="L156"> }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

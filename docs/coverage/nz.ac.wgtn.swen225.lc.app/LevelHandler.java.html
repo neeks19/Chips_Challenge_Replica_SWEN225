@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LevelHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.app</a> &gt; <span class="el_source">LevelHandler.java</span></div><h1>LevelHandler.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.app;
+
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Inventory;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+import nz.ac.wgtn.swen225.lc.domain.SoundEventListener;
+import nz.ac.wgtn.swen225.lc.persistence.DataStorage;
+import nz.ac.wgtn.swen225.lc.persistence.Load;
+import nz.ac.wgtn.swen225.lc.persistence.Save;
+import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+import nz.ac.wgtn.swen225.lc.recorder.Recording;
+import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
+
+/**
+ * holds the levels and is used to save, load, record and play recorded levels
+ * holds the sounds to play.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
+<span class="nc" id="L21">public class LevelHandler {</span>
+<span class="nc" id="L22">  private Load load = new Load();</span>
+  private Game game;
+<span class="nc" id="L24">  private Maze maze = new Maze(10, 10, 10);</span>
+<span class="nc" id="L25">  private Inventory inv = new Inventory();</span>
+<span class="nc" id="L26">  private Chap chap = new Chap(5, 5, maze, inv);</span>
+<span class="nc" id="L27">  private Save save = new Save();</span>
+<span class="nc" id="L28">  public boolean time = true;</span>
+<span class="nc" id="L29">  private int level = 1;</span>
+<span class="nc" id="L30">  public boolean isaRecording = false;</span>
+  private DataStorage data;
+<span class="nc" id="L32">  private final SoundManager sound = new SoundManager();</span>
+<span class="nc" id="L33">  private final SoundEventListener soundListener = new SoundEventListener() {</span>
+    @Override
+    public void playMove() {
+<span class="nc" id="L36">      sound.playMove();</span>
+<span class="nc" id="L37">    }</span>
+
+    @Override
+    public void playWin() {
+<span class="nc" id="L41">      sound.playWin();</span>
+<span class="nc" id="L42">    }</span>
+
+    @Override
+    public void playPickup() {
+<span class="nc" id="L46">      sound.playPickup();</span>
+<span class="nc" id="L47">    }</span>
+
+    @Override
+    public void playKeyPickup() {
+<span class="nc" id="L51">      sound.playKeyPickup();</span>
+<span class="nc" id="L52">    }</span>
+
+    @Override
+    public void playOpenDoor() {
+<span class="nc" id="L56">      sound.playOpenDoor();</span>
+<span class="nc" id="L57">    }</span>
+
+    @Override
+    public void playLockedDoor() {
+<span class="nc" id="L61">      sound.playLockedDoor();</span>
+<span class="nc" id="L62">    }</span>
+
+    @Override
+    public void playStung() {
+<span class="nc" id="L66">      sound.playStung();</span>
+<span class="nc" id="L67">    }</span>
+
+    @Override
+    public void playAmbient() {
+<span class="nc" id="L71">      sound.playAmbient();</span>
+<span class="nc" id="L72">    }</span>
+
+  };
+  
+  /**
+   * stop the game sound from playing.
+   */
+  public void stopAmbient() {
+<span class="nc" id="L80">    sound.stopAmbient();</span>
+<span class="nc" id="L81">  }</span>
+
+  private void attachSoundToGame(Game game) {
+<span class="nc bnc" id="L84" title="All 2 branches missed.">    if (game == null) {</span>
+<span class="nc" id="L85">      return;</span>
+    }
+<span class="nc" id="L87">    game.setSoundEventListener(soundListener);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">    if (game.getGameMaze() == null) {</span>
+<span class="nc" id="L89">      return;</span>
+    }
+<span class="nc" id="L91">    game.getGameMaze().setSoundEventListener(soundListener);</span>
+<span class="nc" id="L92">  }</span>
+
+  public Chap getC() {
+<span class="nc" id="L95">    return chap;</span>
+  }
+
+  public Maze getM() {
+<span class="nc" id="L99">    return maze;</span>
+  }
+
+  /**
+   * load the recorded level and then create new GameScreen with the recording.
+   */
+  public void startRecordedLevel() {
+<span class="nc" id="L106">    isaRecording = true;</span>
+<span class="nc" id="L107">    Recording record = Recorder.loadRecordingFromFile();</span>
+<span class="nc" id="L108">    this.level = record.getLevel();</span>
+<span class="nc" id="L109">    data = load.load(&quot;src/main/resources/levels/level&quot; + (level) + &quot;.json&quot;);</span>
+<span class="nc" id="L110">    Recorder r = new Recorder();</span>
+<span class="nc" id="L111">    r.setCurrent(record);</span>
+<span class="nc" id="L112">    setGame(data.getGame());</span>
+<span class="nc" id="L113">    attachSoundToGame(game());</span>
+<span class="nc" id="L114">    GameScreen s = new GameScreen(game(), this, isaRecording, record);</span>
+<span class="nc" id="L115">    isaRecording = false;</span>
+<span class="nc" id="L116">  }</span>
+
+  /**
+   * start game from the first level.
+   */
+  public void startLevel() {
+
+<span class="nc" id="L123">    DataStorage d = load.load(&quot;src/main/resources/levels/level1.json&quot;);</span>
+<span class="nc" id="L124">    level = getLevel();</span>
+<span class="nc" id="L125">    setGame(d.getGame());</span>
+<span class="nc" id="L126">    attachSoundToGame(d.getGame());</span>
+<span class="nc" id="L127">    sound.playAmbient();</span>
+<span class="nc" id="L128">    new GameScreen(game(), this);</span>
+<span class="nc" id="L129">    isaRecording = false;</span>
+<span class="nc" id="L130">  }</span>
+
+  /**
+   * load a saved level from persistence.
+   */
+  public void loadGame(GameScreen screen) {
+<span class="nc" id="L136">    data = load.loadSave();</span>
+<span class="nc" id="L137">    System.out.println(data.getGame());</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">    if (data != null) {</span>
+<span class="nc" id="L139">      level = data.getLevel() ;</span>
+<span class="nc" id="L140">      setGame(data.getGame());</span>
+<span class="nc" id="L141">      attachSoundToGame(data.getGame());</span>
+<span class="nc" id="L142">      sound.playAmbient();</span>
+<span class="nc" id="L143">      new GameScreen(game(), this);</span>
+<span class="nc" id="L144">      isaRecording = false;</span>
+<span class="nc" id="L145">      screen.dispose();</span>
+    }
+    
+    
+<span class="nc" id="L149">  }</span>
+
+  /**
+   * used to change the current level by changing GameScreens Game.
+   *
+   * @param num   new level number
+   * @return Game holds game state
+   */
+  public Game changeLevel(int num) {
+<span class="nc" id="L158">    String s = &quot;src/main/resources/levels/level&quot; + (num) + &quot;.json&quot;;</span>
+<span class="nc" id="L159">    DataStorage d = load.load(s);</span>
+<span class="nc" id="L160">    level = num;</span>
+<span class="nc" id="L161">    setGame(d.getGame());</span>
+<span class="nc" id="L162">    attachSoundToGame(d.getGame());</span>
+<span class="nc" id="L163">    return game();</span>
+  }
+
+  /**
+   * use persistence to save the game.
+   */
+  public void save() {
+<span class="nc" id="L170">    save.setLevel(getLevel());</span>
+<span class="nc" id="L171">    save.selectSave(game);</span>
+<span class="nc" id="L172">  }</span>
+
+  /**
+   * get the current game.
+   *
+   * @return game
+   */
+  public Game game() {
+<span class="nc" id="L180">    return game;</span>
+  }
+
+  public void setGame(Game g) {
+<span class="nc" id="L184">    this.game = g;</span>
+<span class="nc" id="L185">  }</span>
+
+  /**
+   * exit the entire program.
+   */
+  public static void exit() {
+<span class="nc" id="L191">    System.exit(0);</span>
+<span class="nc" id="L192">  }</span>
+
+  public int getLevel() {
+<span class="nc" id="L195">    return level;</span>
+  }
+
+  public void setLevel(int num) {
+<span class="nc" id="L199">    level = num;</span>
+<span class="nc" id="L200">  }</span>
+
+  public SoundEventListener getSound() {
+<span class="nc" id="L203">    return soundListener;</span>
+  }
+  
+  public DataStorage getData() {
+<span class="nc" id="L207">    DataStorage s = new DataStorage();</span>
+<span class="nc" id="L208">    s = data;</span>
+<span class="nc" id="L209">    data = null;</span>
+<span class="nc" id="L210">    return s;</span>
+    
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

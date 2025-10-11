@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Recorder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.recorder</a> &gt; <span class="el_source">Recorder.java</span></div><h1>Recorder.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.recorder;
+
+import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JFileChooser;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+/**
+ * Recorder class to save player actions as recordings.
+ * Provides methods to convert recordings to JSON and vice versa,
+ * and to save/load recordings from files.
+ * author Nikko Aragona, Student ID: 300665363
+ */
+public class Recorder {
+  private Recording current;
+  private boolean isRecording;
+
+  /**
+   * Constructs a new Recorder object.
+   * Recording is inactive by default.
+   */
+<span class="fc" id="L29">  public Recorder() {</span>
+<span class="fc" id="L30">    isRecording = false;</span>
+<span class="fc" id="L31">  }</span>
+
+  /**
+   * Starts recording for the specified level.
+   *
+   * @param level the level number to associate with this recording
+   */
+  public void startRecording(int level) {
+<span class="fc" id="L39">    this.current = new Recording(level);</span>
+<span class="fc" id="L40">    isRecording = true;</span>
+<span class="fc" id="L41">  }</span>
+
+  /** Stops the current recording. */
+  public void stopRecording() {
+<span class="fc" id="L45">    isRecording = false;</span>
+<span class="fc" id="L46">  }</span>
+
+  /** Continues recording if it was previously stopped. */
+  public void continueRecording() {
+<span class="fc" id="L50">    isRecording = true;</span>
+<span class="fc" id="L51">  }</span>
+
+  /**
+   * Clears the current recording and starts a new one for the specified level.
+   *
+   * @param level the level number to associate with the new recording
+   */
+  public void clearCurrent(int level) {
+<span class="fc" id="L59">    this.current = new Recording(level);</span>
+<span class="fc" id="L60">  }</span>
+
+  /**
+   * Records an action during gameplay.
+   *
+   * @param act the key code representing the action
+   * @param tick the tick number at which the action occurred
+   */
+  public void recordAction(int act, int tick) {
+<span class="fc bfc" id="L69" title="All 2 branches covered.">    if (isRecording) {</span>
+<span class="fc" id="L70">      Action action = new Action(act, tick);</span>
+<span class="fc" id="L71">      current.addAction(action);</span>
+<span class="fc" id="L72">      System.out.println(action.toString());</span>
+    }
+<span class="fc" id="L74">  }</span>
+
+  /** Prints the current recording in JSON format to the console. */
+  public void printRecording() {
+<span class="nc bnc" id="L78" title="All 2 branches missed.">    if (current != null) {</span>
+<span class="nc" id="L79">      System.out.println(recordingToJson(current).toString());</span>
+    } else {
+<span class="nc" id="L81">      System.out.println(&quot;No recording available.&quot;);</span>
+    }
+<span class="nc" id="L83">  }</span>
+
+  /**
+   * Returns the current recording.
+   *
+   * @return the recording currently stored
+   */
+  public Recording getCurrent() {
+<span class="fc" id="L91">    return current;</span>
+  }
+
+  /**
+   * Sets the current recording.
+   *
+   * @param record the recording to set as current
+   */
+  public void setCurrent(Recording record) {
+<span class="fc" id="L100">    current = record;</span>
+<span class="fc" id="L101">  }</span>
+  
+  /**
+   * Returns if it is recording
+   *
+   * @return isRecording boolean
+   */
+  public boolean getIsRecording() {
+<span class="fc" id="L109">    return isRecording;</span>
+  }
+
+  /**
+   * Converts a recording to a jsonObject.
+   *
+   * @param record the recording to convert
+   * @return a jsonObject representing the recording
+   */
+  private JsonObject recordingToJson(Recording record) {
+<span class="nc" id="L119">    JsonObject json = new JsonObject();</span>
+<span class="nc" id="L120">    json.addProperty(&quot;level&quot;, record.getLevel());</span>
+
+<span class="nc" id="L122">    JsonArray actions = new JsonArray();</span>
+    
+    //Creates each action into own jsonObject
+<span class="nc bnc" id="L125" title="All 2 branches missed.">    for (Action action : record.getActions()) {</span>
+<span class="nc" id="L126">      JsonObject jsonAction = new JsonObject();</span>
+<span class="nc" id="L127">      jsonAction.addProperty(&quot;type&quot;, action.getType());</span>
+<span class="nc" id="L128">      jsonAction.addProperty(&quot;tick&quot;, action.getTick());</span>
+<span class="nc" id="L129">      actions.add(jsonAction);</span>
+<span class="nc" id="L130">    }</span>
+
+<span class="nc" id="L132">    json.add(&quot;Actions&quot;, actions);</span>
+<span class="nc" id="L133">    return json;</span>
+  }
+
+  /**
+   * Converts a jsonObject to a recording.
+   *
+   * @param json the JSON object representing a recording
+   * @return the {@code Recording} created from the JSON object
+   */
+  private static Recording jsonToRecording(JsonObject json) {
+<span class="nc" id="L143">    Recording record = new Recording();</span>
+<span class="nc" id="L144">    List&lt;Action&gt; actions = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L145">    record.setLevel(json.get(&quot;level&quot;).getAsInt());</span>
+
+<span class="nc" id="L147">    JsonArray jsonActions = json.getAsJsonArray(&quot;Actions&quot;);</span>
+    
+    //Parses each action and adds it to the record
+<span class="nc bnc" id="L150" title="All 2 branches missed.">    for (int i = 0; i &lt; jsonActions.size(); i++) {</span>
+<span class="nc" id="L151">      JsonObject jsonAction = jsonActions.get(i).getAsJsonObject();</span>
+<span class="nc" id="L152">      int type = jsonAction.get(&quot;type&quot;).getAsInt();</span>
+<span class="nc" id="L153">      int tick = jsonAction.get(&quot;tick&quot;).getAsInt();</span>
+<span class="nc" id="L154">      actions.add(new Action(type, tick));</span>
+    }
+
+<span class="nc" id="L157">    record.setActions(actions);</span>
+<span class="nc" id="L158">    return record;</span>
+  }
+
+  /** Saves the current recording to a JSON file selected by the user. */
+  public void saveRecordingToFile() {
+<span class="nc bnc" id="L163" title="All 2 branches missed.">    if (current == null) {</span>
+<span class="nc" id="L164">      System.out.print(&quot;No recording available.&quot;);</span>
+<span class="nc" id="L165">      return;</span>
+    }
+
+<span class="nc" id="L168">    JFileChooser fileChooser = new JFileChooser();</span>
+<span class="nc" id="L169">    fileChooser.setDialogTitle(&quot;Save recording&quot;);</span>
+
+<span class="nc" id="L171">    int userSelection = fileChooser.showSaveDialog(null);</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">    if (userSelection == JFileChooser.APPROVE_OPTION) {</span>
+<span class="nc" id="L173">      String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();</span>
+
+<span class="nc bnc" id="L175" title="All 2 branches missed.">      if (!filePath.toLowerCase().endsWith(&quot;.json&quot;)) {</span>
+<span class="nc" id="L176">        filePath += &quot;.json&quot;;</span>
+      }
+
+<span class="nc" id="L179">      String jsonString = recordingToJson(current).toString();</span>
+
+<span class="nc" id="L181">      try (FileWriter writer = new FileWriter(filePath)) {</span>
+<span class="nc" id="L182">        writer.write(jsonString);</span>
+<span class="nc" id="L183">        System.out.println(&quot;Recording saved to &quot; + filePath);</span>
+<span class="nc" id="L184">      } catch (IOException e) {</span>
+<span class="nc" id="L185">        System.out.println(&quot;Error saving recording: &quot; + e.getMessage());</span>
+<span class="nc" id="L186">      }</span>
+<span class="nc" id="L187">    } else {</span>
+<span class="nc" id="L188">      System.out.println(&quot;Saving cancelled.&quot;);</span>
+    }
+<span class="nc" id="L190">  }</span>
+
+  /**
+   * Loads a recording from a JSON file selected by the user.
+   *
+   * @return the recording loaded from the file, or null if loading failed
+   */
+  public static Recording loadRecordingFromFile() {
+<span class="nc" id="L198">    JFileChooser fileChooser = new JFileChooser();</span>
+<span class="nc" id="L199">    fileChooser.setDialogTitle(&quot;Open recording&quot;);</span>
+
+<span class="nc" id="L201">    int userSelection = fileChooser.showOpenDialog(null);</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">    if (userSelection == JFileChooser.APPROVE_OPTION) {</span>
+<span class="nc" id="L203">      String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();</span>
+
+<span class="nc" id="L205">      try (FileReader reader = new FileReader(filePath)) {</span>
+<span class="nc" id="L206">        JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();</span>
+<span class="nc" id="L207">        Recording record = jsonToRecording(json);</span>
+<span class="nc" id="L208">        System.out.println(&quot;Recording loaded from &quot; + filePath);</span>
+<span class="nc" id="L209">        return record;</span>
+<span class="nc" id="L210">      } catch (IOException e) {</span>
+<span class="nc" id="L211">        System.out.println(&quot;Error loading recording: &quot; + e.getMessage());</span>
+      }
+<span class="nc" id="L213">    } else {</span>
+<span class="nc" id="L214">      System.out.println(&quot;Loading cancelled.&quot;);</span>
+    }
+
+<span class="nc" id="L217">    return null;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

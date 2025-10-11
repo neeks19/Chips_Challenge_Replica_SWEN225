@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Load.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.persistence</a> &gt; <span class="el_source">Load.java</span></div><h1>Load.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.persistence;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import javax.swing.JFileChooser;
+import nz.ac.wgtn.swen225.lc.domain.Actor;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Colour;
+import nz.ac.wgtn.swen225.lc.domain.Enemy;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Inventory;
+import nz.ac.wgtn.swen225.lc.domain.Key;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitLockTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.ExitTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.FreeTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.InfoFieldTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.KeyTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.LockedDoorTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.Tile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.TreasureTile;
+import nz.ac.wgtn.swen225.lc.domain.Tiles.WallTile;
+
+/**
+ * Load is responsible for loading all relevant game information given a level
+ * in .json format.
+ *
+ * @author Matthew Huang 300660875
+ */
+<span class="nc" id="L34">public class Load {</span>
+  /**
+   * Prompts user to select a file, then calls load method given the string of the
+   * selected file.
+   *
+   * @return Returns a DataStorage object.
+   */
+  public static DataStorage loadSave() {
+<span class="nc" id="L42">    JFileChooser fileChooser = new JFileChooser();</span>
+<span class="nc" id="L43">    fileChooser.setDialogTitle(&quot;Specify location to load file:&quot;);</span>
+<span class="nc" id="L44">    int userSelection = fileChooser.showSaveDialog(null);</span>
+
+<span class="nc bnc" id="L46" title="All 2 branches missed.">    if (userSelection == JFileChooser.APPROVE_OPTION) {</span>
+<span class="nc" id="L47">      String filePath = fileChooser.getSelectedFile().getAbsolutePath().trim();</span>
+<span class="nc" id="L48">      return load(filePath);</span>
+    }
+
+<span class="nc" id="L51">    throw new IllegalArgumentException(&quot;Exception: file not selected!&quot;);</span>
+  }
+
+  /**
+   * Returns a DataStorage class containing all relevant game information.
+   *
+   * @param file File path in a string format.
+   * @return Returns a DataStorage object.
+   */
+  public static DataStorage load(String file) {
+    try {
+<span class="fc" id="L62">      FileReader reader = new FileReader(file);</span>
+<span class="fc" id="L63">      JsonObject jsonObject = new Gson().fromJson(reader, JsonObject.class);</span>
+<span class="fc" id="L64">      reader.close();</span>
+
+<span class="fc" id="L66">      JsonObject gameObject = jsonObject.getAsJsonObject(&quot;game&quot;);</span>
+<span class="fc" id="L67">      int currentLevel = jsonObject.get(&quot;level&quot;).getAsInt();</span>
+<span class="fc" id="L68">      JsonObject mazeObject = gameObject.getAsJsonObject(&quot;maze&quot;);</span>
+
+<span class="fc" id="L70">      JsonArray mazeGrid = mazeObject.getAsJsonArray(&quot;grid&quot;);</span>
+<span class="fc" id="L71">      Tile[][] grid = parseGrid(mazeGrid);</span>
+<span class="fc" id="L72">      int initialChipCount = mazeObject.get(&quot;initialNumberOfChips&quot;).getAsInt();</span>
+
+<span class="fc" id="L74">      JsonObject chapObject = gameObject.getAsJsonObject(&quot;chap&quot;);</span>
+<span class="fc" id="L75">      JsonObject chapInventory = chapObject.getAsJsonObject(&quot;inventory&quot;);</span>
+<span class="fc" id="L76">      JsonArray enemyObject = gameObject.getAsJsonArray(&quot;enemies&quot;);</span>
+
+<span class="fc" id="L78">      ArrayList&lt;Actor&gt; enemies = parseEnemies(enemyObject);</span>
+
+<span class="fc" id="L80">      int chapX = chapObject.get(&quot;x&quot;).getAsInt();</span>
+<span class="fc" id="L81">      int chapY = chapObject.get(&quot;y&quot;).getAsInt();</span>
+
+<span class="fc" id="L83">      Inventory inv = new Gson().fromJson(chapInventory, Inventory.class);</span>
+<span class="fc" id="L84">      Maze maze = new Maze(grid, initialChipCount);</span>
+<span class="fc" id="L85">      Chap chap = new Chap(chapX, chapY, maze, inv);</span>
+<span class="fc" id="L86">      Game game = new Game(maze, chap, enemies);</span>
+
+<span class="fc" id="L88">      DataStorage ds = new DataStorage();</span>
+<span class="fc" id="L89">      ds.setGame(game, currentLevel);</span>
+
+<span class="fc" id="L91">      return ds;</span>
+
+<span class="fc" id="L93">    } catch (IOException e) {</span>
+<span class="fc" id="L94">      System.out.println(&quot;Load Exception: &quot; + e);</span>
+
+    }
+<span class="fc" id="L97">    return null;</span>
+  }
+
+  /**
+   * Parses a tile array in the JSON file then returns it.
+   *
+   * @param mazeGrid JsonArray existing within the maze object.
+   * @return Returns a Tile[][].
+   */
+  public static Tile[][] parseGrid(JsonArray mazeGrid) {
+<span class="fc" id="L107">    int rows = mazeGrid.size();</span>
+<span class="fc" id="L108">    int cols = mazeGrid.get(0).getAsJsonArray().size();</span>
+<span class="fc" id="L109">    Tile[][] grid = new Tile[rows][cols];</span>
+
+<span class="fc bfc" id="L111" title="All 2 branches covered.">    for (int row = 0; row &lt; rows; row++) {</span>
+<span class="fc" id="L112">      JsonArray rowGrid = mazeGrid.get(row).getAsJsonArray();</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">      for (int col = 0; col &lt; cols; col++) {</span>
+<span class="fc" id="L114">        String tileName = rowGrid.get(col).getAsString();</span>
+<span class="fc" id="L115">        grid[row][col] = getTileType(tileName);</span>
+      }
+    }
+
+<span class="fc" id="L119">    return grid;</span>
+  }
+
+  /**
+   * Parses an array list of enemies in the JSON file then returns it.
+   *
+   * @param enemyArray JsonArray existing within the game object.
+   * @return Returns an array list of actors.
+   */
+  public static ArrayList&lt;Actor&gt; parseEnemies(JsonArray enemyArray) {
+<span class="fc" id="L129">    int rows = enemyArray.size();</span>
+<span class="fc" id="L130">    ArrayList&lt;Actor&gt; enemies = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">    for (int row = 0; row &lt; rows; row++) {</span>
+<span class="nc" id="L132">      JsonObject enemyObject = enemyArray.get(row).getAsJsonObject();</span>
+<span class="nc" id="L133">      Enemy enemy = new Gson().fromJson(enemyObject, Enemy.class);</span>
+<span class="nc" id="L134">      enemies.add(enemy);</span>
+    }
+
+<span class="fc" id="L137">    return enemies;</span>
+  }
+
+  /**
+   * Returns a tile depending on the tile name string in the JSON file.
+   *
+   * @param tileName String of the tile name.
+   * @return Returns a tile.
+   */
+  public static Tile getTileType(String tileName) {
+<span class="fc bfc" id="L147" title="All 2 branches covered.">    if (tileName.contains(&quot;InfoTile&quot;)) {</span>
+<span class="fc" id="L148">      String info = tileName.substring(tileName.indexOf(&quot;[&quot;) + 1, tileName.indexOf(&quot;]&quot;));</span>
+<span class="fc" id="L149">      return new InfoFieldTile(info);</span>
+    }
+<span class="fc bfc" id="L151" title="All 2 branches covered.">    if (tileName.contains(&quot;KeyTile&quot;)) {</span>
+<span class="fc" id="L152">      String keyColour = tileName.substring(tileName.lastIndexOf(&quot;[&quot;) + 1, tileName.indexOf(&quot;]&quot;));</span>
+<span class="fc" id="L153">      Key key = new Key(Colour.valueOf(keyColour));</span>
+<span class="fc" id="L154">      return new KeyTile(key);</span>
+    }
+<span class="fc bfc" id="L156" title="All 2 branches covered.">    if (tileName.contains(&quot;LockedDoorTile&quot;)) {</span>
+<span class="fc" id="L157">      String doorColour = tileName.substring(tileName.indexOf(&quot;[&quot;) + 1, tileName.indexOf(&quot;]&quot;));</span>
+<span class="fc" id="L158">      return new LockedDoorTile(Colour.valueOf(doorColour));</span>
+    }
+
+<span class="fc bfc" id="L161" title="All 6 branches covered.">    switch (tileName) {</span>
+      case &quot;ExitLockTile&quot;:
+<span class="fc" id="L163">        return new ExitLockTile();</span>
+
+      case &quot;ExitTile&quot;:
+<span class="fc" id="L166">        return new ExitTile();</span>
+
+      case &quot;FreeTile&quot;:
+<span class="fc" id="L169">        return new FreeTile();</span>
+
+      case &quot;TreasureTile&quot;:
+<span class="fc" id="L172">        return new TreasureTile();</span>
+
+      case &quot;WallTile&quot;:
+<span class="fc" id="L175">        return new WallTile();</span>
+
+      default:
+<span class="fc" id="L178">        throw new IllegalArgumentException(&quot;Exception: Tile not detected! &quot;);</span>
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,47 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+lc,nz.ac.wgtn.swen225.lc.app,Controller,453,0,62,0,106,0,45,0,14,0
+lc,nz.ac.wgtn.swen225.lc.app,Main,6,0,0,0,3,0,2,0,2,0
+lc,nz.ac.wgtn.swen225.lc.app,InventoryDisplay,159,0,14,0,37,0,9,0,2,0
+lc,nz.ac.wgtn.swen225.lc.app,MenuScreen,224,0,4,0,54,0,12,0,10,0
+lc,nz.ac.wgtn.swen225.lc.app,GameScreen,577,0,4,0,117,0,24,0,22,0
+lc,nz.ac.wgtn.swen225.lc.app,LevelHandler.new SoundEventListener() {...},46,0,0,0,17,0,9,0,9,0
+lc,nz.ac.wgtn.swen225.lc.app,VictoryScreen,143,0,0,0,32,0,5,0,5,0
+lc,nz.ac.wgtn.swen225.lc.app,LevelHandler,277,0,6,0,74,0,20,0,17,0
+lc,nz.ac.wgtn.swen225.lc.app,GameListener,178,0,24,0,52,0,15,0,3,0
+lc,nz.ac.wgtn.swen225.lc.app,GameScreen.new JPanel() {...},33,0,0,0,7,0,2,0,2,0
+lc,nz.ac.wgtn.swen225.lc.app,TimerLogic,485,0,36,0,114,0,39,0,21,0
+lc,nz.ac.wgtn.swen225.lc.app,MenuScreen.new JPanel() {...},33,0,0,0,6,0,2,0,2,0
+lc,nz.ac.wgtn.swen225.lc.domain,Key,0,13,0,0,0,3,0,3,0,3
+lc,nz.ac.wgtn.swen225.lc.domain,Enemy,0,303,4,30,0,52,4,18,0,5
+lc,nz.ac.wgtn.swen225.lc.domain,Game,7,130,1,7,3,24,3,16,2,13
+lc,nz.ac.wgtn.swen225.lc.domain,HorizontalEnemy,2,36,1,5,0,9,1,6,0,4
+lc,nz.ac.wgtn.swen225.lc.domain,Inventory,6,75,1,5,0,14,1,12,0,10
+lc,nz.ac.wgtn.swen225.lc.domain,Actor,0,93,3,11,0,27,3,11,0,7
+lc,nz.ac.wgtn.swen225.lc.domain,Maze,3,363,4,50,0,61,4,45,0,22
+lc,nz.ac.wgtn.swen225.lc.domain,Colour,0,27,0,0,0,5,0,1,0,1
+lc,nz.ac.wgtn.swen225.lc.domain,Enemy.Node,2,67,1,5,1,6,1,7,0,5
+lc,nz.ac.wgtn.swen225.lc.domain,VerticalEnemy,0,42,0,6,0,10,0,6,0,3
+lc,nz.ac.wgtn.swen225.lc.domain,Chap,1,30,0,0,1,8,1,4,1,4
+lc,nz.ac.wgtn.swen225.lc.domain,Direction,2,78,1,5,1,14,1,7,0,5
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,LockedDoorTile,0,75,0,12,0,19,0,12,0,6
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,ExitTile,0,26,0,2,0,10,0,7,0,6
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,FreeTile,0,9,0,0,0,5,0,4,0,4
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,WallTile,0,13,0,0,0,5,0,4,0,4
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,InfoFieldTile,0,23,0,2,0,9,0,6,0,5
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,TreasureTile,0,33,0,4,0,11,0,6,0,4
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,Tile,0,11,0,0,0,5,0,3,0,3
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,ExitLockTile,0,45,0,6,0,11,0,8,0,5
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,KeyTile,0,44,0,4,0,13,0,7,0,5
+lc,nz.ac.wgtn.swen225.lc.domain.Tiles,VoidTile,0,13,0,0,0,5,0,4,0,4
+lc,nz.ac.wgtn.swen225.lc.persistence,TileTypeAdapter,2,9,0,0,1,3,1,2,1,2
+lc,nz.ac.wgtn.swen225.lc.persistence,DataStorage,0,41,0,0,0,17,0,11,0,11
+lc,nz.ac.wgtn.swen225.lc.persistence,Save,34,47,4,0,11,15,3,3,1,3
+lc,nz.ac.wgtn.swen225.lc.persistence,Load,48,272,3,17,11,55,4,14,2,4
+lc,nz.ac.wgtn.swen225.lc.recorder,Recorder,233,59,14,2,61,21,12,10,5,9
+lc,nz.ac.wgtn.swen225.lc.recorder,RecordingPlayer,488,19,48,0,115,8,32,3,8,3
+lc,nz.ac.wgtn.swen225.lc.recorder,Action,0,32,0,0,0,7,0,4,0,4
+lc,nz.ac.wgtn.swen225.lc.recorder,Recording,0,42,0,0,0,15,0,7,0,7
+lc,nz.ac.wgtn.swen225.lc.renderer,MazeView,292,0,53,0,66,0,33,0,4,0
+lc,nz.ac.wgtn.swen225.lc.renderer,SpriteLoader,38,0,2,0,9,0,4,0,3,0
+lc,nz.ac.wgtn.swen225.lc.renderer,SoundManager,153,0,14,0,39,0,20,0,13,0
+lc,nz.ac.wgtn.swen225.lc.fuzz,LevelLoader,3,0,0,0,1,0,1,0,1,0

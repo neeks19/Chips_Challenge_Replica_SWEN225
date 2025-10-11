@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Action.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.recorder</a> &gt; <span class="el_source">Action.java</span></div><h1>Action.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.recorder;
+
+/**
+ * Represents an action performed by the player during the game.
+ * Each action stores both the type of action (key pressed)
+ * and the tick (time) at which it occurred.
+ * author Nikko Aragona, Student ID: 300665363
+ */
+public class Action {
+
+  private final int type;
+  private final int tick;
+
+  /**
+   * Creates a Action with the specified type and tick.
+   *
+   * @param type the action type, representing the key pressed
+   * @param tick the game tick at which this action occurred
+   */
+<span class="fc" id="L20">  public Action(int type, int tick) {</span>
+<span class="fc" id="L21">    this.type = type;</span>
+<span class="fc" id="L22">    this.tick = tick;</span>
+<span class="fc" id="L23">  }</span>
+
+  /**
+   * Returns the action type.
+   *
+   * @return the type of this action
+   */
+  public int getType() {
+<span class="fc" id="L31">    return type;</span>
+  }
+
+  /**
+   * Returns the tick value representing when this action occurred.
+   *
+   * @return the tick of this action
+   */
+  public int getTick() {
+<span class="fc" id="L40">    return tick;</span>
+  }
+
+  /**
+   * Returns a string representation of this action, used for saving to JSON.
+   *
+   * @return a formatted string containing the action type and tick
+   */
+  @Override
+  public String toString() {
+<span class="fc" id="L50">    return String.format(&quot;Action{type=%d, tick=%d}&quot;, type, tick);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

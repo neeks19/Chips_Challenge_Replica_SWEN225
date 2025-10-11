@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.app</a> &gt; <span class="el_source">GameScreen.java</span></div><h1>GameScreen.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.app;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.GridLayout;
+import java.awt.Image;
+import javax.swing.*;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+import nz.ac.wgtn.swen225.lc.recorder.Recording;
+import nz.ac.wgtn.swen225.lc.recorder.RecordingPlayer;
+import nz.ac.wgtn.swen225.lc.renderer.MazeView;
+
+/**
+ *
+ * this creates a window for the game to be played includes game panel and side.
+ * panel (timer, inventory and buttons)
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
+public class GameScreen extends JFrame {
+  private Game game;
+<span class="nc" id="L26">  private Recorder recorder = new Recorder();</span>
+  private Controller controller;
+  private MazeView mazeView;
+  private LevelHandler level;
+  private GameListener actions;
+  // inventory
+  private JPanel inventory;
+<span class="nc" id="L33">  private InventoryDisplay inventoryDisplay = new InventoryDisplay();</span>
+  private JPanel rightPanel, bottomPanel;
+  // time items
+  private TimerLogic timerLogic;
+  private JLabel timerLabel;
+
+  // record items
+  private RecordingPlayer rp;
+  private Recording recordingToPlay;
+  boolean isRecordedLevel;
+  public JButton saveRecordButton, loadRecordButton, recordPause, recordPlay, slowDown, speedUp, back, forward,
+      menuButton;
+  private JPanel speed, goBack;
+
+  // save and load buttons
+  public JButton loadGameButton, saveGameButton;
+
+  /**
+   * create GameScreen.
+   *
+   * @param game  holds the game state
+   * @param level what the level is
+   */
+<span class="nc" id="L56">  public GameScreen(Game game, LevelHandler level) {</span>
+
+<span class="nc" id="L58">    mazeView = new MazeView(game);</span>
+<span class="nc" id="L59">    this.game = game;</span>
+<span class="nc" id="L60">    this.level = level;</span>
+<span class="nc" id="L61">    this.isRecordedLevel = false;</span>
+<span class="nc" id="L62">    this.timerLogic = new TimerLogic(this);</span>
+<span class="nc" id="L63">    this.actions = new GameListener(this, recorder, level);</span>
+<span class="nc" id="L64">    this.controller = new Controller(this, mazeView, isRecordedLevel);</span>
+<span class="nc" id="L65">    create();</span>
+<span class="nc" id="L66">  }</span>
+
+  /**
+   * creating a GameScreen for recorded levels.
+   *
+   * @param game            holds the game state
+   * @param level           tells what the current level is
+   * @param isRecordedLevel plays recording if true
+   * @param record          holds what the recording is
+   */
+<span class="nc" id="L76">  public GameScreen(Game game, LevelHandler level, boolean isRecordedLevel, Recording record) {</span>
+<span class="nc" id="L77">    mazeView = new MazeView(game);</span>
+<span class="nc" id="L78">    this.game = game;</span>
+<span class="nc" id="L79">    this.level = level;</span>
+<span class="nc" id="L80">    this.isRecordedLevel = isRecordedLevel;</span>
+<span class="nc" id="L81">    this.recordingToPlay = record;</span>
+<span class="nc" id="L82">    this.timerLogic = new TimerLogic(this);</span>
+<span class="nc" id="L83">    this.controller = new Controller(this, mazeView, isRecordedLevel);</span>
+<span class="nc" id="L84">    this.rp = new RecordingPlayer(this);</span>
+<span class="nc" id="L85">    this.actions = new GameListener(this, recorder, level, rp);</span>
+    
+<span class="nc" id="L87">    create();</span>
+   
+<span class="nc" id="L89">    this.rp.playRecording(record);</span>
+<span class="nc" id="L90">  }</span>
+
+  /**
+   * creates the window for the game.
+   * checks if should be a recorded level and starts the timer.
+   */
+  public void create() {
+
+
+<span class="nc" id="L99">    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</span>
+<span class="nc" id="L100">    setSize(765, 785);</span>
+<span class="nc" id="L101">    setLayout(new BorderLayout());</span>
+
+<span class="nc" id="L103">    recorder.startRecording(level.getLevel());</span>
+<span class="nc" id="L104">    recorder.clearCurrent(level.getLevel());</span>
+<span class="nc" id="L105">    createPanels();</span>
+<span class="nc" id="L106">    setVisible(true);</span>
+<span class="nc" id="L107">    setLocationRelativeTo(null);</span>
+
+<span class="nc" id="L109">    timerLogic.startTimer();</span>
+
+<span class="nc" id="L111">    add(mazeView, BorderLayout.CENTER);</span>
+
+<span class="nc" id="L113">    mazeView.setFocusable(true);</span>
+<span class="nc" id="L114">    mazeView.requestFocusInWindow();</span>
+<span class="nc" id="L115">    mazeView.addKeyListener(controller);</span>
+
+<span class="nc" id="L117">  }</span>
+
+  /**
+   * creates the side panel for the game which - holds buttons (changes depending
+   * on if the level is recorded) - holds timer - holds inventory visuals.
+   */
+  public void createPanels() {
+    // right side panel
+<span class="nc" id="L125">    rightPanel = new JPanel(new GridLayout(6, 1, 1, 1));</span>
+<span class="nc" id="L126">    rightPanel.setPreferredSize(new Dimension(200, 0));</span>
+    // time stuff
+<span class="nc" id="L128">    timerLabel = new JLabel();</span>
+<span class="nc" id="L129">    timerLabel.setText(</span>
+<span class="nc" id="L130">        &quot;Level: &quot; + level.getLevel() + &quot; &quot; + &quot;Time: &quot; + (60 - timerLogic.getCurrent()) + &quot;s&quot;);</span>
+<span class="nc" id="L131">    timerLabel.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 20));</span>
+<span class="nc" id="L132">    rightPanel.add(timerLabel);</span>
+
+    // use different buttons if level is recorded
+<span class="nc bnc" id="L135" title="All 2 branches missed.">    if (!getIsRecordedLevel()) {</span>
+<span class="nc" id="L136">      playLevel();</span>
+    } else {
+<span class="nc" id="L138">      recordedLevel();</span>
+    }
+
+<span class="nc" id="L141">    bottomPanel = new JPanel(new GridLayout(1, 6, 1, 1));</span>
+<span class="nc" id="L142">    bottomPanel.setPreferredSize(new Dimension(0, 200));</span>
+
+    // create inventory
+<span class="nc" id="L145">    inventory = createInventory();</span>
+<span class="nc" id="L146">    bottomPanel.add(inventory);</span>
+
+    // add rightPanel to screen
+<span class="nc" id="L149">    add(rightPanel, BorderLayout.EAST);</span>
+<span class="nc" id="L150">    add(bottomPanel, BorderLayout.SOUTH);</span>
+<span class="nc" id="L151">  }</span>
+
+  /**
+   * creates a 2x4 inventory using gridLayout.
+   * adds a background.
+   */
+  public JPanel createInventory() {
+    
+<span class="nc" id="L159">    JPanel inventory = new JPanel(new GridLayout(2, 4, 1, 1)) {</span>
+<span class="nc" id="L160">      private Image background = new ImageIcon(</span>
+<span class="nc" id="L161">          getClass().getResource(&quot;/sprites/background.png&quot;)</span>
+<span class="nc" id="L162">      ).getImage();</span>
+
+      @Override
+      protected void paintComponent(Graphics g) {
+<span class="nc" id="L166">        super.paintComponent(g);</span>
+<span class="nc" id="L167">        g.drawImage(background, 0, 0, getWidth(), getHeight(), this);</span>
+<span class="nc" id="L168">      }</span>
+    };
+
+<span class="nc" id="L171">    inventory.setPreferredSize(new Dimension(200, 100));</span>
+<span class="nc" id="L172">    inventory.setOpaque(false);</span>
+
+<span class="nc bnc" id="L174" title="All 2 branches missed.">    for (int i = 0; i &lt; 8; i++) {</span>
+<span class="nc" id="L175">      JLabel square = new JLabel();</span>
+<span class="nc" id="L176">      square.setPreferredSize(new Dimension(40, 40));</span>
+<span class="nc" id="L177">      square.setHorizontalAlignment(SwingConstants.CENTER);</span>
+<span class="nc" id="L178">      square.setBorder(BorderFactory.createLineBorder(Color.BLACK));</span>
+<span class="nc" id="L179">      inventory.add(square);</span>
+    }
+<span class="nc" id="L181">    return inventory;</span>
+  }
+
+  /**
+   * adds buttons to the levels this is a playable level so have different buttons.
+   */
+  public void playLevel() {
+    // record stuff
+<span class="nc" id="L189">    saveRecordButton = createButton(&quot;Save Recording&quot;);</span>
+<span class="nc" id="L190">    loadRecordButton = createButton(&quot;Load Recording&quot;);</span>
+    // save/load stuff
+<span class="nc" id="L192">    saveGameButton = createButton(&quot;Save game&quot;);</span>
+<span class="nc" id="L193">    loadGameButton = createButton(&quot;Load game&quot;);</span>
+
+<span class="nc" id="L195">    menuButton = createButton(&quot;Menu&quot;);</span>
+
+<span class="nc" id="L197">    rightPanel.add(saveRecordButton);</span>
+<span class="nc" id="L198">    rightPanel.add(loadRecordButton);</span>
+<span class="nc" id="L199">    rightPanel.add(saveGameButton);</span>
+<span class="nc" id="L200">    rightPanel.add(loadGameButton);</span>
+<span class="nc" id="L201">    rightPanel.add(menuButton);</span>
+<span class="nc" id="L202">  }</span>
+
+  /**
+   * add buttons to the level this is a recorded level so have different buttons.
+   */
+  public void recordedLevel() {
+<span class="nc" id="L208">    recordPause = createButton(&quot;Pause Game&quot;);</span>
+<span class="nc" id="L209">    recordPlay = createButton(&quot;Play Game&quot;);</span>
+<span class="nc" id="L210">    rightPanel.add(recordPause);</span>
+<span class="nc" id="L211">    rightPanel.add(recordPlay);</span>
+
+<span class="nc" id="L213">    speed = new JPanel(new GridLayout(1, 2, 1, 1));</span>
+<span class="nc" id="L214">    slowDown = createButton(&quot;&lt;&lt;&quot;);</span>
+<span class="nc" id="L215">    speedUp = createButton(&quot;&gt;&gt;&quot;);</span>
+    
+<span class="nc" id="L217">    goBack = new JPanel(new GridLayout(1, 2, 1, 1));</span>
+<span class="nc" id="L218">    back = createButton(&quot;Back&quot;);</span>
+<span class="nc" id="L219">    forward = createButton(&quot;Forward&quot;);</span>
+    
+<span class="nc" id="L221">    goBack.add(back);</span>
+<span class="nc" id="L222">    goBack.add(forward);</span>
+
+<span class="nc" id="L224">    speed.add(slowDown);</span>
+<span class="nc" id="L225">    speed.add(speedUp);</span>
+<span class="nc" id="L226">    rightPanel.add(speed);</span>
+<span class="nc" id="L227">    rightPanel.add(goBack);</span>
+<span class="nc" id="L228">  }</span>
+
+  /**
+   * method for creating cleaner buttons.
+   *
+   * @param text for the text inside the button
+   * @return a JButton
+   */
+  private JButton createButton(String text) {
+<span class="nc" id="L237">    JButton btn = new JButton(text);</span>
+<span class="nc" id="L238">    btn.addActionListener(actions);</span>
+<span class="nc" id="L239">    btn.setFocusPainted(false);</span>
+<span class="nc" id="L240">    btn.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 18));</span>
+<span class="nc" id="L241">    btn.setBackground(new Color(255, 250, 0));</span>
+<span class="nc" id="L242">    btn.setForeground(Color.BLACK);</span>
+<span class="nc" id="L243">    btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));</span>
+<span class="nc" id="L244">    return btn;</span>
+  }
+
+  // getters and setters
+  public Recording getRecordingToPlay() {
+<span class="nc" id="L249">    return recordingToPlay;</span>
+  }
+
+  public boolean getIsRecordedLevel() {
+<span class="nc" id="L253">    return isRecordedLevel;</span>
+  }
+
+  // get GameScreen items
+  public LevelHandler getLevel() {
+<span class="nc" id="L258">    return level;</span>
+  }
+
+  public Game getGame() {
+<span class="nc" id="L262">    return this.game;</span>
+  }
+
+  public MazeView getMazeView() {
+<span class="nc" id="L266">    return this.mazeView;</span>
+  }
+
+  public Recorder getRecorder() {
+<span class="nc" id="L270">    return this.recorder;</span>
+  }
+
+  public Controller getController() {
+<span class="nc" id="L274">    return this.controller;</span>
+  }
+
+  public JPanel getInventory() {
+<span class="nc" id="L278">    return this.inventory;</span>
+  }
+
+  public InventoryDisplay getInventoryDisplay() {
+<span class="nc" id="L282">    return this.inventoryDisplay;</span>
+  }
+
+  public JLabel getTimerLabel() {
+<span class="nc" id="L286">    return this.timerLabel;</span>
+  }
+
+  public RecordingPlayer getRp() {
+<span class="nc" id="L290">    return rp;</span>
+  }
+
+  /**
+   * change the game.
+   *
+   * @param g game
+   */
+  public void newGame(Game g) {
+<span class="nc" id="L299">    this.game = g;</span>
+<span class="nc" id="L300">  }</span>
+
+  public Timer getTimer() {
+<span class="nc" id="L303">    return timerLogic.getGameTimer();</span>
+  }
+
+  public TimerLogic getTimerLogic() {
+<span class="nc" id="L307">    return timerLogic;</span>
+  }
+  
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

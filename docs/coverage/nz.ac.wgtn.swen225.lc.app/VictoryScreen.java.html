@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VictoryScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.app</a> &gt; <span class="el_source">VictoryScreen.java</span></div><h1>VictoryScreen.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.app;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.persistence.Save;
+import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+
+/**
+ * Represents the victory screen displayed when the player wins a level.
+ * 
+ * @author Tomuri Keane, Student ID: 300662230
+ */
+public class VictoryScreen extends JFrame {
+
+  /** Handles level transitions. */
+  private LevelHandler levelHandler;
+
+  /** Standard button size. */
+<span class="nc" id="L29">  private final Dimension buttonSize = new Dimension(200, 50);</span>
+
+
+  /**
+   * Constructs a new victory screen.
+   *
+   * @param g the game instance
+   * @param r the recorder instance
+   * @param screen the game screen
+   */
+<span class="nc" id="L39">  public VictoryScreen(Game g, Recorder r, GameScreen screen) {</span>
+<span class="nc" id="L40">    setFocusable(true);</span>
+<span class="nc" id="L41">    requestFocusInWindow();</span>
+
+<span class="nc" id="L43">    setTitle(&quot;Chip's Challenge&quot;);</span>
+<span class="nc" id="L44">    setSize(800, 600);</span>
+<span class="nc" id="L45">    setDefaultCloseOperation(EXIT_ON_CLOSE);</span>
+
+<span class="nc" id="L47">    JPanel panel = new JPanel(new GridLayout(0, 1, 0, 20));</span>
+
+<span class="nc" id="L49">    JLabel title = new JLabel(&quot;VICTORY&quot;, SwingConstants.CENTER);</span>
+<span class="nc" id="L50">    title.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 100));</span>
+<span class="nc" id="L51">    panel.add(title);</span>
+
+<span class="nc" id="L53">    JButton menuBtn = createButton(&quot;Menu&quot;);</span>
+<span class="nc" id="L54">    JButton saveRecBtn = createButton(&quot;Save Recording&quot;);</span>
+
+<span class="nc" id="L56">    panel.add(menuBtn);</span>
+<span class="nc" id="L57">    panel.add(saveRecBtn);</span>
+
+<span class="nc" id="L59">    saveRecBtn.addActionListener(e -&gt; screen.getRecorder().saveRecordingToFile());</span>
+<span class="nc" id="L60">    menuBtn.addActionListener(e -&gt; menuScreen());</span>
+<span class="nc" id="L61">    setLocationRelativeTo(null);</span>
+<span class="nc" id="L62">    add(panel, BorderLayout.CENTER);</span>
+<span class="nc" id="L63">    setVisible(true);</span>
+<span class="nc" id="L64">  }</span>
+
+  /** Opens the menu screen and disposes of the current window. */
+  private void menuScreen() {
+<span class="nc" id="L68">    new MenuScreen();</span>
+<span class="nc" id="L69">    dispose();</span>
+<span class="nc" id="L70">  }</span>
+
+  /**
+   * Creates a styled button with consistent formatting.
+   *
+   * @param text the button label
+   * @return the styled JButton
+   */
+  private JButton createButton(String text) {
+<span class="nc" id="L79">	    JButton btn = new JButton(text);</span>
+<span class="nc" id="L80">	    btn.setPreferredSize(buttonSize);</span>
+<span class="nc" id="L81">	    btn.setFocusPainted(false);</span>
+<span class="nc" id="L82">	    btn.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 50));</span>
+<span class="nc" id="L83">	    btn.setBackground(new Color(250, 250, 0));</span>
+<span class="nc" id="L84">	    btn.setForeground(Color.BLACK);</span>
+<span class="nc" id="L85">	    btn.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));</span>
+<span class="nc" id="L86">	    return btn;</span>
+	  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

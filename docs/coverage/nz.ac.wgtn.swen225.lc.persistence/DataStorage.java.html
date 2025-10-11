@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataStorage.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.persistence</a> &gt; <span class="el_source">DataStorage.java</span></div><h1>DataStorage.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.persistence;
+
+import java.io.Serializable;
+import nz.ac.wgtn.swen225.lc.domain.Chap;
+import nz.ac.wgtn.swen225.lc.domain.Game;
+import nz.ac.wgtn.swen225.lc.domain.Inventory;
+import nz.ac.wgtn.swen225.lc.domain.Maze;
+
+/**
+ * DataStorage is responsible for storing all relevant game information, mainly
+ * game and the int of the level.
+ *
+ * @author Matthew Huang 300660875
+ */
+<span class="fc" id="L15">public class DataStorage implements Serializable {</span>
+  /**
+   * Auto generated serial version UID.
+   */
+  private static final long serialVersionUID = 1L;
+
+  // Game information
+  private Game game;
+  private transient Chap chap;
+  private transient Maze maze;
+  private transient Inventory inventory;
+  private int level;
+
+  /**
+   * Sets the game and current level.
+   *
+   * @param game Current game.
+   * @param currentLevel Current level.
+   */
+  public void setGame(Game game, int currentLevel) {
+<span class="fc" id="L35">    this.game = game;</span>
+<span class="fc" id="L36">    this.level = currentLevel;</span>
+<span class="fc" id="L37">  }</span>
+
+  /**
+   * Sets the chap.
+   *
+   * @param chap Current chap.
+   */
+  public void setChap(Chap chap) {
+<span class="fc" id="L45">    this.chap = chap;</span>
+<span class="fc" id="L46">  }</span>
+
+  /**
+   * Sets the maze.
+   *
+   * @param maze Current maze.
+   */
+  public void setMaze(Maze maze) {
+<span class="fc" id="L54">    this.maze = maze;</span>
+<span class="fc" id="L55">  }</span>
+
+  /**
+   * Sets the inventory.
+   *
+   * @param inventory Current inventory.
+   */
+  public void setInventory(Inventory inventory) {
+<span class="fc" id="L63">    this.inventory = inventory;</span>
+<span class="fc" id="L64">  }</span>
+
+  /**
+   * Sets the level.
+   *
+   * @param level Current level.
+   */
+  public void setLevel(int level) {
+<span class="fc" id="L72">    this.level = level;</span>
+<span class="fc" id="L73">  }</span>
+
+  /**
+   * Returns the game object currently stored.
+   *
+   * @return Returns a Game object.
+   */
+  public Game getGame() {
+<span class="fc" id="L81">    return game;</span>
+  }
+
+  /**
+   * Returns the chap object currently stored.
+   *
+   * @return Returns a Chap object.
+   */
+  public Chap getChap() {
+<span class="fc" id="L90">    return chap;</span>
+  }
+
+  /**
+   * Returns the maze object currently stored.
+   *
+   * @return Returns a maze object.
+   */
+  public Maze getMaze() {
+<span class="fc" id="L99">    return maze;</span>
+  }
+
+  /**
+   * Returns the inventory object currently stored.
+   *
+   * @return Returns an inventory object.
+   */
+  public Inventory getInventory() {
+<span class="fc" id="L108">    return inventory;</span>
+  }
+
+  /**
+   * Returns the level integer currently stored.
+   *
+   * @return Returns the level integer.
+   */
+  public int getLevel() {
+<span class="fc" id="L117">    return this.level;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

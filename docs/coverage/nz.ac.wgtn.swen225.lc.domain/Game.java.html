@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Game.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lc</a> &gt; <a href="index.source.html" class="el_package">nz.ac.wgtn.swen225.lc.domain</a> &gt; <span class="el_source">Game.java</span></div><h1>Game.java</h1><pre class="source lang-java linenums">package nz.ac.wgtn.swen225.lc.domain;
+
+import java.util.List;
+
+/**
+ * Handles game creation, which encapsulates the player, enemies and game maze.
+ * @author geigermate@myvuw.ac.nz Mate Geiger Student ID:300659902
+ */
+public class Game {
+  private Maze maze;
+  private Chap chap;
+  private List&lt;Actor&gt; enemies;
+  private SoundEventListener soundEventListener;
+
+  /**
+   * Creates default game with predefined maze layout, player position, enemies and enemy positions
+   */
+<span class="fc" id="L18">  public Game() {</span>
+<span class="fc" id="L19">    this.maze = new Maze(9, 9, 10);</span>
+<span class="fc" id="L20">    this.chap = new Chap(2, 3, maze, new Inventory());</span>
+<span class="fc" id="L21">    this.enemies = List.of(new Enemy(5, 7, maze));</span>
+<span class="fc" id="L22">  }</span>
+
+  /**
+   * Creates custom game with custom maze, chap(player), and enemies
+   * @param maze Game maze layout
+   * @param chap Player
+   * @param enemies List of enemies in maze
+   */
+  // Use this constructor
+<span class="fc" id="L31">  public Game(Maze maze, Chap chap, List&lt;Actor&gt; enemies) {</span>
+<span class="fc" id="L32">    maze.checkBounds(chap.getX(), chap.getY());</span>
+<span class="fc" id="L33">    enemies.forEach(e-&gt;maze.checkBounds(e.getX(), e.getY()));</span>
+<span class="fc" id="L34">    this.maze = maze;</span>
+<span class="fc" id="L35">    this.chap = chap;</span>
+<span class="fc" id="L36">    this.enemies = enemies;</span>
+<span class="fc" id="L37">  }</span>
+
+  /**
+   * Attach sound listener to maze.
+   *
+   * @param listener Sound listener for different tile interactions
+   */
+  public void setSoundEventListener(SoundEventListener listener) {
+<span class="nc" id="L45">    this.soundEventListener = listener;</span>
+<span class="nc" id="L46">  }</span>
+
+  /**
+   * Retrieve sound listener to maze, to run certain sounds specific to the maze.
+   *
+   * @return SoundEventListener Sound listener
+   */
+  public SoundEventListener getSoundEventListener() {
+<span class="nc" id="L54">    return soundEventListener;</span>
+  }
+  
+  /**
+   * Check player has collected all treasure in maze and player is on the exit tile
+   * @return boolean true, if both conditions are met, otherwise false
+   */
+  public boolean isLevelComplete() {
+<span class="fc bfc" id="L62" title="All 4 branches covered.">    return collectedAllTreasures() &amp;&amp; onExit();</span>
+  }
+
+  private boolean onExit() {
+<span class="fc" id="L66">    return maze.getTile(chap.getX(), chap.getY()).isExit();</span>
+  }
+
+  private boolean collectedAllTreasures() {
+<span class="fc" id="L70">    return chap.getInventory().hasAllChips(maze.initialNumberOfChips());</span>
+  }
+
+  /**
+   * Check for collision between two actors, such as player and enemy
+   * @param a1 Actor 
+   * @param a2 Actor
+   * @return boolean true, if the two actors are in the same x,y positions, otherwise returns false
+   */
+  public boolean checkCollision(Actor a1, Actor a2) {
+<span class="pc bpc" id="L80" title="1 of 4 branches missed.">    return a1.getX() == a2.getX() &amp;&amp; a1.getY() == a2.getY();</span>
+  }
+
+  /**
+   * Retrieve enemies from specific game
+   * @return List&lt;Actor&gt; list of enemies associated with specific game
+   */
+  public List&lt;Actor&gt; getEnemies() {
+<span class="fc" id="L88">    return enemies;</span>
+  }
+
+  /**
+   * Returns player instance
+   * @return Chap specific player instance
+   */
+  public Chap getChap() {
+<span class="fc" id="L96">    return chap;</span>
+  }
+
+  /**
+   * Set new player instance in game
+   * @param chap new player instance
+   */
+  public void setChap(Chap chap) {
+<span class="fc" id="L104">    this.chap = chap;</span>
+<span class="fc" id="L105">  }</span>
+
+  /**
+   * Return game maze object which stores layout
+   * @return Maze Maze object that stores 2d array
+   */
+  public Maze getGameMaze() {
+<span class="fc" id="L112">    return maze;</span>
+  }
+
+  /**
+   * Set maze for specific game
+   * @param maze Custom maze
+   */
+  public void setGameMaze(Maze maze) {
+<span class="fc" id="L120">    this.maze = maze;</span>
+<span class="fc" id="L121">  }</span>
+  /**
+   * 
+   */
+  public String toString() {
+<span class="fc" id="L126">    return &quot;Game[\n&quot; + maze + &quot;,&quot; + chap + &quot;]&quot;;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
